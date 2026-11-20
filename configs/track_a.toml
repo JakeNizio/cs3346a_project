@@ -1,0 +1,44 @@
+# Track A locked knobs (finalize in US3/US5). Stub for US1 scaffold.
+
+[match]
+character = "Ken"
+difficulty = 3
+intent_hold_k = 6
+env = "proxy"  # proxy | mame
+
+[model]
+name = "tev1:0.8b"
+
+[seeds]
+dev = [0, 49]       # inclusive range endpoints (document in PROTOCOL)
+hold_out_start = 1000
+hold_out_n = 50
+
+[vocabulary]
+# Shared skill set V — freeze in US3/US5
+skills = [
+  "walk_in",
+  "retreat",
+  "block",
+  "st_mp",
+  "st_mk",
+  "cr_lk",
+  "jump_in_jmk",
+  "hadouken",
+  "shoryu",
+  "tick_throw",
+]
+
+[ranges.proxy]
+# Calibrate in US4; band *names* are locked (THROW/NEAR/MID/FAR)
+throw = 55
+near = 80
+far = 140
+
+[ranges.mame]
+throw = 55
+near = 80
+far = 140
+
+[compact_state]
+schema_version = "v1"

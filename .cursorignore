@@ -1,0 +1,31 @@
+# Capcom ROM / binaries — never index
+roms/
+*.zip
+sfiii3n.zip
+
+# Local envs and caches
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+build/
+
+# Heavy experiment dumps (keep fixtures/docs searchable)
+results/runs/
+*.log
+
+# Media / report build noise
+video/**
+!video/.gitkeep
+report/**/*.pdf
+report/**/*.aux
+report/**/*.log
+
+# Sibling testbed if opened from parent workspace
+../cs3346a_project_test/Tuning/runs/
+../cs3346a_project_test/.venv/
+../cs3346a_project_test/sfiii3n.zip

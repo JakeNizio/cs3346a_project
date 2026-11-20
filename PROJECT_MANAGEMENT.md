@@ -1,0 +1,275 @@
+# Project management — System One vs SFIII
+
+**Repo:** `project_full/` (lean science cut)  
+**Plan copy:** [`docs/RESEARCH_PLAN.md`](docs/RESEARCH_PLAN.md)  
+**Agent briefing:** [`docs/AGENT_CONTEXT.md`](docs/AGENT_CONTEXT.md)  
+**Deadline:** Dec 7 (firm Dec 9)  
+**Last updated:** 2026-11-19
+
+Agents: pick the highest-priority story whose dependencies are **Done**. Update this file when a story’s status or AC checkboxes change.
+
+---
+
+## Status legend
+
+| Status | Meaning |
+| --- | --- |
+| Todo | Not started |
+| In progress | Actively being implemented |
+| Done | Acceptance criteria met |
+| Blocked | Waiting on dep / external |
+
+---
+
+## Progress summary
+
+| ID | Title | Priority | Status | Deps |
+| --- | --- | --- | --- | --- |
+| US1 | Seed lean `project_full` | P0 | **Done** | — |
+| US2 | Docker Compose profiles | P0 | **Done** | US1 |
+| US3 | Freeze shared state + intent contracts | P0 | Todo | US1 |
+| US4 | ProxyEnv + stronger frozen P2 | P1 | Todo | US3 |
+| US4b | Related-work starter → bibliography | P1 | Todo | US1 |
+| US5 | Locked shared `V` + Track A agents | P1 | Todo | US3, US4 |
+| US6 | Eval harness, metrics, test sequence CLI | P1 | Todo | US4, US5 |
+| US7 | Replay + TA fixtures | P1 | Todo | US6 |
+| US8 | Scientific improve loop (dev only) | P2 | Todo | US6 |
+| US9 | Scored Track A hold-out | P2 | Todo | US6, US7, US8 |
+| US10 | Track B staged-skills ablation | P2 | Todo | US6 (prefer after US9) |
+| US11 | IEEE report | P3 | Todo | US9 (+ US10 if claiming ablation) |
+| US12 | Video + submit package | P3 | Todo | US11 |
+
+**Next up:** US3 (contracts) — can run in parallel with US4b bib seeds. US4 waits on US3.
+
+**Cut order if behind:** Track C → shorter Track B N → MAME N reduction (keep proxy ≥50 Track A) → never cut US4–US7 or Track A hold-out.
+
+---
+
+## P0 — Foundation
+
+### US1 — Seed lean `project_full`
+
+**Priority:** P0 · **Deps:** none · **Status:** Done (2026-11-19)
+
+**Story:** As a researcher, I have a clean repo cut from the testbed so science work is not buried in Tuning craft.
+
+**Acceptance criteria:**
+
+- [x] Listed keep files copied; cut list absent from runtime
+- [x] `roms/` gitignored; ROM may exist locally untracked
+- [x] Scaffold dirs: `configs/`, `experiments/`, `results/`, `report/`, `docs/`, `video/`
+- [x] Root README describes proxy-first + MAME optional
+- [x] `uv sync` succeeds on Python 3.12
+
+**Notes:** Craft agents (`atomic_macro`, `macro_micro`, `memory`) omitted. Eval script trimmed to `heuristic` / `system_one`. `mametoolkit` is an optional extra.
+
+---
+
+### US2 — Docker Compose profiles
+
+**Priority:** P0 · **Deps:** US1 · **Status:** Done (2026-11-19)
+
+**Story:** As a TA or author, I can run proxy or SFIII via compose profiles without baking the ROM.
+
+**Acceptance criteria:**
+
+- [x] `docker-compose.yml` with `proxy`, `sfiii`, `ollama` profiles
+- [x] `proxy` profile runs headless smoke without ROM (`scripts/proxy_smoke.py`)
+- [x] `sfiii` profile mounts `./roms:ro` and refuses start with clear error if zip missing/checksum fail (`scripts/check_rom.sh`)
+- [x] Docs show both compose and host `uv` commands (README + `docs/REPRODUCIBILITY.md`)
+- [x] No ROM in image layers
+
+**Notes:** Full ProxyEnv episode is US4; proxy smoke currently validates lean imports only.
+
+---
+
+### US3 — Freeze shared state + intent contracts
+
+**Priority:** P0 · **Deps:** US1 · **Status:** Todo
+
+**Story:** As an experimenter, proxy and MAME expose one obs/intent contract so agents are env-agnostic.
+
+**Acceptance criteria:**
+
+- [ ] Documented obs schema (§3 of plan) in `docs/ARCHITECTURE.md`
+- [ ] Shared skill vocabulary `V` locked in config; Track A = flat over `V`
+- [ ] `compact_state` schema versioned (e.g. `v1`)
+- [ ] Shared `MatchConfig` / toml fields: difficulty, `intent_hold_k`, seeds, model, env
+- [ ] Unit test: proxy sample obs keys ⊇ MAME policy keys (or fixture equality)
+
+---
+
+## P1 — Runnable science surface
+
+### US4 — ProxyEnv + stronger frozen P2
+
+**Priority:** P1 · **Deps:** US3 · **Status:** Todo
+
+**Story:** As a researcher, I have a ROM-free proxy with a slightly stronger deterministic P2 wall (AI-drafted rules, then frozen).
+
+**Acceptance criteria:**
+
+- [ ] `src/proxy_env/` Gymnasium env; stage = first to 2 round wins
+- [ ] P2 policy documented in `docs/P2_POLICY.md`; AI used only to draft, not at eval time
+- [ ] Deterministic for fixed seed; decorrelated seed factors (plan § seeds table)
+- [ ] Dev check: heuristic win rate vs P2 is not trivially ≈100% (record in hypotheses/notes)
+- [ ] `run_episode.py --env proxy --agent heuristic` completes one stage
+- [ ] Same seed → same trajectory hash for heuristic P1
+
+---
+
+### US4b — Related work starter → bibliography
+
+**Priority:** P1 (parallel with US4–US8) · **Deps:** US1 · **Status:** Todo
+
+**Story:** As a student, I have a citation base so Background is not written last.
+
+**Acceptance criteria:**
+
+- [ ] `report/references/starter.md` (or BibTeX) contains the starter list from the plan (≥8 seeds)
+- [ ] Expand to ≥8 formatted IEEE refs used in the paper by US11
+- [ ] Cite DIAMBRA→MAME pivot and System One/Ollama decision-model docs honestly
+
+---
+
+### US5 — Locked shared `V` + Track A agents
+
+**Priority:** P1 · **Deps:** US3, US4 · **Status:** Todo
+
+**Story:** As a researcher, heuristic and System One share one frozen skill vocabulary and executor.
+
+**Acceptance criteria:**
+
+- [ ] `V` documented and loaded from config; heuristic maps state → skill ∈ `V`
+- [ ] Track A System One: flat choice over `V_legal(state)` (no gates/rewrites)
+- [ ] Ollama `/v1/systemone` with configurable model name
+- [ ] No skill available to Track B that Track A/heuristic cannot execute
+- [ ] Decision JSONL written per episode
+
+---
+
+### US6 — Eval harness, metrics, test sequence CLI
+
+**Priority:** P1 · **Deps:** US4, US5 · **Status:** Todo
+
+**Story:** As a researcher, one CLI runs the protocol metrics and refuses ambiguous runs.
+
+**Acceptance criteria:**
+
+- [ ] `run_eval.py` writes trial + aggregate JSON with plan §5 metric schema
+- [ ] Flags: `--track`, `--env`, `--config`, `--seeds`, `--n`, `--agent`, `--model`
+- [ ] Aggregate includes win rate, HP margins, latency, specials, intent_counts, config_hash, git commit
+- [ ] `experiments/PROTOCOL.md` encodes the §5 sequence
+- [ ] Command dry-run prints plan (N, seeds, agent) without executing if `--dry-run`
+
+---
+
+### US7 — Replay + TA fixtures
+
+**Priority:** P1 · **Deps:** US6 · **Status:** Todo
+
+**Story:** As a TA on a weak machine, I can reproduce aggregate metrics without live Ollama.
+
+**Acceptance criteria:**
+
+- [ ] `replay_decisions.py` consumes fixture JSONL + config
+- [ ] At least one committed fixture under `experiments/fixtures/`
+- [ ] Replay aggregate matches frozen summary within tolerance (document tolerance)
+- [ ] `docs/REPRODUCIBILITY.md` lists Path A (live) and Path B (replay)
+
+---
+
+## P2 — Improve then score
+
+### US8 — Scientific improve loop (dev only)
+
+**Priority:** P2 · **Deps:** US6 · **Status:** Todo
+
+**Story:** As a researcher, I improve plain System One with hypotheses and small N, without contaminating hold-out.
+
+**Acceptance criteria:**
+
+- [ ] `experiments/hypotheses.md` template (id, change, N, seeds, result)
+- [ ] Dev seeds fixed `0–49`; scripts default warn if hold-out seeds used in improve mode
+- [ ] Promotion recorded with config hash before any hold-out
+- [ ] No staged-skills / menu edits credited as Track A improve
+
+---
+
+### US9 — Scored Track A hold-out
+
+**Priority:** P2 · **Deps:** US6, US7, US8 (freeze done) · **Status:** Todo
+
+**Story:** As a researcher, I obtain the paper’s main table under locked settings.
+
+**Acceptance criteria:**
+
+- [ ] ≥50 stages per challenger on proxy hold-out seeds `1000–1049`
+- [ ] Challengers: heuristic, tev1:0.8b, tev1, nimble (unload between loads)
+- [ ] Per-agent: win rate + Wilson 95% CI; HP margin mean + 95% CI; latency median [IQR]
+- [ ] Paired Δ (`tev1:0.8b` − heuristic) with bootstrap 95% CI; +10pp pass/fail on **0.8b only**
+- [ ] MAME mirror ≥20 per key agent or documented shortfall
+- [ ] Config hashes match freeze record
+
+---
+
+### US10 — Track B staged-skills ablation
+
+**Priority:** P2 · **Deps:** US6; prefer after US9 freeze · **Status:** Todo
+
+**Story:** As a researcher, I report a staged-skills **interface** ablation vs plain intents — not as RQ1.
+
+**Acceptance criteria:**
+
+- [ ] `staged_skills` agent: category → menu ⊆ **same `V`** → pick skill
+- [ ] Primary contrast: Track B vs Track A at `tev1:0.8b`, same `V`, paired Δ + bootstrap 95% CI
+- [ ] Methods state: matched action space; ablation is choice structure only
+- [ ] Config frozen (commit + `track_b.toml`); category/skill histograms logged
+- [ ] No craft agents in graded tree; PRIOR_LEARNINGS text only
+- [ ] Suitable short clip path documented for video
+
+---
+
+## P3 — Deliverables
+
+### US11 — IEEE report
+
+**Priority:** P3 · **Deps:** US9 (US10 if claiming ablation) · **Status:** Todo
+
+**Story:** As a student, I submit a rubric-complete IEEE PDF.
+
+**Acceptance criteria:**
+
+- [ ] Sections: abstract, intro, related work, methods, results, conclusions
+- [ ] ≥4 pages + 1–2 refs; IEEE template
+- [ ] Figures: architecture, Track A win-rate, size-ladder table
+- [ ] Reproducibility appendix + solo contribution + AI disclosure
+- [ ] Related work ≥8 citations
+
+---
+
+### US12 — Video + submit package
+
+**Priority:** P3 · **Deps:** US11 · **Status:** Todo
+
+**Story:** As a student, I submit the 5-minute video and runnable artifact by Dec 7.
+
+**Acceptance criteria:**
+
+- [ ] 3 min talk + 2 min demo (proxy compare + MAME clip)
+- [ ] Package: PDF, repo URL/zip, video, repro notes
+- [ ] README one-command TA path works on proxy profile
+
+---
+
+## Schedule (from plan)
+
+| When | Stories |
+| --- | --- |
+| Nov 19–21 | US1–US3 |
+| Nov 22–25 | US4–US7 (+ US4b bib in parallel) |
+| Nov 26–28 | US8 |
+| Nov 28–Dec 1 | US9 |
+| Dec 1–3 | US10 |
+| Dec 4–6 | US11 |
+| Dec 7 | US12 |

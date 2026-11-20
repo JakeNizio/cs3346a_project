@@ -1,0 +1,33 @@
+# Capcom ROM — never commit (keep empty roms/ placeholder)
+roms/*
+!roms/.gitkeep
+*.zip
+sfiii3n.zip
+
+# Local / large assets
+Context/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+dist/
+build/
+
+# Experiment dumps (commit summaries under results/ only when intentional)
+results/runs/
+*.log
+.mypy_cache/
+.DS_Store
+
+# Secrets / local env
+.env
+.env.*
+!.env.example
+
+# Editor noise
+*.swp
+*~

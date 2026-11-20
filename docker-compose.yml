@@ -1,0 +1,47 @@
+# Profiles: proxy (TA default), sfiii (author MAME), ollama (shared models).
+# ROM is bind-mounted read-only for sfiii only — never baked into layers.
+services:
+  ollama:
+    profiles: ["ollama", "proxy", "sfiii"]
+    image: ollama/ollama
+    volumes:
+      - ollama_data:/root/.ollama
+    ports:
+      - "11434:11434"
+
+  proxy-agent:
+    profiles: ["proxy"]
+    build:
+      context: .
+      dockerfile: Dockerfile.proxy
+    depends_on:
+      - ollama
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - .:/app
+      - ./results:/app/results
+    working_dir: /app
+
+  sfiii-agent:
+    profiles: ["sfiii"]
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      - ollama
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+      - SFIII_ROMS=/roms
+      - DISPLAY=${DISPLAY:-}
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - .:/app
+      - ./roms:/roms:ro
+      - ./results:/app/results
+      - /tmp/.X11-unix:/tmp/.X11-unix
+    working_dir: /app
+
+volumes:
+  ollama_data:

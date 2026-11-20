@@ -1,0 +1,31 @@
+---
+description: SFIII lean research protocol — stories, locks, no craft path
+alwaysApply: true
+---
+
+# System One vs SFIII (project_full)
+
+## Before coding a story
+
+1. Read `PROJECT_MANAGEMENT.md` — pick the highest-priority story whose deps are **Done**.
+2. Skim `docs/AGENT_CONTEXT.md` and the story’s AC checkboxes.
+3. For design locks, use `docs/RESEARCH_PLAN.md` (do not invent a second protocol).
+
+## Non-negotiables
+
+- No craft agents in graded runtime: `atomic_macro`, `macro_micro`, `memory`.
+- No Capcom ROM in git or image layers (`roms/`, `*.zip` stay local).
+- Shared skill vocab `V` for all scored P1s — Track B is interface-only.
+- Proxy is the graded env; MAME is author/video; DIAMBRA is not required.
+- After Track A freeze: no hold-out edits; one hypothesis change per US8 iteration.
+
+## When finishing a story
+
+- Meet every AC in `PROJECT_MANAGEMENT.md`.
+- Mark status **Done**, check boxes, add a one-line note + date.
+- Do not start US9 hold-out before US8 freeze.
+
+## Prefer
+
+- Lean diffs; update docs that agents need (`ARCHITECTURE`, protocol) when contracts change.
+- Host `uv` for fast iteration; Compose profiles for TA/repro (`proxy` / `sfiii` / `ollama`).

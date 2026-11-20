@@ -1,0 +1,25 @@
+[project]
+name = "cs3346a-sfiii-agent"
+version = "0.2.0"
+description = "System One vs SFIII — lean dual-path research (proxy primary, MAME optional)"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "gymnasium>=1.0.0",
+  "numpy>=1.26.0",
+  "httpx>=0.28.1",
+]
+
+[project.optional-dependencies]
+mame = [
+  "mametoolkit>=1.1.0",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.uv]
+package = true

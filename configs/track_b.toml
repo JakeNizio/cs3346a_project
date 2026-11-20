@@ -1,0 +1,33 @@
+# Track B staged-skills (US10). Stub — freeze after Track A when possible.
+
+[match]
+character = "Ken"
+difficulty = 3
+intent_hold_k = 6
+env = "proxy"
+
+[model]
+name = "tev1:0.8b"
+
+# Same V as Track A — interface ablation only
+[vocabulary]
+skills = [
+  "walk_in",
+  "retreat",
+  "block",
+  "st_mp",
+  "st_mk",
+  "cr_lk",
+  "jump_in_jmk",
+  "hadouken",
+  "shoryu",
+  "tick_throw",
+]
+
+# category → menu ⊆ V (draft from plan)
+[menus]
+anti_air = ["shoryu", "block", "st_mp"]
+defense = ["block", "retreat", "cr_lk"]
+far = ["walk_in", "hadouken", "jump_in_jmk"]
+mid = ["st_mk", "cr_lk", "hadouken", "walk_in"]
+close = ["cr_lk", "tick_throw", "st_mp", "shoryu"]
