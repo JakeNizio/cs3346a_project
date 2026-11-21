@@ -25,7 +25,7 @@ mkdir -p roms && cp /path/to/sfiii3n.zip roms/
 export SFIII_ROMS="$(pwd)/roms"
 uv run python scripts/sfiii_smoke.py
 uv run python scripts/sfiii_baseline.py
-# Ollama ≥0.35 + tev1:0.8b — see Notes/system_one_local_setup.md
+# Ollama ≥0.35 + tev1:0.8b — see notes/system_one_local_setup.md
 uv run python scripts/sfiii_system_one.py
 ```
 
@@ -38,7 +38,7 @@ uv run python scripts/sfiii_system_one.py
 docker compose --profile proxy run --rm proxy-agent \
   python scripts/proxy_smoke.py
 
-# With live System One (Ollama shared by proxy profile)
+# With live System One (Compose Ollama; agents use internal ollama:11434 — not on host)
 docker compose --profile proxy up -d ollama
 docker compose --profile proxy run --rm proxy-agent \
   python scripts/proxy_smoke.py
@@ -49,7 +49,7 @@ docker compose --profile sfiii run --rm sfiii-agent \
   python scripts/sfiii_smoke.py
 ```
 
-Compose builds never bake the ROM into image layers. See [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
+Compose builds never bake the ROM into image layers. See [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) (includes teardown: `compose down` / `down -v`).
 
 ## Project management & agent docs
 

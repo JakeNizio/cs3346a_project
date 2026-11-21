@@ -86,8 +86,8 @@ Experimentation stacked features without a freeze. `project_full` is a **lean sc
 - `src/eval/`, `src/logging_util/`
 - Core scripts (smoke / baseline / system_one / eval) — then rename/consolidate
 - `pyproject.toml`, `uv.lock`, `Dockerfile`, `.gitignore`
-- `Proposal/`, short DIAMBRA→MAME status (`test/open_mame_status.md`)
-- `Notes/system_one_local_setup.md`, `Notes/sfiii_inputs.md`, `Notes/characters/ken.md`
+- `proposal/`, short DIAMBRA→MAME status (`test/open_mame_status.md`)
+- `notes/system_one_local_setup.md`, `notes/sfiii_inputs.md`, `notes/characters/ken.md`
 - Condensed learnings: one `docs/PRIOR_LEARNINGS.md` distilled from `Tuning/LEARNINGS.md` (craft atomic lessons as text only)
 - **Do not copy into graded runtime:** `atomic_macro.py`, `macro_micro.py`, `memory.py` (dead craft clutter) — extract any reusable executor macros into `executor/` / skill plans if needed
 
@@ -98,7 +98,7 @@ Experimentation stacked features without a freeze. `project_full` is a **lean sc
 | `sfiii_smoke` / `proxy_smoke` / many one-offs | `scripts/run_episode.py --env {proxy,mame} --agent …` |
 | `sfiii_eval_trials.py` + future compare | `scripts/run_eval.py --track {A,B} --env … --config …` |
 | Scattered MatchConfig defaults | `configs/track_a.toml`, `configs/track_b.toml` |
-| `Notes/CONTEXT.md` + implementation_plan + project_log | `docs/ARCHITECTURE.md` + `docs/RESEARCH_PROTOCOL.md` (single source of truth) |
+| `notes/CONTEXT.md` + implementation_plan + project_log | `docs/ARCHITECTURE.md` + `docs/RESEARCH_PROTOCOL.md` (single source of truth) |
 | macro_micro / craft atomic as “main” agents | Track A = plain System One; Track B = **new staged-skills agent**; craft agents **omitted** from graded tree (PRIOR_LEARNINGS text only) |
 | Docker one-off + host uv | **Compose profiles** (§5) |
 
@@ -141,7 +141,7 @@ project_full/
   Dockerfile
   Dockerfile.proxy       # slim, no MAME deps if useful
   roms/                  # local only, gitignored
-  Proposal/
+  proposal/
 ```
 
 ---
@@ -235,7 +235,7 @@ Freeze a small set of named skills (example — finalize in US3/US5, keep ≤12)
 - Track B System One: category → **subset of `V`** → pick one (subsets partition/cover `V`; no skills outside `V`).
 - Temporary illegal options (e.g. none in v1 if no air-only skills beyond jump_in) dropped for **all** agents the same way.
 
-Proposal’s old six “intents” are narrative ancestors only; **scored path is shared `V` skills**.
+proposal’s old six “intents” are narrative ancestors only; **scored path is shared `V` skills**.
 
 ### Track A — flat choice over `V`
 

@@ -32,10 +32,10 @@ Instructor sign-off: proxy is the graded path; MAME OK for author/video; DIAMBRA
 | Compose + uv commands | `README.md`, `docs/REPRODUCIBILITY.md` |
 | Craft failure modes | `docs/PRIOR_LEARNINGS.md` |
 | Course rubric / video | `docs/COURSE_REQUIREMENTS.txt` |
-| Ollama System One setup | `Notes/system_one_local_setup.md` |
-| Ken moves / inputs | `Notes/characters/ken.md`, `Notes/sfiii_inputs.md` |
+| Ollama System One setup | `notes/system_one_local_setup.md` |
+| Ken moves / inputs | `notes/characters/ken.md`, `notes/sfiii_inputs.md` |
 | DIAMBRA→MAME status | `test/open_mame_status.md` |
-| Proposal | `Proposal/` |
+| proposal | `proposal/` |
 
 ## When finishing a story
 

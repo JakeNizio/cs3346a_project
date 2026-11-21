@@ -135,7 +135,7 @@ Character-specific which macro `special` uses → see [`characters/`](characters
 
 ## Adding another character
 
-1. Add `Notes/characters/<name>.md` (copy Ken’s tables: specials, SA, Wired?, macros).  
+1. Add `notes/characters/<name>.md` (copy Ken’s tables: specials, SA, Wired?, macros).  
 2. Link it from [`characters/README.md`](characters/README.md).  
 3. New `MACRO_*` names in `actions.py` + `macro_plan` branches.  
 4. Point executor / agent `last_special_macro` at them.  

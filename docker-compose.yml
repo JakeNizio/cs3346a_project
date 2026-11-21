@@ -6,8 +6,7 @@ services:
     image: ollama/ollama
     volumes:
       - ollama_data:/root/.ollama
-    ports:
-      - "11434:11434"
+    # No host ports — agents reach this only via Compose DNS (ollama:11434).
 
   proxy-agent:
     profiles: ["proxy"]

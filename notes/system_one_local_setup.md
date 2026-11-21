@@ -2,7 +2,7 @@
 
 **Audience.** You (or a coding agent) wiring the first live Ollama System One P1 into this repo.  
 **Depends on.** Heuristic baseline already working (`scripts/sfiii_baseline.py`).  
-**Source of graded scope.** [`Proposal/CS3346A_Project_Proposal.md`](../Proposal/CS3346A_Project_Proposal.md)  
+**Source of graded scope.** [`proposal/CS3346A_Project_Proposal.md`](../proposal/CS3346A_Project_Proposal.md)  
 **Current architecture.** [`CONTEXT.md`](CONTEXT.md)
 
 System One is **another intent source**, not a new button policy. It talks to the same `IntentExecutor` and `SFIIIEnv` as the heuristic.

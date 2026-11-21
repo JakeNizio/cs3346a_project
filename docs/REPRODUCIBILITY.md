@@ -58,3 +58,22 @@ Tolerance for aggregate match will be documented when fixtures land.
 | `proxy` | Slim Python image + Ollama dependency; headless; no ROM |
 | `sfiii` | Full Dockerfile + X11; mounts `./roms:ro`; ROM checksum gate |
 | `ollama` | Shared model volume (also pulled in by proxy/sfiii profiles) |
+
+Compose Ollama is self-contained (`ollama_data` volume) and not published on the host, so a local `ollama serve` on `11434` can stay up. Agents reach it only as `http://ollama:11434` on the Compose network. Debug with `docker compose --profile proxy exec ollama …`.
+
+## Teardown / wipe
+
+`docker compose run --rm` only removes the one-off agent container. Services started via `depends_on` (usually `ollama`) **stay up** until you tear the project down.
+
+```bash
+# Stop & remove project containers (keeps pulled images + ollama_data models)
+docker compose --profile proxy --profile sfiii down
+
+# Full wipe: containers + anonymous/named volumes (deletes Compose Ollama models in ollama_data)
+docker compose --profile proxy --profile sfiii down -v
+
+# Optional — reclaim images if you also want a cold rebuild next time
+docker compose --profile proxy --profile sfiii down -v --rmi local
+```
+
+Host `ollama serve` and `./roms/` are untouched. Re-pull models inside Compose after `down -v`.
