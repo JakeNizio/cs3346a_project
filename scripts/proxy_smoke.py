@@ -18,6 +18,7 @@ def main() -> int:
         "httpx",
         "agents.heuristic",
         "agents.system_one",
+        "contracts",
         "executor.intents",
         "eval.paths",
         "logging_util.decision_log",

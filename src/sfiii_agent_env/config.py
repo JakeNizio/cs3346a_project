@@ -7,7 +7,12 @@ import json
 
 @dataclass(frozen=True)
 class MatchConfig:
-    """Frozen match knobs written into every run log."""
+    """MAME/emulator knobs for SFIIIEnv.
+
+    Shared research fields (difficulty, intent_hold_k, seeds, model, env) live in
+    ``contracts.MatchConfig`` / ``configs/track_*.toml`` (US3). Keep these aligned
+    when constructing the env (e.g. copy difficulty + intent_hold_k from contracts).
+    """
 
     roms_path: str
     character: str = "Ken"

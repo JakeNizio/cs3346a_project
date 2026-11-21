@@ -45,4 +45,4 @@ Instructor sign-off: proxy is the graded path; MAME OK for author/video; DIAMBRA
 
 ## First slice order (from plan)
 
-US1 → US3 → US2 → US4 (US1+US2 done as of 2026-11-19; next is US3 then US4). US4b can run in parallel anytime after US1.
+US1 → US3 → US2 → US4 (US1–US3 done as of 2026-11-21; next is US4). US4b can run in parallel anytime after US1.

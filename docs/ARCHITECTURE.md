@@ -1,8 +1,9 @@
 # Architecture (contracts)
 
-**Status:** stub seeded in US1 — **freeze in US3**.
+**Status:** frozen in US3 (2026-11-21).
 
-Source detail: [`RESEARCH_PLAN.md`](RESEARCH_PLAN.md) §2–§3, §7–§8.
+Source detail: [`RESEARCH_PLAN.md`](RESEARCH_PLAN.md) §2–§3, §7–§8.  
+Code: `src/contracts/` (`POLICY_OBS_KEYS`, `MatchConfig`, `V`, `compact_state` v1).
 
 ## Dual path
 
@@ -11,39 +12,106 @@ Track A: obs → compact_state → skill ∈ V_legal(state) → executor → env
 Track B: obs → compact_state → category=f(state) → menu ⊆ V → skill → executor
 ```
 
-Env backends: **proxy** (graded) | **mame** (author/video). Same obs contract for policy keys.
+Env backends: **proxy** (graded) | **mame** (author/video). Same policy obs keys for both.
 
-## Shared skill vocabulary `V` (draft — lock in US3/US5)
+Track A choice mode is **flat over `V`** (`vocabulary.track_a_choice = "flat_over_V"`). Track B is interface-only (category → subset of the same `V`).
 
-See `configs/track_a.toml` `[vocabulary].skills`:
+## Shared skill vocabulary `V` (locked)
+
+Loaded from `configs/track_a.toml` / `track_b.toml` `[vocabulary].skills` (identical sets):
 
 `walk_in`, `retreat`, `block`, `st_mp`, `st_mk`, `cr_lk`, `jump_in_jmk`, `hadouken`, `shoryu`, `tick_throw`
 
-Supers (SA) are **out of `V` for v1**.
+- Every scored P1 (heuristic, Track A System One, Track B) uses this `V` only.
+- Supers (SA) are **out of `V` for v1**.
+- Hard preconditions (e.g. illegal air options) filter the same way for all agents.
 
-## Raw obs fields (keep)
+## Raw obs schema (plan §3)
 
-`own_health`, `opp_health`, `own_stun`, `opp_stun`, `own_super`, `own_super_count`, `own_super_max`, `timer`, `own_side`, `opp_side`, `own_x`, `opp_x`, `distance`, `own_y`, `opp_y`, `own_wins`, `opp_wins`, `stage`
+### Keep (policy inputs — both envs)
 
-## Add (both envs)
+| Field | Why |
+| --- | --- |
+| `own_health`, `opp_health` | Core score / danger |
+| `own_stun`, `opp_stun` | Pressure / stun threat |
+| `own_super`, `own_super_count`, `own_super_max` | Meter / SA readiness |
+| `timer` | Round urgency |
+| `own_side`, `opp_side` | Facing |
+| `own_x`, `opp_x`, `distance` | Range bands |
+| `own_y`, `opp_y` | Derive / cross-check air |
+| `own_wins`, `opp_wins` | Stage progress |
+| `stage` | Logging |
 
-`own_air`, `opp_air`, `round_active`, `meter_stock_ready`  
-(`p2_intent` proxy-only debug — never feed to P1)
+### Add (both envs; proxy must simulate)
 
-## `compact_state` schema `v1` (draft)
+| Field | Spec | Why |
+| --- | --- | --- |
+| `own_air`, `opp_air` | bool; Y delta ≥16 **or** explicit flag | Anti-air / no-throw-vs-air |
+| `round_active` | bool (`health ≥ 0` both) | Avoid garbage intents between rounds |
+| `meter_stock_ready` | bool (`own_super_count > 0`) | Clear SA signal for small models |
+
+Constant: `contracts.obs.POLICY_OBS_KEYS` = keep ∪ add.
+
+### Remove from policy inputs (may still exist in env/info)
+
+| Field | Action |
+| --- | --- |
+| `frame` / pixels | Never in Track A policy |
+| `own_character`, `opp_character` | Lock Ken; do not put in decision prompt |
+| `p2_intent` | Proxy-only debug — **never** feed to P1 |
+
+## `compact_state` schema `v1` (locked)
+
+Version string: `configs/track_*.toml` → `[compact_state].schema_version = "v1"`  
+Builder: `contracts.format_compact_state(obs, throw=…, near=…, far=…)`.
 
 ```text
 range={THROW|NEAR|MID|FAR}; own_hp={LOW|MID|HIGH}; opp_hp=…;
 meter_ready={YES|NO}; hp_danger={YES|NO}; score={AHEAD|EVEN|BEHIND};
-own_air=…; opp_air=…; timer=…; wins=W-L
+own_air={YES|NO}; opp_air={YES|NO}; timer=…; wins=W-L
 ```
 
-Band **names** locked; numeric thresholds per env in `configs/track_a.toml` `[ranges.*]`.
+| Locked everywhere | Per-env (then freeze) |
+| --- | --- |
+| Band **names** THROW / NEAR / MID / FAR | Distance cutoffs in `[ranges.proxy]` / `[ranges.mame]` |
+| Same bands for heuristic, Track A, Track B on a given env | Calibrate so bands *feel* like throw/poke/walk |
+| **HP scale + band ints** (one table) | — do **not** split by env |
+
+### Canonical HP scale (locked)
+
+Both proxy and MAME must emit `own_health` / `opp_health` on the **same** scale before banding. Freeze once in `[health]` / `contracts.HealthScale`:
+
+| Knob | Value | Meaning |
+| --- | --- | --- |
+| `max_hp` | 160 | Full bar (SFIII / MAME). Proxy damage in these units. |
+| `low` | 50 | → `own_hp=LOW` / `hp_danger=YES` |
+| `mid` | 100 | → `own_hp=MID` below this, else HIGH |
+| `score_margin` | 20 | AHEAD/BEHIND if HP gap `>` this |
+
+If an env’s internal units differ, **scale at the env boundary** — never add `[health.proxy]` / `[health.mame]`. Distance may still use per-env cutoffs; HP may not.
+
+## Shared `MatchConfig` / toml
+
+`contracts.MatchConfig` ← `contracts.load_match_config("configs/track_a.toml")`.
+
+| Field | Toml path |
+| --- | --- |
+| `difficulty` | `[match].difficulty` |
+| `intent_hold_k` | `[match].intent_hold_k` |
+| `env` | `[match].env` (`proxy` \| `mame`) |
+| `model` | `[model].name` |
+| `seeds` | `[seeds].dev`, `hold_out_start`, `hold_out_n` |
+| `skills` / Track A mode | `[vocabulary].skills`, `track_a_choice` |
+| `health` (shared) | `[health].max_hp`, `low`, `mid`, `score_margin` |
+| `compact_state_schema` | `[compact_state].schema_version` |
+
+MAME runtime still uses `sfiii_agent_env.config.MatchConfig` for ROM/emulator knobs (`roms_path`, `frame_ratio`, …). Research / eval knobs go through `contracts.MatchConfig`.
 
 ## Packages
 
 | Path | Role |
 | --- | --- |
+| `src/contracts/` | Obs keys, `V`, compact_state v1, shared MatchConfig |
 | `src/proxy_env/` | ROM-free Gymnasium env (US4) |
 | `src/sfiii_agent_env/` | Open MAME facade |
 | `src/executor/` | Skill/intent → button plans + hold K |
@@ -51,9 +119,6 @@ Band **names** locked; numeric thresholds per env in `configs/track_a.toml` `[ra
 | `src/eval/` | Trials + aggregates |
 | `src/logging_util/` | Decision JSONL |
 
-## TODO for US3
+## Contract test
 
-- [ ] Finalize obs schema tables here (not only in the plan)
-- [ ] Lock `V` + `compact_state` version string
-- [ ] Align `MatchConfig` / toml field names
-- [ ] Unit test: proxy obs keys ⊇ MAME policy keys
+`tests/test_obs_contract.py`: proxy sample obs keys ⊇ MAME policy keys (fixture equality on `POLICY_OBS_KEYS`).

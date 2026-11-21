@@ -1,4 +1,5 @@
-# Track B staged-skills (US10). Stub — freeze after Track A when possible.
+# Track B staged-skills (US10). Same V as Track A — interface ablation only.
+# Shared MatchConfig fields aligned with track_a (US3).
 
 [match]
 character = "Ken"
@@ -9,8 +10,14 @@ env = "proxy"
 [model]
 name = "tev1:0.8b"
 
-# Same V as Track A — interface ablation only
+[seeds]
+dev = [0, 49]
+hold_out_start = 1000
+hold_out_n = 50
+
 [vocabulary]
+# Identical V to Track A — no secret extras
+track_a_choice = "flat_over_V"
 skills = [
   "walk_in",
   "retreat",
@@ -24,7 +31,27 @@ skills = [
   "tick_throw",
 ]
 
-# category → menu ⊆ V (draft from plan)
+# Same canonical HP scale as Track A (not per-env).
+[health]
+max_hp = 160
+low = 50
+mid = 100
+score_margin = 20
+
+[ranges.proxy]
+throw = 55
+near = 80
+far = 140
+
+[ranges.mame]
+throw = 55
+near = 80
+far = 140
+
+[compact_state]
+schema_version = "v1"
+
+# category → menu ⊆ V (draft from plan; freeze with US10)
 [menus]
 anti_air = ["shoryu", "block", "st_mp"]
 defense = ["block", "retreat", "cr_lk"]

@@ -4,7 +4,7 @@
 **Plan copy:** [`docs/RESEARCH_PLAN.md`](docs/RESEARCH_PLAN.md)  
 **Agent briefing:** [`docs/AGENT_CONTEXT.md`](docs/AGENT_CONTEXT.md)  
 **Deadline:** Dec 7 (firm Dec 9)  
-**Last updated:** 2026-11-19
+**Last updated:** 2026-11-21
 
 Agents: pick the highest-priority story whose dependencies are **Done**. Update this file when a story’s status or AC checkboxes change.
 
@@ -27,7 +27,7 @@ Agents: pick the highest-priority story whose dependencies are **Done**. Update 
 | --- | --- | --- | --- | --- |
 | US1 | Seed lean `project_full` | P0 | **Done** | — |
 | US2 | Docker Compose profiles | P0 | **Done** | US1 |
-| US3 | Freeze shared state + intent contracts | P0 | Todo | US1 |
+| US3 | Freeze shared state + intent contracts | P0 | **Done** | US1 |
 | US4 | ProxyEnv + stronger frozen P2 | P1 | Todo | US3 |
 | US4b | Related-work starter → bibliography | P1 | Todo | US1 |
 | US5 | Locked shared `V` + Track A agents | P1 | Todo | US3, US4 |
@@ -39,7 +39,7 @@ Agents: pick the highest-priority story whose dependencies are **Done**. Update 
 | US11 | IEEE report | P3 | Todo | US9 (+ US10 if claiming ablation) |
 | US12 | Video + submit package | P3 | Todo | US11 |
 
-**Next up:** US3 (contracts) — can run in parallel with US4b bib seeds. US4 waits on US3.
+**Next up:** US4 (ProxyEnv) — deps US3 Done. US4b bib seeds can run in parallel anytime.
 
 **Cut order if behind:** Track C → shorter Track B N → MAME N reduction (keep proxy ≥50 Track A) → never cut US4–US7 or Track A hold-out.
 
@@ -85,17 +85,19 @@ Agents: pick the highest-priority story whose dependencies are **Done**. Update 
 
 ### US3 — Freeze shared state + intent contracts
 
-**Priority:** P0 · **Deps:** US1 · **Status:** Todo
+**Priority:** P0 · **Deps:** US1 · **Status:** Done (2026-11-21)
 
 **Story:** As an experimenter, proxy and MAME expose one obs/intent contract so agents are env-agnostic.
 
 **Acceptance criteria:**
 
-- [ ] Documented obs schema (§3 of plan) in `docs/ARCHITECTURE.md`
-- [ ] Shared skill vocabulary `V` locked in config; Track A = flat over `V`
-- [ ] `compact_state` schema versioned (e.g. `v1`)
-- [ ] Shared `MatchConfig` / toml fields: difficulty, `intent_hold_k`, seeds, model, env
-- [ ] Unit test: proxy sample obs keys ⊇ MAME policy keys (or fixture equality)
+- [x] Documented obs schema (§3 of plan) in `docs/ARCHITECTURE.md`
+- [x] Shared skill vocabulary `V` locked in config; Track A = flat over `V`
+- [x] `compact_state` schema versioned (e.g. `v1`)
+- [x] Shared `MatchConfig` / toml fields: difficulty, `intent_hold_k`, seeds, model, env
+- [x] Unit test: proxy sample obs keys ⊇ MAME policy keys (or fixture equality)
+
+**Notes:** `src/contracts/` locks POLICY_OBS_KEYS, V, compact_state v1, and toml-backed MatchConfig; MAME emits add-fields; fixture test in `tests/test_obs_contract.py`.
 
 ---
 

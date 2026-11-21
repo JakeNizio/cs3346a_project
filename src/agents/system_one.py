@@ -4,17 +4,17 @@ from typing import Any
 
 import httpx
 
+from contracts.compact_state import LOW_HEALTH, MID_HEALTH
 from executor.intents import INTENTS, Intent
 
 DEFAULT_MODEL = "tev1:0.8b"
 DEFAULT_URL = "http://localhost:11434/v1/systemone"
 
 # Match heuristic range bands (raw world-x units).
+# HP bands come from contracts.HealthScale (canonical max_hp=160).
 THROW_DISTANCE = 55
 NEAR_DISTANCE = 80
 FAR_DISTANCE = 140
-LOW_HEALTH = 50
-MID_HEALTH = 100
 
 # Criteria order matters a bit for tiny models: put situation-specific
 # intents first; keep approach last so it is not the default prior.

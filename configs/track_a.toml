@@ -1,4 +1,4 @@
-# Track A locked knobs (finalize in US3/US5). Stub for US1 scaffold.
+# Track A locked knobs (US3 freeze). Shared V; flat choice over V.
 
 [match]
 character = "Ken"
@@ -15,7 +15,8 @@ hold_out_start = 1000
 hold_out_n = 50
 
 [vocabulary]
-# Shared skill set V — freeze in US3/US5
+# Shared skill set V — locked US3; Track A = flat over V
+track_a_choice = "flat_over_V"
 skills = [
   "walk_in",
   "retreat",
@@ -29,8 +30,16 @@ skills = [
   "tick_throw",
 ]
 
+# Canonical HP scale (MAME bar). Both envs emit own_health/opp_health on this
+# scale — no per-env HP cutoffs. Proxy (US4) must use max_hp=160 damage units.
+[health]
+max_hp = 160
+low = 50
+mid = 100
+score_margin = 20
+
 [ranges.proxy]
-# Calibrate in US4; band *names* are locked (THROW/NEAR/MID/FAR)
+# Distance only: calibrate in US4; band *names* locked (THROW/NEAR/MID/FAR)
 throw = 55
 near = 80
 far = 140

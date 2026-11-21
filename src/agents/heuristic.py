@@ -2,13 +2,14 @@ from __future__ import annotations
 
 from typing import Any
 
+from contracts.compact_state import LOW_HEALTH
 from executor.intents import Intent
 
 # Tunable range bands in raw world-x units (verified after first runs).
+# HP uses canonical scale (max 160) — see contracts.HealthScale / configs [health].
 NEAR_DISTANCE = 80
 FAR_DISTANCE = 140
 THROW_DISTANCE = 55
-LOW_HEALTH = 50
 
 
 def heuristic(state: dict[str, Any]) -> Intent:

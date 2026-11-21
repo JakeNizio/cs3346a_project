@@ -16,6 +16,11 @@ except ImportError as exc:  # pragma: no cover - optional mame extra
         "Install with: uv sync --extra mame"
     ) from exc
 
+from contracts.obs import (
+    derive_air_flags,
+    derive_meter_stock_ready,
+    derive_round_active,
+)
 from sfiii_agent_env.mame_buttons import Actions
 
 from sfiii_agent_env.actions import decode_multidiscrete
@@ -90,6 +95,11 @@ class SFIIIEnv(Env):
             "own_wins": spaces.Box(0, 2, shape=(), dtype=np.uint8),
             "opp_wins": spaces.Box(0, 2, shape=(), dtype=np.uint8),
             "stage": spaces.Box(1, 10, shape=(), dtype=np.uint8),
+            # US3 contract adds (POLICY_OBS_KEYS)
+            "own_air": spaces.Discrete(2),
+            "opp_air": spaces.Discrete(2),
+            "round_active": spaces.Discrete(2),
+            "meter_stock_ready": spaces.Discrete(2),
         }
         if include_frame:
             obs_spaces["frame"] = spaces.Box(
@@ -224,6 +234,7 @@ class SFIIIEnv(Env):
         # Normalize super into ~0-128 style when max bar known; keep raw otherwise.
         own_super = min(128, int(128 * (stocks * max_bar + bar) / max(1, int(self._data["superMaxStocksP1"]) * max_bar)))
 
+        own_air, opp_air = derive_air_flags(own_y, opp_y)
         obs: dict[str, Any] = {
             "own_health": np.int16(own_h),
             "opp_health": np.int16(opp_h),
@@ -243,6 +254,11 @@ class SFIIIEnv(Env):
             "own_wins": np.uint8(int(self._data["winsP1"])),
             "opp_wins": np.uint8(int(self._data["winsP2"])),
             "stage": np.uint8(self.stage),
+            "own_air": bool(own_air),
+            "opp_air": bool(opp_air),
+            "round_active": bool(derive_round_active(own_h, opp_h)),
+            "meter_stock_ready": bool(derive_meter_stock_ready(stocks)),
+            # Present in env but excluded from POLICY_OBS_KEYS / prompts
             "own_character": self.config.character,
             "opp_character": char_name(int(self._data["characterP2"])),
         }
