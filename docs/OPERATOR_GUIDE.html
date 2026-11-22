@@ -242,6 +242,12 @@
       font-size: 0.78rem;
       color: var(--muted);
     }
+    .phase.done > header {
+      background: var(--ok-soft);
+      border-bottom-color: #b5d4bc;
+    }
+    .phase.done > header h3 { color: var(--ok); }
+    .phase.done > header .when { color: var(--ok); font-weight: 600; }
     .phase .body { padding: 1rem; }
     .phase .body h4 {
       margin: 1rem 0 0.4rem;
@@ -264,6 +270,11 @@
       left: 0;
       font-family: var(--mono);
     }
+    .checks li.done::before {
+      content: "☑";
+      color: var(--ok);
+    }
+    .checks li.done { color: var(--muted); }
 
     .grade-bar {
       display: grid;
@@ -464,22 +475,23 @@ docker compose --profile proxy run --rm proxy-agent \
 
     <!-- NOW -->
     <section id="now">
-      <h2>4. Where you are right now (2026-11-19)</h2>
+      <h2>4. Where you are right now (2026-11-21)</h2>
       <table>
         <thead><tr><th>ID</th><th>Status</th><th>Your next action</th></tr></thead>
         <tbody>
-          <tr class="done"><td>US1</td><td>Done</td><td>Study tree + cut list once (15–20 min) — §6 US1</td></tr>
-          <tr class="done"><td>US2</td><td>Done</td><td>Run proxy Compose smoke yourself once</td></tr>
-          <tr class="next"><td>US3</td><td>Next</td><td>Prompt Cursor for contracts; you review/freeze language</td></tr>
-          <tr><td>US4b</td><td>Parallel</td><td>Start citation reading this week — don’t leave to Dec 4</td></tr>
+          <tr class="done"><td>US1</td><td>Done</td><td>Foundation — lean tree + cut list</td></tr>
+          <tr class="done"><td>US2</td><td>Done</td><td>Compose profiles; proxy smoke without ROM</td></tr>
+          <tr class="done"><td>US3</td><td>Done</td><td>Contracts frozen — <code>src/contracts/</code> + ARCHITECTURE</td></tr>
+          <tr class="next"><td>US4</td><td>Next</td><td>Prompt Cursor for ProxyEnv + frozen P2; you verify seed→trajectory</td></tr>
+          <tr><td>US4b</td><td>Parallel</td><td>Read 2–3 seeds in <code>report/references/starter.md</code>; keep adding IEEE refs</td></tr>
         </tbody>
       </table>
-      <div class="callout stop">
-        <p class="label">Stop before US4</p>
+      <div class="callout ok">
+        <p class="label">Phase A locked</p>
         <p>
-          Do not let Cursor invent ProxyEnv physics until US3 obs / <code>V</code> /
-          <code>compact_state</code> are written down and you agree they match the plan.
-          Wrong contracts = wasted weeks.
+          US3 obs / <code>V</code> / <code>compact_state</code> / canonical HP scale are frozen.
+          Proceed to US4 — ProxyEnv must emit health on <code>max_hp=160</code> and honor
+          <code>POLICY_OBS_KEYS</code>.
         </p>
       </div>
     </section>
@@ -488,22 +500,29 @@ docker compose --profile proxy run --rm proxy-agent \
     <section id="calendar">
       <h2>5. Week-by-week operator plan</h2>
 
-      <div class="phase">
+      <div class="phase done">
         <header>
           <h3>Phase A — Foundation lock</h3>
-          <span class="when">Nov 19–21 · US3 (+ wrap US1/US2 study)</span>
+          <span class="when">Nov 19–21 · US1–US3 · Done</span>
         </header>
         <div class="body">
           <h4>You do</h4>
           <ul class="checks">
-            <li>Study US1/US2 artifacts (tree, Compose, no-ROM policy)</li>
-            <li>Prompt US3; personally approve final wording of <code>V</code> and compact_state</li>
-            <li>Kick off US4b: create <code>report/references/starter.md</code> seeds; read 2–3 papers</li>
-            <li>Confirm legal <code>sfiii3n.zip</code> on disk for later MAME (do not commit)</li>
+            <li class="done">Study US1/US2 artifacts (tree, Compose, no-ROM policy)</li>
+            <li class="done">Prompt US3; personally approve final wording of <code>V</code> and compact_state</li>
+            <li class="done">Kick off US4b: create <code>report/references/starter.md</code> seeds; read 2–3 papers</li>
+            <li class="done">Confirm legal <code>sfiii3n.zip</code> on disk for later MAME (do not commit)</li>
           </ul>
           <h4>Done when</h4>
           <p>You can draw the Track A pipeline on paper without looking:
             obs → compact_state → skill ∈ V → executor → env.</p>
+          <div class="callout ok">
+            <p class="label">Closed 2026-11-21</p>
+            <p>
+              Contracts in <code>src/contracts/</code> + <code>docs/ARCHITECTURE.md</code>;
+              bib kickoff at <code>report/references/starter.md</code>. Continue reading into Phase B.
+            </p>
+          </div>
         </div>
       </div>
 
@@ -628,22 +647,21 @@ docker compose --profile proxy run --rm proxy-agent \
         </div>
       </div>
 
-      <div class="phase">
-        <header><h3>US3 — Freeze contracts</h3><span class="when">Do next</span></header>
+      <div class="phase done">
+        <header><h3>US3 — Freeze contracts</h3><span class="when">Done 2026-11-21</span></header>
         <div class="body">
-          <h4>Prompt Cursor</h4>
-          <p>“Complete US3 per PROJECT_MANAGEMENT. Document obs schema in ARCHITECTURE.md, lock V in config, version compact_state, align MatchConfig/toml, add the unit test. Update PM when Done.”</p>
-          <h4>You decide</h4>
+          <h4>Delivered</h4>
           <ul class="checks">
-            <li>Final skill list ≤12 matches the plan intent</li>
-            <li>Range band <em>names</em> locked even if proxy thresholds differ</li>
+            <li class="done">Obs schema in <code>docs/ARCHITECTURE.md</code> + <code>POLICY_OBS_KEYS</code></li>
+            <li class="done">Shared <code>V</code> + <code>flat_over_V</code> in track tomls</li>
+            <li class="done"><code>compact_state</code> v1 + canonical HP scale (<code>max_hp=160</code>)</li>
+            <li class="done">Shared <code>contracts.MatchConfig</code>; fixture unit test</li>
           </ul>
-          <div class="callout stop">
-            <p class="label">Stop &amp; study (~45–60 min) — critical</p>
+          <div class="callout ok">
+            <p class="label">Frozen — do not reopen casually</p>
             <p>
-              Read all of <code>docs/ARCHITECTURE.md</code> and the US3 sections of the plan.
-              Quiz yourself: which fields are policy inputs? What must never reach P1?
-              Do not start US4 until this is solid.
+              Re-read <code>docs/ARCHITECTURE.md</code> before prompting US4. Proxy must honor
+              the same policy keys and HP scale. Track B still uses the same <code>V</code>.
             </p>
           </div>
         </div>
