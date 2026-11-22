@@ -1,5 +1,7 @@
-# Capcom ROM / binaries — never index
-roms/
+# Capcom ROM / binaries — never index the zip (keep roms/ visible so .gitkeep
+# is not hidden behind an empty sandbox mount of the whole directory).
+roms/*.zip
+roms/sfiii3n.zip
 *.zip
 sfiii3n.zip
 
