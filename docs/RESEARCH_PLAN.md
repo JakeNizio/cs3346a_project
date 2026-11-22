@@ -192,18 +192,20 @@ Everyone shares the same specials in `V`; nobody gets exclusive SA access.
 
 Dev `0–49` vs hold-out `1000–1049` are disjoint **episode IDs** (not “edits”).
 
-**Proxy (fully under our control) — seed S on `reset` sets** (deterministic; **decorrelated** factors — do not drive everything from `S % 3`):
+**Proxy (fully under our control) — seed S on `reset` sets** (deterministic; **decorrelated** + **well-mixed** factors — do not drive everything from `S % 3`, and do not assign opening distance in `S // 27` blocks):
 
 | Effect | How |
 | --- | --- |
 | Episode identity | Logged as `seed=S`; hold-out never reuses dev S |
-| P2 throw-mix phase | `phase_throw = S % 3` |
-| P2 special cadence phase | `phase_special = (S // 3) % N` |
-| P2 hold length | `K_p2 = [4,6,8][(S // 9) % 3]` — independent of throw phase |
-| Opening spacing | `open_dist = DIST_TABLE[(S // 27) % len(DIST_TABLE)]` |
-| Opening side | `(S // 81) % 2` |
-| Timer start (optional) | Separate table index from higher bits of S |
+| P2 throw-mix phase | `phase_throw = _mix(S, salt_throw) % 3` |
+| P2 special cadence phase | `phase_special = _mix(S, salt_special) % N` |
+| P2 hold length | `K_p2 = [4,6,8][_mix(S, salt_k) % 3]` — independent salt |
+| Opening spacing | `open_dist = DIST_TABLE[_mix(S, salt_dist) % len(DIST_TABLE)]` |
+| Opening side | `_mix(S, salt_side) % 2` |
+| Timer start (optional) | `TIMER_TABLE[_mix(S, salt_timer) % len]` |
 | Trajectory reproducibility | Same S + same **deterministic** P1 (heuristic) → identical path; System One may still vary (see transparency) |
+
+Implementation: `src/proxy_env/seeds.py`. Goal: every 50-seed band (dev / hold-out) sees an approximately uniform mix of distances/sides — not stratified win-rate by band.
 
 **Proxy — seed does *not* change (locked across the study):** P1 `intent_hold_k`, P1 intent vocab, heuristic constants, System One prompts/weights, P2 *rule table* (the if/else policy), damage formula, success criterion.
 

@@ -28,6 +28,7 @@ Instructor sign-off: proxy is the graded path; MAME OK for author/video; DIAMBRA
 | Full plan + AC source | `docs/RESEARCH_PLAN.md` |
 | Story status / checkboxes | `PROJECT_MANAGEMENT.md` |
 | Obs / `V` / compact_state | `docs/ARCHITECTURE.md` (US3) |
+| Proxy P2 wall / physics | `docs/P2_POLICY.md`, `docs/PROXY_PHYSICS.md` (US4) |
 | Dev/freeze/hold-out rules | `docs/RESEARCH_PROTOCOL.md` |
 | Compose + uv commands | `README.md`, `docs/REPRODUCIBILITY.md` |
 | Craft failure modes | `docs/PRIOR_LEARNINGS.md` |
@@ -45,4 +46,4 @@ Instructor sign-off: proxy is the graded path; MAME OK for author/video; DIAMBRA
 
 ## First slice order (from plan)
 
-US1 → US3 → US2 → US4 (US1–US3 done as of 2026-11-21; next is US4). US4b can run in parallel anytime after US1.
+US1 → US3 → US2 → US4 (done 2026-11-22). Next: US5. US4b can run in parallel anytime after US1.

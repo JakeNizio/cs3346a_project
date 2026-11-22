@@ -4,7 +4,7 @@
 **Plan copy:** [`docs/RESEARCH_PLAN.md`](docs/RESEARCH_PLAN.md)  
 **Agent briefing:** [`docs/AGENT_CONTEXT.md`](docs/AGENT_CONTEXT.md)  
 **Deadline:** Dec 7 (firm Dec 9)  
-**Last updated:** 2026-11-21
+**Last updated:** 2026-11-22
 
 Agents: pick the highest-priority story whose dependencies are **Done**. Update this file when a story’s status or AC checkboxes change.
 
@@ -28,7 +28,7 @@ Agents: pick the highest-priority story whose dependencies are **Done**. Update 
 | US1 | Seed lean `project_full` | P0 | **Done** | — |
 | US2 | Docker Compose profiles | P0 | **Done** | US1 |
 | US3 | Freeze shared state + intent contracts | P0 | **Done** | US1 |
-| US4 | ProxyEnv + stronger frozen P2 | P1 | Todo | US3 |
+| US4 | ProxyEnv + stronger frozen P2 | P1 | **Done** | US3 |
 | US4b | Related-work starter → bibliography | P1 | Todo | US1 |
 | US5 | Locked shared `V` + Track A agents | P1 | Todo | US3, US4 |
 | US6 | Eval harness, metrics, test sequence CLI | P1 | Todo | US4, US5 |
@@ -39,7 +39,7 @@ Agents: pick the highest-priority story whose dependencies are **Done**. Update 
 | US11 | IEEE report | P3 | Todo | US9 (+ US10 if claiming ablation) |
 | US12 | Video + submit package | P3 | Todo | US11 |
 
-**Next up:** US4 (ProxyEnv) — deps US3 Done. US4b bib seeds can run in parallel anytime.
+**Next up:** US5 (locked `V` agents) — deps US3+US4 Done. US4b bib can still run in parallel.
 
 **Cut order if behind:** Track C → shorter Track B N → MAME N reduction (keep proxy ≥50 Track A) → never cut US4–US7 or Track A hold-out.
 
@@ -79,7 +79,7 @@ Agents: pick the highest-priority story whose dependencies are **Done**. Update 
 - [x] Docs show both compose and host `uv` commands (README + `docs/REPRODUCIBILITY.md`)
 - [x] No ROM in image layers
 
-**Notes:** Full ProxyEnv episode is US4; proxy smoke currently validates lean imports only.
+**Notes:** Compose profiles + ROM gate done. ProxyEnv episode landed in US4; `proxy_smoke` resets ProxyEnv.
 
 ---
 
@@ -105,18 +105,20 @@ Agents: pick the highest-priority story whose dependencies are **Done**. Update 
 
 ### US4 — ProxyEnv + stronger frozen P2
 
-**Priority:** P1 · **Deps:** US3 · **Status:** Todo
+**Priority:** P1 · **Deps:** US3 · **Status:** Done (2026-11-22)
 
 **Story:** As a researcher, I have a ROM-free proxy with a slightly stronger deterministic P2 wall (AI-drafted rules, then frozen).
 
 **Acceptance criteria:**
 
-- [ ] `src/proxy_env/` Gymnasium env; stage = first to 2 round wins
-- [ ] P2 policy documented in `docs/P2_POLICY.md`; AI used only to draft, not at eval time
-- [ ] Deterministic for fixed seed; decorrelated seed factors (plan § seeds table)
-- [ ] Dev check: heuristic win rate vs P2 is not trivially ≈100% (record in hypotheses/notes)
-- [ ] `run_episode.py --env proxy --agent heuristic` completes one stage
-- [ ] Same seed → same trajectory hash for heuristic P1
+- [x] `src/proxy_env/` Gymnasium env; stage = first to 2 round wins
+- [x] P2 policy documented in `docs/P2_POLICY.md`; AI used only to draft, not at eval time
+- [x] Deterministic for fixed seed; decorrelated seed factors (plan § seeds table)
+- [x] Dev check: heuristic win rate vs P2 is not trivially ≈100% (record in hypotheses/notes)
+- [x] `run_episode.py --env proxy --agent heuristic` completes one stage
+- [x] Same seed → same trajectory hash for heuristic P1
+
+**Notes:** ProxyEnv on shared `V` (per-skill physics + lingering hadouken); P2 frozen (far FB + dense mid); mixed seed factors; large-N heuristic WR ~0.44 (`notes/proxy_us4_dev_check.md`); trajectory hash in `tests/test_proxy_env.py`. Heuristic still intent→skill bridge until US5.
 
 ---
 

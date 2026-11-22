@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Headless proxy-profile smoke (no ROM).
 
-Until US4 lands ProxyEnv, this verifies the slim image can import graded
-packages and that SFIII_ROMS is not required.
+Imports graded packages and constructs ProxyEnv (US4). Full stage:
+``uv run python scripts/run_episode.py --env proxy --agent heuristic``.
 """
 
 from __future__ import annotations
@@ -29,6 +29,15 @@ def main() -> int:
         importlib.import_module(name)
         print(f"ok import {name}", flush=True)
 
+    from proxy_env import ProxyEnv
+
+    env = ProxyEnv()
+    obs, info = env.reset(seed=0)
+    assert "own_health" in obs and obs["own_health"] == 160
+    assert "k_p2" in info
+    env.close()
+    print("ok ProxyEnv reset seed=0", flush=True)
+
     # Graded proxy path must not require mametoolkit
     try:
         importlib.import_module("MAMEToolkit")
@@ -36,11 +45,7 @@ def main() -> int:
     except ImportError:
         print("ok: MAMEToolkit absent (proxy-only install)", flush=True)
 
-    print(
-        "proxy_smoke: headless imports OK (no ROM). "
-        "Full ProxyEnv episode lands in US4.",
-        flush=True,
-    )
+    print("proxy_smoke: headless ProxyEnv OK (no ROM).", flush=True)
     return 0
 
 

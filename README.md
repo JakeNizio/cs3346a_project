@@ -19,6 +19,7 @@ uv sync                     # proxy / graded deps (no MAME)
 uv sync --extra mame
 
 uv run python scripts/proxy_smoke.py   # headless, no ROM
+uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --print-hash
 
 # MAME (author machine — ROM required)
 mkdir -p roms && cp /path/to/sfiii3n.zip roms/

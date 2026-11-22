@@ -468,30 +468,30 @@ uv run python scripts/proxy_smoke.py
 docker compose --profile proxy run --rm proxy-agent \
   python scripts/proxy_smoke.py
 
-# After US4+ exist (names may match plan):
-# uv run python scripts/run_episode.py --env proxy --agent heuristic
+uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --print-hash
 # uv run python scripts/run_eval.py --track A --env proxy --config configs/track_a.toml --dry-run</pre>
     </section>
 
     <!-- NOW -->
     <section id="now">
-      <h2>4. Where you are right now (2026-11-21)</h2>
+      <h2>4. Where you are right now (2026-11-22)</h2>
       <table>
         <thead><tr><th>ID</th><th>Status</th><th>Your next action</th></tr></thead>
         <tbody>
           <tr class="done"><td>US1</td><td>Done</td><td>Foundation — lean tree + cut list</td></tr>
           <tr class="done"><td>US2</td><td>Done</td><td>Compose profiles; proxy smoke without ROM</td></tr>
           <tr class="done"><td>US3</td><td>Done</td><td>Contracts frozen — <code>src/contracts/</code> + ARCHITECTURE</td></tr>
-          <tr class="next"><td>US4</td><td>Next</td><td>Prompt Cursor for ProxyEnv + frozen P2; you verify seed→trajectory</td></tr>
+          <tr class="done"><td>US4</td><td>Done</td><td>ProxyEnv + frozen P2 on shared <code>V</code>; see <code>P2_POLICY</code> / <code>PROXY_PHYSICS</code></td></tr>
+          <tr class="next"><td>US5</td><td>Next</td><td>Heuristic + System One emit skills ∈ <code>V</code> (drop intent bridge)</td></tr>
           <tr><td>US4b</td><td>Parallel</td><td>Read 2–3 seeds in <code>report/references/starter.md</code>; keep adding IEEE refs</td></tr>
         </tbody>
       </table>
       <div class="callout ok">
-        <p class="label">Phase A locked</p>
+        <p class="label">Proxy wall frozen</p>
         <p>
-          US3 obs / <code>V</code> / <code>compact_state</code> / canonical HP scale are frozen.
-          Proceed to US4 — ProxyEnv must emit health on <code>max_hp=160</code> and honor
-          <code>POLICY_OBS_KEYS</code>.
+          US4 done: per-skill proxy physics, lingering hadouken, mixed seeds, P2 on same <code>V</code>.
+          Large-N heuristic WR ~0.44 (<code>notes/proxy_us4_dev_check.md</code>).
+          Next: US5 — agents choose skills ∈ <code>V</code> directly.
         </p>
       </div>
     </section>
@@ -667,22 +667,20 @@ docker compose --profile proxy run --rm proxy-agent \
         </div>
       </div>
 
-      <div class="phase">
-        <header><h3>US4 — ProxyEnv + P2 wall</h3><span class="when">Nov 22–</span></header>
+      <div class="phase done">
+        <header><h3>US4 — ProxyEnv + P2 wall</h3><span class="when">Nov 22 · Done</span></header>
         <div class="body">
-          <h4>Prompt Cursor</h4>
-          <p>“Implement US4. Deterministic P2 from plan skeleton; document P2_POLICY + PROXY_PHYSICS; decorrelated seed factors; heuristic episode + trajectory hash test.”</p>
-          <h4>You verify</h4>
+          <h4>Shipped</h4>
           <ul class="checks">
-            <li>Same seed → same heuristic trajectory</li>
-            <li>Heuristic win rate vs P2 is not ~100% on a few dev seeds</li>
-            <li>P2 is not a live System One</li>
+            <li class="done"><code>scripts/run_episode.py --env proxy --agent heuristic</code></li>
+            <li class="done">Same seed → same trajectory hash (<code>tests/test_proxy_env.py</code>)</li>
+            <li class="done">Docs: <code>P2_POLICY.md</code>, <code>PROXY_PHYSICS.md</code>; note in <code>notes/proxy_us4_dev_check.md</code></li>
           </ul>
-          <div class="callout stop">
-            <p class="label">Stop &amp; study (~40 min)</p>
+          <div class="callout ok">
+            <p class="label">Closed 2026-11-22</p>
             <p>
-              Read physics + P2 docs. Understand what can transfer to MAME and what cannot (RQ4).
-              Freeze proxy numbers after calibration — do not retune after Track A freeze later.
+              Shared <code>V</code> physics + lingering hadouken; P2 frozen on same skills; mixed seed factors.
+              Do not retune proxy after Track A freeze. Heuristic still intent→skill until US5.
             </p>
           </div>
         </div>

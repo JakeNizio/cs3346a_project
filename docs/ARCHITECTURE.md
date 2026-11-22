@@ -112,13 +112,22 @@ MAME runtime still uses `sfiii_agent_env.config.MatchConfig` for ROM/emulator kn
 | Path | Role |
 | --- | --- |
 | `src/contracts/` | Obs keys, `V`, compact_state v1, shared MatchConfig |
-| `src/proxy_env/` | ROM-free Gymnasium env (US4) |
+| `src/proxy_env/` | ROM-free Gymnasium env + frozen P2 (US4) |
 | `src/sfiii_agent_env/` | Open MAME facade |
 | `src/executor/` | Skill/intent → button plans + hold K |
 | `src/agents/` | `heuristic`, `system_one`, later `staged_skills` |
 | `src/eval/` | Trials + aggregates |
 | `src/logging_util/` | Decision JSONL |
 
+## Proxy wall (US4)
+
+- Stage = first to 2 round wins; HP on canonical `max_hp=160`.
+- Action space = Discrete over locked **`V`**; per-skill range/damage rows (SFIII-ish roles).
+- P2 also picks from `V`: [`P2_POLICY.md`](P2_POLICY.md) · physics: [`PROXY_PHYSICS.md`](PROXY_PHYSICS.md).
+- Decorrelated seed factors: `proxy_env.seeds.derive_seed_factors`.
+- Episode CLI: `scripts/run_episode.py --env proxy --agent heuristic` (heuristic intents → default skills until US5).
+
 ## Contract test
 
-`tests/test_obs_contract.py`: proxy sample obs keys ⊇ MAME policy keys (fixture equality on `POLICY_OBS_KEYS`).
+`tests/test_obs_contract.py`: proxy sample obs keys ⊇ MAME policy keys (fixture equality on `POLICY_OBS_KEYS`).  
+`tests/test_proxy_env.py`: determinism + trajectory hash (US4).

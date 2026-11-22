@@ -13,15 +13,18 @@ THROW_DISTANCE = 55
 
 
 def heuristic(state: dict[str, Any]) -> Intent:
+    """Locked P1 baseline (plan §8). Still emits intents; proxy maps → ``V`` skills.
+
+    Motion specials (hadouken / shoryu) do not require SA stocks — matches SFIII
+    and proxy ``V`` physics. US5 will emit skills ∈ ``V`` directly.
+    """
     own_h = int(state["own_health"])
     opp_h = int(state["opp_health"])
     if own_h < 0 or opp_h < 0:
         return "approach"  # executor / loop should no-op until live
 
-    own_super = int(state["own_super"])
-    own_count = int(state["own_super_count"])
-    own_max = int(state["own_super_max"])
     distance = int(state["distance"])
+    opp_air = bool(state.get("opp_air", False))
 
     # Low HP: don't turtle forever. Space out, grab if they're stuck on you.
     if own_h < LOW_HEALTH:
@@ -31,13 +34,17 @@ def heuristic(state: dict[str, Any]) -> Intent:
             return "retreat"
         return "attack"
 
-    if own_super >= 100 and own_count < own_max and distance <= NEAR_DISTANCE:
+    # Anti-air / close DP — bridge maps special+air → shoryu.
+    if opp_air and distance <= NEAR_DISTANCE:
+        return "special"
+
+    # Fireball space (MID): bridge maps special → hadouken.
+    if NEAR_DISTANCE < distance <= FAR_DISTANCE:
         return "special"
 
     if distance <= THROW_DISTANCE:
         return "throw"
     if distance > FAR_DISTANCE:
         return "approach"
-    if distance > NEAR_DISTANCE:
-        return "approach"
+    # NEAR: poke (→ st_mp).
     return "attack"
