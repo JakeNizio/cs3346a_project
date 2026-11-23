@@ -681,13 +681,14 @@ Dependencies flow downward. Agents should pick the highest priority story whose 
 #### US6 — Eval harness, metrics, test sequence CLI
 **Priority:** P1  
 **Deps:** US4, US5  
+**Status:** Done (2026-11-22) — see `PROJECT_MANAGEMENT.md`  
 **Story:** As a researcher, one CLI runs the protocol metrics and refuses ambiguous runs.  
 **AC:**
-- [ ] `run_eval.py` writes trial + aggregate JSON with §5 metric schema
-- [ ] Flags: `--track`, `--env`, `--config`, `--seeds`, `--n`, `--agent`, `--model`
-- [ ] Aggregate includes win rate, HP margins, latency, specials, intent_counts, config_hash, git commit
-- [ ] `experiments/PROTOCOL.md` encodes the §5 sequence
-- [ ] Command dry-run prints plan (N, seeds, agent) without executing if `--dry-run`
+- [x] `run_eval.py` writes trial + aggregate JSON with §5 metric schema
+- [x] Flags: `--track`, `--env`, `--config`, `--seeds`, `--n`, `--agent`, `--model`
+- [x] Aggregate includes win rate, HP margins, latency, specials, intent_counts, config_hash, git commit
+- [x] `experiments/PROTOCOL.md` encodes the §5 sequence
+- [x] Command dry-run prints plan (N, seeds, agent) without executing if `--dry-run`
 
 #### US7 — Replay + TA fixtures
 **Priority:** P1  

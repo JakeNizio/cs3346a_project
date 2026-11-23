@@ -1,7 +1,7 @@
 # Research protocol
 
-**Status:** stub seeded in US1 — operationalize in US6–US8.  
-Full rules: [`RESEARCH_PLAN.md`](RESEARCH_PLAN.md) §4–§5.
+**Status:** US6 eval harness live (2026-11-22); improve loop / freeze in US8.  
+Full rules: [`RESEARCH_PLAN.md`](RESEARCH_PLAN.md) §4–§5. CLI: `scripts/run_eval.py`.
 
 ## Loop
 

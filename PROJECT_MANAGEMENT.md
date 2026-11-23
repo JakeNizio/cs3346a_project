@@ -31,7 +31,7 @@ Agents: pick the highest-priority story whose dependencies are **Done**. Update 
 | US4 | ProxyEnv + stronger frozen P2 | P1 | **Done** | US3 |
 | US4b | Related-work starter → bibliography | P1 | Todo | US1 |
 | US5 | Locked shared `V` + Track A agents | P1 | **Done** | US3, US4 |
-| US6 | Eval harness, metrics, test sequence CLI | P1 | Todo | US4, US5 |
+| US6 | Eval harness, metrics, test sequence CLI | P1 | **Done** | US4, US5 |
 | US7 | Replay + TA fixtures | P1 | Todo | US6 |
 | US8 | Scientific improve loop (dev only) | P2 | Todo | US6 |
 | US9 | Scored Track A hold-out | P2 | Todo | US6, US7, US8 |
@@ -39,7 +39,7 @@ Agents: pick the highest-priority story whose dependencies are **Done**. Update 
 | US11 | IEEE report | P3 | Todo | US9 (+ US10 if claiming ablation) |
 | US12 | Video + submit package | P3 | Todo | US11 |
 
-**Next up:** US6 (eval harness) — deps US4+US5 Done. US4b bib can still run in parallel.
+**Next up:** US7 (replay fixtures) — deps US6 Done. After US6: operator-scheduled proxy fight-shaped recal (not an AC). US4b bib can still run in parallel.
 
 **Cut order if behind:** Track C → shorter Track B N → MAME N reduction (keep proxy ≥50 Track A) → never cut US4–US7 or Track A hold-out.
 
@@ -156,17 +156,19 @@ Agents: pick the highest-priority story whose dependencies are **Done**. Update 
 
 ### US6 — Eval harness, metrics, test sequence CLI
 
-**Priority:** P1 · **Deps:** US4, US5 · **Status:** Todo
+**Priority:** P1 · **Deps:** US4, US5 · **Status:** Done (2026-11-22)
 
 **Story:** As a researcher, one CLI runs the protocol metrics and refuses ambiguous runs.
 
 **Acceptance criteria:**
 
-- [ ] `run_eval.py` writes trial + aggregate JSON with plan §5 metric schema
-- [ ] Flags: `--track`, `--env`, `--config`, `--seeds`, `--n`, `--agent`, `--model`
-- [ ] Aggregate includes win rate, HP margins, latency, specials, intent_counts, config_hash, git commit
-- [ ] `experiments/PROTOCOL.md` encodes the §5 sequence
-- [ ] Command dry-run prints plan (N, seeds, agent) without executing if `--dry-run`
+- [x] `run_eval.py` writes trial + aggregate JSON with plan §5 metric schema
+- [x] Flags: `--track`, `--env`, `--config`, `--seeds`, `--n`, `--agent`, `--model`
+- [x] Aggregate includes win rate, HP margins, latency, specials, intent_counts, config_hash, git commit
+- [x] `experiments/PROTOCOL.md` encodes the §5 sequence
+- [x] Command dry-run prints plan (N, seeds, agent) without executing if `--dry-run`
+
+**Notes:** `scripts/run_eval.py` + `eval.proxy_trial` / §5 aggregate (Wilson, HP margin CI, latency median/IQR, specials, intent_counts, config_hash, git_commit); refuses missing seeds/n, track↔config mismatch, craft agents, Track B execute until US10; `--dry-run` plan only (2026-11-22).
 
 **After US6 (before US8):** operator-scheduled **proxy fight-shaped recalibration** (softer damage / longer rounds on dev seeds; re-check heuristic WR). See `docs/PROXY_PHYSICS.md` and `docs/RESEARCH_PROTOCOL.md`. Not an AC of US6 itself.
 

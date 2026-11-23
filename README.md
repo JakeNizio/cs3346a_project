@@ -20,6 +20,8 @@ uv sync --extra mame
 
 uv run python scripts/proxy_smoke.py   # headless, no ROM
 uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --print-hash
+uv run python scripts/run_eval.py --track A --env proxy \
+  --config configs/track_a.toml --agent heuristic --n 2 --dry-run
 
 # MAME (author machine — ROM required)
 mkdir -p roms && cp /path/to/sfiii3n.zip roms/
@@ -72,7 +74,7 @@ src/sfiii_agent_env/    # open MAME Gymnasium facade
 src/executor/           # shared intent → button plans
 src/agents/             # heuristic, system_one (+ staged_skills later)
 src/eval/               # trial runner + aggregates
-scripts/                # smoke / baseline / eval (consolidate → run_episode/run_eval)
+scripts/                # smoke / run_episode / run_eval (+ MAME helpers)
 configs/                # track_a.toml, track_b.toml
 experiments/            # PROTOCOL + fixtures
 docs/                   # architecture, protocol, plan copy

@@ -125,6 +125,9 @@ class ProxyEnv(Env):
         self.round_active = True
         self.last_p2_skill: str = "walk_in"
         self._hp_before_hit: tuple[int, int] = (MAX_HP, MAX_HP)
+        self.last_live_health: tuple[int, int] = (MAX_HP, MAX_HP)
+        self.round_margins: list[int] = []
+        self.round_winners: list[str] = []
         # Lingering hadouken hazards (ticks remaining after the commit tick).
         self.p1_fb_linger = 0
         self.p2_fb_linger = 0
@@ -324,23 +327,38 @@ class ProxyEnv(Env):
         if not (p1_dead or p2_dead or timed_out):
             return
 
+        # Capture margin before opening reset (US6 HP-margin metrics).
+        own_h = max(int(self.own_health), 0)
+        opp_h = max(int(self.opp_health), 0)
+        margin = own_h - opp_h
+        self.last_live_health = (own_h, opp_h)
+
         if p1_dead and p2_dead:
             pre_p1, pre_p2 = self._hp_before_hit
             if pre_p1 >= pre_p2:
                 self.own_wins += 1
+                self.round_winners.append("own")
             else:
                 self.opp_wins += 1
+                self.round_winners.append("opp")
         elif p2_dead and not p1_dead:
             self.own_wins += 1
+            self.round_winners.append("own")
         elif p1_dead and not p2_dead:
             self.opp_wins += 1
+            self.round_winners.append("opp")
         elif timed_out:
             if self.own_health > self.opp_health:
                 self.own_wins += 1
+                self.round_winners.append("own")
             elif self.opp_health > self.own_health:
                 self.opp_wins += 1
+                self.round_winners.append("opp")
             else:
                 self.own_wins += 1
+                self.round_winners.append("own")
+
+        self.round_margins.append(margin)
 
         if self.own_wins < ROUNDS_TO_WIN and self.opp_wins < ROUNDS_TO_WIN:
             assert self._factors is not None
@@ -407,4 +425,8 @@ class ProxyEnv(Env):
             "phase_throw": self._factors.phase_throw if self._factors else None,
             "phase_special": self._factors.phase_special if self._factors else None,
             "p2_intent_debug": self.last_p2_skill,
+            "round_margins": list(self.round_margins),
+            "round_winners": list(self.round_winners),
+            "special_attempts": None,  # counted in eval from skill picks
+            "special_successes": None,
         }

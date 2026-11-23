@@ -20,6 +20,8 @@ Lean dual-path research repo: **proxy-first** System One vs locked heuristic on 
 ```bash
 uv sync                              # proxy deps
 uv run python scripts/proxy_smoke.py
+uv run python scripts/run_eval.py --track A --env proxy \
+  --config configs/track_a.toml --agent heuristic --n 2 --dry-run
 docker compose --profile proxy run --rm proxy-agent python scripts/proxy_smoke.py
 ```
 

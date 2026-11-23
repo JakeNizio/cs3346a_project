@@ -1,6 +1,8 @@
 # Experiment protocol (test sequence)
 
-Encode of research plan §5. Do not interleave Tuning-style patches between hold-out steps.
+Encode of research plan §5 (locked US6). Do not interleave Tuning-style patches between hold-out steps.
+
+Eval CLI: `uv run python scripts/run_eval.py --track A --env proxy --config configs/track_a.toml --agent heuristic --n 2 --dry-run`
 
 1. **Unit/smoke:** proxy reset/step deterministic; heuristic one stage; System One one stage with Ollama  
 2. **Sanity N=5** proxy: heuristic + tev1:0.8b (dev seeds) — plumbing only  

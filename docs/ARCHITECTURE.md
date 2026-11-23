@@ -1,6 +1,6 @@
 # Architecture (contracts)
 
-**Status:** contracts frozen US3 (2026-11-21); Track A agents on shared `V` in US5 (2026-11-22).
+**Status:** contracts frozen US3 (2026-11-21); Track A agents on shared `V` in US5; eval harness US6 (2026-11-22).
 
 Source detail: [`RESEARCH_PLAN.md`](RESEARCH_PLAN.md) §2–§3, §7–§8.  
 Code: `src/contracts/` (`POLICY_OBS_KEYS`, `MatchConfig`, `V`, `V_legal`, `compact_state` v1); agents in `src/agents/`.
@@ -120,7 +120,7 @@ MAME runtime still uses `sfiii_agent_env.config.MatchConfig` for ROM/emulator kn
 | `src/sfiii_agent_env/` | Open MAME facade |
 | `src/executor/` | `SkillExecutor` (V → buttons) + legacy `IntentExecutor` |
 | `src/agents/` | `heuristic`, `system_one` (flat over `V`); later `staged_skills` |
-| `src/eval/` | Trials + aggregates |
+| `src/eval/` | Proxy/MAME trials + §5 aggregates (`scripts/run_eval.py`) |
 | `src/logging_util/` | Decision JSONL |
 
 ## Proxy wall (US4)
@@ -130,10 +130,12 @@ MAME runtime still uses `sfiii_agent_env.config.MatchConfig` for ROM/emulator kn
 - P2 also picks from `V`: [`P2_POLICY.md`](P2_POLICY.md) · physics: [`PROXY_PHYSICS.md`](PROXY_PHYSICS.md).
 - Decorrelated seed factors: `proxy_env.seeds.derive_seed_factors`.
 - Episode CLI: `scripts/run_episode.py --env proxy --agent {heuristic,system_one}` (skills ∈ `V`; decide only when `p1_needs_decision`; JSONL under `results/runs/`).
+- Eval CLI: `scripts/run_eval.py --track A --env proxy --config configs/track_a.toml --agent … --seeds/--n` (trial + aggregate JSON; `--dry-run` prints plan).
 - Proxy damage table is US4 baseline; **fight-shaped recalibration scheduled after US6** (`docs/PROXY_PHYSICS.md`) before Track A freeze.
 
 ## Contract test
 
 `tests/test_obs_contract.py`: proxy sample obs keys ⊇ MAME policy keys (fixture equality on `POLICY_OBS_KEYS`).  
 `tests/test_proxy_env.py`: determinism + trajectory hash (US4).  
-`tests/test_agents_v.py`: shared `V`, heuristic/System One skills, Track B menus ⊆ `V`, decision JSONL (US5).
+`tests/test_agents_v.py`: shared `V`, heuristic/System One skills, Track B menus ⊆ `V`, decision JSONL (US5).  
+`tests/test_eval_harness.py`: dry-run / refuse ambiguous / §5 summary schema (US6).

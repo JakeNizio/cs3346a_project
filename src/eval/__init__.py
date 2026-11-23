@@ -21,6 +21,7 @@ __all__ = [
     "TUNING_ROOT",
     "TUNING_RUNS",
     "aggregate_trials",
+    "run_proxy_stage_trial",
     "run_stage_trial",
     "write_outputs",
 ]
@@ -45,4 +46,8 @@ def __getattr__(name: str) -> Any:
         from eval.trial_runner import run_stage_trial
 
         return run_stage_trial
+    if name == "run_proxy_stage_trial":
+        from eval.proxy_trial import run_proxy_stage_trial
+
+        return run_proxy_stage_trial
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

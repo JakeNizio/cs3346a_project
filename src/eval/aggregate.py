@@ -1,4 +1,4 @@
-"""Aggregate per-trial eval results into JSON."""
+"""Aggregate per-trial eval results into JSON (plan §5 metric schema)."""
 
 from __future__ import annotations
 
@@ -7,6 +7,13 @@ import math
 from collections import Counter
 from pathlib import Path
 from typing import Any
+
+from eval.metrics import (
+    mean_ci,
+    median_iqr,
+    specials_from_intent_counts,
+    wilson_ci,
+)
 
 
 def _mean(xs: list[float]) -> float | None:
@@ -20,6 +27,10 @@ def _std(xs: list[float]) -> float | None:
     return float(math.sqrt(sum((x - m) ** 2 for x in xs) / (len(xs) - 1)))
 
 
+def _exchanges(t: dict[str, Any]) -> dict[str, Any]:
+    return t.get("exchanges") or {}
+
+
 def aggregate_trials(trials: list[dict[str, Any]]) -> dict[str, Any]:
     n = len(trials)
     wins = sum(1 for t in trials if t.get("stage_result") == "win")
@@ -31,22 +42,54 @@ def aggregate_trials(trials: list[dict[str, Any]]) -> dict[str, Any]:
         for t in trials
         if t.get("mean_round_margin") is not None
     ]
-    final_margins = [float(t["final_health_margin"]) for t in trials]
-    final_own = [float(t["final_own_health"]) for t in trials]
-    final_opp = [float(t["final_opp_health"]) for t in trials]
-    dmg_dealt = [float(t["exchanges"]["damage_dealt"]) for t in trials]
-    dmg_taken = [float(t["exchanges"]["damage_taken"]) for t in trials]
-    hit_s = [int(t["exchanges"]["hit_success"]) for t in trials]
-    hit_f = [int(t["exchanges"]["hit_fail"]) for t in trials]
-    blk_s = [int(t["exchanges"]["block_success"]) for t in trials]
-    blk_f = [int(t["exchanges"]["block_fail"]) for t in trials]
-    punished = [int(t["exchanges"]["punished_whiffs"]) for t in trials]
-    override_rates = [float(t["override_rate"] or 0.0) for t in trials]
-    latencies = [
-        float(t["mean_decision_latency_ms"])
+    final_margins = [
+        float(t["final_health_margin"])
         for t in trials
-        if t.get("mean_decision_latency_ms") is not None
+        if t.get("final_health_margin") is not None
     ]
+    final_own = [
+        float(t["final_own_health"])
+        for t in trials
+        if t.get("final_own_health") is not None
+    ]
+    final_opp = [
+        float(t["final_opp_health"])
+        for t in trials
+        if t.get("final_opp_health") is not None
+    ]
+
+    dmg_dealt = [
+        float(_exchanges(t).get("damage_dealt", 0))
+        for t in trials
+        if t.get("exchanges") is not None
+    ]
+    dmg_taken = [
+        float(_exchanges(t).get("damage_taken", 0))
+        for t in trials
+        if t.get("exchanges") is not None
+    ]
+    hit_s = [int(_exchanges(t).get("hit_success", 0)) for t in trials if t.get("exchanges")]
+    hit_f = [int(_exchanges(t).get("hit_fail", 0)) for t in trials if t.get("exchanges")]
+    blk_s = [int(_exchanges(t).get("block_success", 0)) for t in trials if t.get("exchanges")]
+    blk_f = [int(_exchanges(t).get("block_fail", 0)) for t in trials if t.get("exchanges")]
+    punished = [
+        int(_exchanges(t).get("punished_whiffs", 0)) for t in trials if t.get("exchanges")
+    ]
+    override_rates = [
+        float(t["override_rate"] or 0.0)
+        for t in trials
+        if "override_rate" in t
+    ]
+
+    # Prefer per-decision latency lists when present (proxy); else trial means.
+    all_latencies: list[float] = []
+    for t in trials:
+        raw = t.get("decision_latencies_ms")
+        if isinstance(raw, list) and raw:
+            all_latencies.extend(float(x) for x in raw)
+        elif t.get("mean_decision_latency_ms") is not None:
+            all_latencies.append(float(t["mean_decision_latency_ms"]))
+
     confs = [
         float(t["mean_confidence"])
         for t in trials
@@ -84,7 +127,7 @@ def aggregate_trials(trials: list[dict[str, Any]]) -> dict[str, Any]:
             bucket["wins"] += 1
         elif result == "loss":
             bucket["losses"] += 1
-        net = float((t.get("exchanges") or {}).get("net_damage") or 0.0)
+        net = float(_exchanges(t).get("net_damage") or 0.0)
         bucket["net_damage_sum"] += net
         bucket["trials"].append(
             {
@@ -95,19 +138,18 @@ def aggregate_trials(trials: list[dict[str, Any]]) -> dict[str, Any]:
             }
         )
     for bucket in by_opp.values():
-        n = bucket["n"]
+        bn = bucket["n"]
         bucket["mean_net_damage"] = (
-            bucket["net_damage_sum"] / n if n else None
+            bucket["net_damage_sum"] / bn if bn else None
         )
         del bucket["net_damage_sum"]
 
     hit_attempts = sum(hit_s) + sum(hit_f)
     block_attempts = sum(blk_s) + sum(blk_f)
 
-    # Roll up per-intent / move hit proxies (standing_MP / hadouken / throw).
     by_intent_tot: dict[str, dict[str, Any]] = {}
     for t in trials:
-        for intent, row in (t.get("exchanges") or {}).get("by_intent", {}).items():
+        for intent, row in _exchanges(t).get("by_intent", {}).items():
             bucket = by_intent_tot.setdefault(
                 intent,
                 {
@@ -129,22 +171,41 @@ def aggregate_trials(trials: list[dict[str, Any]]) -> dict[str, Any]:
             bucket["hit_success"] / attempts if attempts else None
         )
 
+    specials = specials_from_intent_counts(dict(intent_tot))
+    specials["attempts_total"] = sum(
+        int(t.get("special_attempts") or 0) for t in trials
+    )
+    specials["successes_total"] = sum(
+        int(t.get("special_successes") or 0)
+        for t in trials
+        if t.get("special_successes") is not None
+    )
+
+    win_wilson = wilson_ci(wins, n)
+    hp_margin_ci = mean_ci(final_margins)
+    latency = median_iqr(all_latencies)
+
     return {
         "n_trials": n,
+        "n_stages": n,
         "wins": wins,
         "losses": losses,
         "incomplete": incomplete,
         "win_rate": wins / n if n else None,
+        "win_rate_wilson_95": win_wilson,
         "mean_round_margin": _mean(margins),
         "std_round_margin": _std(margins),
         "mean_final_health_margin": _mean(final_margins),
         "std_final_health_margin": _std(final_margins),
+        "hp_margin_95": hp_margin_ci,
         "mean_final_own_health": _mean(final_own),
         "mean_final_opp_health": _mean(final_opp),
-        "mean_damage_dealt": _mean(dmg_dealt),
-        "mean_damage_taken": _mean(dmg_taken),
-        "mean_net_damage": _mean(
-            [d - t for d, t in zip(dmg_dealt, dmg_taken, strict=True)]
+        "mean_damage_dealt": _mean(dmg_dealt) if dmg_dealt else None,
+        "mean_damage_taken": _mean(dmg_taken) if dmg_taken else None,
+        "mean_net_damage": (
+            _mean([d - t for d, t in zip(dmg_dealt, dmg_taken, strict=True)])
+            if dmg_dealt
+            else None
         ),
         "hit_success_total": sum(hit_s),
         "hit_fail_total": sum(hit_f),
@@ -156,18 +217,21 @@ def aggregate_trials(trials: list[dict[str, Any]]) -> dict[str, Any]:
         "block_attempts_total": block_attempts,
         "block_rate": (sum(blk_s) / block_attempts) if block_attempts else None,
         "punished_whiffs_total": sum(punished),
-        "mean_override_rate": _mean(override_rates),
-        "std_override_rate": _std(override_rates),
-        "mean_decision_latency_ms": _mean(latencies),
+        "mean_override_rate": _mean(override_rates) if override_rates else None,
+        "std_override_rate": _std(override_rates) if override_rates else None,
+        "mean_decision_latency_ms": _mean(all_latencies),
+        "latency_median_iqr_ms": latency,
         "mean_confidence": _mean(confs),
+        "intent_counts": dict(intent_tot),
         "intent_counts_total": dict(intent_tot),
         "intent_counts_by_range_total": dict(intent_by_range_tot),
         "stance_counts_total": dict(stance_tot),
         "override_counts_total": dict(override_tot),
+        "specials": specials,
         "special_macro_counts_total": dict(special_macro_tot),
         "attack_macro_counts_total": dict(attack_macro_tot),
         "opp_characters": dict(
-            Counter(str(t.get("opp_character")) for t in trials)
+            Counter(str(t.get("opp_character") or "?") for t in trials)
         ),
         "by_opp": by_opp,
     }

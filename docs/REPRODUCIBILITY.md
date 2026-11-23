@@ -8,8 +8,10 @@
 cd project_full
 uv sync                          # Python 3.12
 uv run python scripts/proxy_smoke.py
-# After US4/US6:
-# uv run python scripts/run_eval.py --track A --env proxy --config configs/track_a.toml
+uv run python scripts/run_eval.py --track A --env proxy \
+  --config configs/track_a.toml --agent heuristic --n 2 --dry-run
+uv run python scripts/run_eval.py --track A --env proxy \
+  --config configs/track_a.toml --agent heuristic --seeds 0,1 --n 2
 ```
 
 MAME extras (author machine):
