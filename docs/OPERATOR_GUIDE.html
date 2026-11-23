@@ -484,15 +484,15 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
           <tr class="done"><td>US4</td><td>Done</td><td>ProxyEnv + frozen P2 on shared <code>V</code>; see <code>P2_POLICY</code> / <code>PROXY_PHYSICS</code></td></tr>
           <tr class="done"><td>US5</td><td>Done</td><td>Heuristic + System One emit skills ∈ <code>V</code>; decision JSONL; hold-gated calls</td></tr>
           <tr><td>US6</td><td>Done</td><td>Eval harness + metrics CLI (2026-11-22)</td></tr>
-          <tr class="next"><td>US7</td><td>Next</td><td>Replay fixtures; also: fight-shaped proxy recal before US8</td></tr>
+          <tr class="next"><td>US7</td><td>Next</td><td>Replay fixtures (physics recal done 2026-11-22)</td></tr>
           <tr><td>US4b</td><td>Parallel</td><td>Read 2–3 seeds in <code>report/references/starter.md</code>; keep adding IEEE refs</td></tr>
         </tbody>
       </table>
       <div class="callout ok">
-        <p class="label">US6 closed — next US7 (+ proxy recal before US8)</p>
+        <p class="label">US6 closed — fight-shaped recal done — next US7</p>
         <p>
           Agents pick from shared <code>V</code>; JSONL under <code>results/runs/</code>; decide only when <code>p1_needs_decision</code>.
-          <strong>After US6:</strong> recalibrate proxy damage for longer, more fight-shaped rounds (dev seeds only) before US8 — see <code>docs/PROXY_PHYSICS.md</code>.
+          Proxy hit/chip softened (~11 decisions/round on dev); see <code>docs/PROXY_PHYSICS.md</code>.
         </p>
       </div>
     </section>
@@ -535,17 +535,17 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
         <div class="body">
           <h4>You do</h4>
           <ul class="checks">
-            <li>After US4: play one heuristic proxy stage; confirm same seed → same trajectory</li>
-            <li>Read <code>docs/P2_POLICY.md</code> / <code>PROXY_PHYSICS.md</code> — freeze numbers only on <em>dev</em> seeds</li>
+            <li class="done">After US4: play one heuristic proxy stage; confirm same seed → same trajectory</li>
+            <li class="done">Read <code>docs/P2_POLICY.md</code> / <code>PROXY_PHYSICS.md</code> — freeze numbers only on <em>dev</em> seeds</li>
             <li class="done">After US5: watch one System One stage; confirm decision JSONL exists</li>
             <li class="done">After US6: run <code>--dry-run</code>, then a tiny N=2 plumbing eval</li>
-            <li>After US6: <strong>fight-shaped proxy recal</strong> (softer damage / more decisions per round; re-check heuristic WR on dev seeds) — before US8</li>
+            <li class="done">After US6: <strong>fight-shaped proxy recal</strong> (softer damage / more decisions per round; re-check heuristic WR on dev seeds) — before US8</li>
             <li>After US7: run replay path on a weak-machine mental model (no Ollama)</li>
             <li>Keep adding IEEE refs until ≥8 real ones</li>
           </ul>
           <div class="callout stop">
             <p class="label">Hard stop</p>
-            <p>No “improve until Ken looks good.” Physics recal is one scheduled pass after US6; prompt improve only starts at US8 with hypotheses.md.</p>
+            <p>No “improve until Ken looks good.” Physics recal already done once after US6; prompt improve only starts at US8 with hypotheses.md. No further physics edits after Track A freeze.</p>
           </div>
         </div>
       </div>
@@ -613,13 +613,13 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
     <section id="stories">
       <h2>6. Story-by-story: what you tell Cursor, when you stop</h2>
 
-      <div class="phase">
+      <div class="phase done">
         <header><h3>US1 — Seed lean repo</h3><span class="when">Done</span></header>
         <div class="body">
           <h4>Verify</h4>
           <ul class="checks">
-            <li>Craft agents absent under <code>src/agents/</code></li>
-            <li><code>uv sync</code> works; <code>roms/</code> gitignored</li>
+            <li class="done">Craft agents absent under <code>src/agents/</code></li>
+            <li class="done"><code>uv sync</code> works; <code>roms/</code> gitignored</li>
           </ul>
           <div class="callout stop">
             <p class="label">Stop &amp; study (~20 min)</p>
@@ -631,13 +631,13 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
         </div>
       </div>
 
-      <div class="phase">
+      <div class="phase done">
         <header><h3>US2 — Docker Compose profiles</h3><span class="when">Done</span></header>
         <div class="body">
           <h4>Verify (you run)</h4>
           <ul class="checks">
-            <li><code>docker compose --profile proxy run --rm proxy-agent python scripts/proxy_smoke.py</code></li>
-            <li>sfiii profile errors clearly without ROM</li>
+            <li class="done"><code>docker compose --profile proxy run --rm proxy-agent python scripts/proxy_smoke.py</code></li>
+            <li class="done">sfiii profile errors clearly without ROM</li>
           </ul>
           <div class="callout stop">
             <p class="label">Stop &amp; study (~15 min)</p>
@@ -682,7 +682,7 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
             <p class="label">Closed 2026-11-22</p>
             <p>
               Shared <code>V</code> physics + lingering hadouken; P2 frozen on same skills; mixed seed factors.
-              Do not retune proxy after Track A freeze. Fight-shaped recal is scheduled once after US6 (see <code>PROXY_PHYSICS.md</code>).
+              Do not retune proxy after Track A freeze. Fight-shaped recal done after US6 (see <code>PROXY_PHYSICS.md</code>).
             </p>
           </div>
         </div>
@@ -693,7 +693,7 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
         <div class="body">
           <h4>You do (AI assists format only)</h4>
           <ul class="checks">
-            <li>Open starter clusters in the plan §10</li>
+            <li class="done">Open starter clusters in the plan §10</li>
             <li>Skim abstracts; keep ≥8 you can cite honestly</li>
             <li>Note DIAMBRA→MAME pivot and local System One/Ollama in related work</li>
           </ul>
@@ -716,21 +716,21 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
           <div class="callout ok">
             <p class="label">Closed 2026-11-22</p>
             <p>
-              Live System One stage reviewed. Short rounds noted — fight-shaped physics recal scheduled after US6.
+              Live System One stage reviewed. Short rounds noted — fight-shaped physics recal completed after US6.
             </p>
           </div>
         </div>
       </div>
 
-      <div class="phase">
-        <header><h3>US6 — Eval harness</h3><span class="when">Done</span></header>
+      <div class="phase done">
+        <header><h3>US6 — Eval harness</h3><span class="when">Done 2026-11-22</span></header>
         <div class="body">
           <h4>You verify</h4>
           <ul class="checks">
             <li class="done"><code>--dry-run</code> prints plan without executing</li>
             <li class="done">Aggregate JSON has win rate, margins, latency, config_hash, git commit fields</li>
             <li class="done"><code>experiments/PROTOCOL.md</code> matches plan §5 sequence</li>
-            <li>Then: fight-shaped proxy recal (dev seeds) before starting US8 — <code>docs/PROXY_PHYSICS.md</code></li>
+            <li class="done">Fight-shaped proxy recal (dev seeds) — <code>docs/PROXY_PHYSICS.md</code> (2026-11-22)</li>
           </ul>
           <div class="callout stop">
             <p class="label">Stop &amp; study (~25 min)</p>

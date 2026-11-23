@@ -4,7 +4,7 @@
 **Plan copy:** [`docs/RESEARCH_PLAN.md`](docs/RESEARCH_PLAN.md)  
 **Agent briefing:** [`docs/AGENT_CONTEXT.md`](docs/AGENT_CONTEXT.md)  
 **Deadline:** Dec 7 (firm Dec 9)  
-**Last updated:** 2026-11-22
+**Last updated:** 2026-11-22 (US6 + fight-shaped proxy recal)
 
 Agents: pick the highest-priority story whose dependencies are **Done**. Update this file when a story’s status or AC checkboxes change.
 
@@ -39,7 +39,7 @@ Agents: pick the highest-priority story whose dependencies are **Done**. Update 
 | US11 | IEEE report | P3 | Todo | US9 (+ US10 if claiming ablation) |
 | US12 | Video + submit package | P3 | Todo | US11 |
 
-**Next up:** US7 (replay fixtures) — deps US6 Done. After US6: operator-scheduled proxy fight-shaped recal (not an AC). US4b bib can still run in parallel.
+**Next up:** US7 (replay fixtures) — deps US6 Done. Fight-shaped proxy recal done 2026-11-22 (`docs/PROXY_PHYSICS.md`). US4b bib can still run in parallel.
 
 **Cut order if behind:** Track C → shorter Track B N → MAME N reduction (keep proxy ≥50 Track A) → never cut US4–US7 or Track A hold-out.
 
@@ -170,7 +170,7 @@ Agents: pick the highest-priority story whose dependencies are **Done**. Update 
 
 **Notes:** `scripts/run_eval.py` + `eval.proxy_trial` / §5 aggregate (Wilson, HP margin CI, latency median/IQR, specials, intent_counts, config_hash, git_commit); refuses missing seeds/n, track↔config mismatch, craft agents, Track B execute until US10; `--dry-run` plan only (2026-11-22).
 
-**After US6 (before US8):** operator-scheduled **proxy fight-shaped recalibration** (softer damage / longer rounds on dev seeds; re-check heuristic WR). See `docs/PROXY_PHYSICS.md` and `docs/RESEARCH_PROTOCOL.md`. Not an AC of US6 itself.
+**After US6 (before US8):** operator-scheduled **proxy fight-shaped recalibration** — **Done 2026-11-22** (~40% hit/chip; heuristic WR 0.420 on `0–49`; ~11.5 decisions/round). See `docs/PROXY_PHYSICS.md` and `notes/proxy_us4_dev_check.md`.
 
 ---
 

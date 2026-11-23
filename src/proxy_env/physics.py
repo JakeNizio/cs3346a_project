@@ -1,4 +1,4 @@
-"""Frozen proxy interaction rules — per-skill ``V`` table (US4 option B).
+"""Proxy interaction rules — per-skill ``V`` table (fight-shaped post-US6).
 
 Authored lab physics approximating SFIII *roles* (range / damage / air), not
 Capcom frame data. Numbers live in ``docs/PROXY_PHYSICS.md``.
@@ -65,18 +65,20 @@ def build_skill_table(ranges: RangeBands) -> dict[str, SkillSpec]:
         "walk_in": SkillSpec("walk_in", 0, 0, 0, move="approach"),
         "retreat": SkillSpec("retreat", 0, 0, 0, move="retreat"),
         "block": SkillSpec("block", 0, 0, 0, move="retreat"),
+        # Fight-shaped recal (post-US6): ~40% of US4 hit/chip so holds don't
+        # KO in 2–3 commits. Relative roles unchanged; P2 rules untouched.
         # cr.LK — short low poke / tick setup
-        "cr_lk": SkillSpec("cr_lk", t + 10, hit=8, chip=2),
+        "cr_lk": SkillSpec("cr_lk", t + 10, hit=3, chip=1),
         # st.MP — default mid confirm / NEAR poke
-        "st_mp": SkillSpec("st_mp", n, hit=12, chip=3),
+        "st_mp": SkillSpec("st_mp", n, hit=5, chip=1),
         # st.MK — longer standing poke into MID
-        "st_mk": SkillSpec("st_mk", mid, hit=14, chip=3),
+        "st_mk": SkillSpec("st_mk", mid, hit=6, chip=1),
         # j.MK — jump-in: forward air + meaty
         "jump_in_jmk": SkillSpec(
             "jump_in_jmk",
             n,
-            hit=14,
-            chip=2,
+            hit=6,
+            chip=1,
             move="jump_approach",
             air_ticks=JUMP_AIR_TICKS,
         ),
@@ -84,8 +86,8 @@ def build_skill_table(ranges: RangeBands) -> dict[str, SkillSpec]:
         "hadouken": SkillSpec(
             "hadouken",
             f,
-            hit=10,
-            chip=2,
+            hit=4,
+            chip=1,
             is_projectile=True,
             range_min=t + 5,
         ),
@@ -93,14 +95,14 @@ def build_skill_table(ranges: RangeBands) -> dict[str, SkillSpec]:
         "shoryu": SkillSpec(
             "shoryu",
             n,
-            hit=20,
-            chip=4,
+            hit=8,
+            chip=2,
             air_ticks=SHORYU_AIR_TICKS,
-            anti_air_bonus=10,
+            anti_air_bonus=4,
         ),
         # Throw / tick grab
         "tick_throw": SkillSpec(
-            "tick_throw", t, hit=18, chip=0, is_throw=True
+            "tick_throw", t, hit=7, chip=0, is_throw=True
         ),
     }
 

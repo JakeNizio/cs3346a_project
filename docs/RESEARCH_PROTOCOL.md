@@ -7,7 +7,7 @@ Full rules: [`RESEARCH_PLAN.md`](RESEARCH_PLAN.md) §4–§5. CLI: `scripts/run_
 
 ```text
 US6 eval harness
-  → (scheduled) proxy fight-shaped physics recalibration on dev seeds
+  → proxy fight-shaped physics recalibration (done 2026-11-22)
   → seed v0 from heuristic bands → dev seeds 0–49 (N≤15)
   → one hypothesis change → gate vs heuristic
   → freeze (config hash + commit) → hold-out 1000–1049 (N≥50)
@@ -16,8 +16,8 @@ US6 eval harness
 
 ## Proxy physics window (operator lock — 2026-11-22)
 
-US5 review: current damage/`K` yields ~2–3 decisions per round — too toy vs SFIII-shaped narrative.  
-**Recalibrate once after US6, before US8 improve / Track A freeze.** Details: [`PROXY_PHYSICS.md`](PROXY_PHYSICS.md). No physics edits after freeze.
+US5 review: US4 damage/`K` yielded ~2–3 decisions per round — too toy vs SFIII-shaped narrative.  
+**Recal done after US6 (2026-11-22):** ~40% hit/chip; heuristic WR 0.420 on seeds `0–49`; ~11.5 decisions/round. Details: [`PROXY_PHYSICS.md`](PROXY_PHYSICS.md). **No further physics edits after Track A freeze.**
 
 ## Rules (locked)
 

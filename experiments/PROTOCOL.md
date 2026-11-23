@@ -6,7 +6,7 @@ Eval CLI: `uv run python scripts/run_eval.py --track A --env proxy --config conf
 
 1. **Unit/smoke:** proxy reset/step deterministic; heuristic one stage; System One one stage with Ollama  
 2. **Sanity N=5** proxy: heuristic + tev1:0.8b (dev seeds) — plumbing only  
-3. **Proxy fight-shaped recalibration** (after US6, before US8): lower damage / lengthen rounds on **dev seeds only**; re-check heuristic WR gate; update `docs/PROXY_PHYSICS.md` + `notes/proxy_us4_dev_check.md`. Do not mix with prompt edits.  
+3. **Proxy fight-shaped recalibration** — **Done 2026-11-22** (after US6): ~40% hit/chip; heuristic WR 0.420 on `0–49`; ~11.5 decisions/round. Docs: `PROXY_PHYSICS.md` + `notes/proxy_us4_dev_check.md`. No further physics edits after Track A freeze.  
 4. **Dev ladder** (seeds 0–49, N≤15): iterate plain System One per scientific loop  
 5. **Freeze** Track A configs (`configs/track_a.toml` + commit) — **no further proxy physics edits**  
 6. **Hold-out Track A proxy** N≥50 seeds `1000–1049`: heuristic → tev1:0.8b → tev1 → nimble (unload between models)  
