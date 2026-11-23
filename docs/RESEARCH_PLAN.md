@@ -695,10 +695,10 @@ Dependencies flow downward. Agents should pick the highest priority story whose 
 **Deps:** US6  
 **Story:** As a TA on a weak machine, I can reproduce aggregate metrics without live Ollama.  
 **AC:**
-- [ ] `replay_decisions.py` consumes fixture JSONL + config
-- [ ] At least one committed fixture under `experiments/fixtures/`
-- [ ] Replay aggregate matches frozen summary within tolerance (document tolerance)
-- [ ] `docs/REPRODUCIBILITY.md` lists Path A (live) and Path B (replay)
+- [x] `replay_decisions.py` consumes fixture JSONL + config
+- [x] At least one committed fixture under `experiments/fixtures/`
+- [x] Replay aggregate matches frozen summary within tolerance (document tolerance)
+- [x] `docs/REPRODUCIBILITY.md` lists Path A (live) and Path B (replay)
 
 ### P2 — Improve then score
 

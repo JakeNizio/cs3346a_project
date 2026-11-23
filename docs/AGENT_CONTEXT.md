@@ -46,4 +46,4 @@ Instructor sign-off: proxy is the graded path; MAME OK for author/video; DIAMBRA
 
 ## First slice order (from plan)
 
-US1 → US3 → US2 → US4 → US5 → US6 (done 2026-11-22); fight-shaped proxy recal done same day. Next: US7. US4b can run in parallel anytime after US1.
+US1 → US3 → US2 → US4 → US5 → US6 → US7 (done 2026-11-22); fight-shaped proxy recal done same day. Next: US8. US4b can run in parallel anytime after US1.

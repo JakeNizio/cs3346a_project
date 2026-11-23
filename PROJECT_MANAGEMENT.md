@@ -4,7 +4,7 @@
 **Plan copy:** [`docs/RESEARCH_PLAN.md`](docs/RESEARCH_PLAN.md)  
 **Agent briefing:** [`docs/AGENT_CONTEXT.md`](docs/AGENT_CONTEXT.md)  
 **Deadline:** Dec 7 (firm Dec 9)  
-**Last updated:** 2026-11-22 (US6 + fight-shaped proxy recal)
+**Last updated:** 2026-11-22 (US7 replay fixtures)
 
 Agents: pick the highest-priority story whose dependencies are **Done**. Update this file when a story’s status or AC checkboxes change.
 
@@ -32,14 +32,14 @@ Agents: pick the highest-priority story whose dependencies are **Done**. Update 
 | US4b | Related-work starter → bibliography | P1 | Todo | US1 |
 | US5 | Locked shared `V` + Track A agents | P1 | **Done** | US3, US4 |
 | US6 | Eval harness, metrics, test sequence CLI | P1 | **Done** | US4, US5 |
-| US7 | Replay + TA fixtures | P1 | Todo | US6 |
+| US7 | Replay + TA fixtures | P1 | **Done** | US6 |
 | US8 | Scientific improve loop (dev only) | P2 | Todo | US6 |
 | US9 | Scored Track A hold-out | P2 | Todo | US6, US7, US8 |
 | US10 | Track B staged-skills ablation | P2 | Todo | US6 (prefer after US9) |
 | US11 | IEEE report | P3 | Todo | US9 (+ US10 if claiming ablation) |
 | US12 | Video + submit package | P3 | Todo | US11 |
 
-**Next up:** US7 (replay fixtures) — deps US6 Done. Fight-shaped proxy recal done 2026-11-22 (`docs/PROXY_PHYSICS.md`). US4b bib can still run in parallel.
+**Next up:** US8 (scientific improve loop) — deps US6 Done; US7 fixtures ready. US4b bib can still run in parallel.
 
 **Cut order if behind:** Track C → shorter Track B N → MAME N reduction (keep proxy ≥50 Track A) → never cut US4–US7 or Track A hold-out.
 
@@ -176,16 +176,18 @@ Agents: pick the highest-priority story whose dependencies are **Done**. Update 
 
 ### US7 — Replay + TA fixtures
 
-**Priority:** P1 · **Deps:** US6 · **Status:** Todo
+**Priority:** P1 · **Deps:** US6 · **Status:** Done (2026-11-22)
 
 **Story:** As a TA on a weak machine, I can reproduce aggregate metrics without live Ollama.
 
 **Acceptance criteria:**
 
-- [ ] `replay_decisions.py` consumes fixture JSONL + config
-- [ ] At least one committed fixture under `experiments/fixtures/`
-- [ ] Replay aggregate matches frozen summary within tolerance (document tolerance)
-- [ ] `docs/REPRODUCIBILITY.md` lists Path A (live) and Path B (replay)
+- [x] `replay_decisions.py` consumes fixture JSONL + config
+- [x] At least one committed fixture under `experiments/fixtures/`
+- [x] Replay aggregate matches frozen summary within tolerance (document tolerance)
+- [x] `docs/REPRODUCIBILITY.md` lists Path A (live) and Path B (replay)
+
+**Notes:** Path B: `scripts/replay_decisions.py` + `experiments/fixtures/proxy_heuristic_seeds_0_1` (heuristic seeds 0,1); outcome metrics exact, latency ignored (`docs/REPRODUCIBILITY.md`) (2026-11-22).
 
 ---
 

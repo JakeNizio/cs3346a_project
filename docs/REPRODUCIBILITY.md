@@ -14,6 +14,13 @@ uv run python scripts/run_eval.py --track A --env proxy \
   --config configs/track_a.toml --agent heuristic --seeds 0,1 --n 2
 ```
 
+Live System One (needs Ollama):
+
+```bash
+uv run python scripts/run_eval.py --track A --env proxy \
+  --config configs/track_a.toml --agent system_one --model tev1:0.8b --seeds 0,1 --n 2
+```
+
 MAME extras (author machine):
 
 ```bash
@@ -42,16 +49,38 @@ Expected SHA256 for `sfiii3n.zip`:
 
 `7239b5eb005488db22ace477501c574e9420c0ab70aeeb0795dfeb474284d416`
 
-## Path B — replay fixtures (US7)
+## Path B — replay fixtures (no live Ollama)
 
-TAs on weak machines reproduce aggregates from committed `experiments/fixtures/` without live Ollama:
+TAs on weak machines reproduce aggregate **outcome** metrics from committed
+`experiments/fixtures/` by replaying logged skills into the deterministic proxy.
+No Ollama, no ROM.
 
 ```bash
-# After US7:
-# uv run python scripts/replay_decisions.py --fixture experiments/fixtures/... --config configs/track_a.toml
+uv run python scripts/replay_decisions.py \
+  --fixture experiments/fixtures/proxy_heuristic_seeds_0_1 \
+  --config configs/track_a.toml
 ```
 
-Tolerance for aggregate match will be documented when fixtures land.
+Fixture layout:
+
+| File | Role |
+| --- | --- |
+| `decisions.jsonl` | Frozen `run_start` + `decision` events (skills + seeds) |
+| `summary.json` | Frozen `{meta, summary, trials}` from the live capture |
+
+### Tolerance
+
+Proxy is deterministic for a fixed seed + skill sequence.
+
+| Field class | Tolerance |
+| --- | --- |
+| Outcome metrics (`wins`/`losses`/`win_rate`, HP margins, `intent_counts`, per-trial `stage_result` / steps / decisions) | **Exact** match vs frozen `summary.json` |
+| `config_hash` | Must match frozen meta (same `configs/track_a.toml`) |
+| Latency / wall time (`latency_*`, `decision_latencies_ms`, `elapsed_s`) | **Ignored** — replay has no model call |
+
+Exit code `0` + `tolerance check OK` means Path B reproduced the frozen aggregate within this tolerance.
+
+Committed fixture: `experiments/fixtures/proxy_heuristic_seeds_0_1` (proxy heuristic, seeds `0,1`, N=2).
 
 ## Profiles
 

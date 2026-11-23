@@ -484,15 +484,16 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
           <tr class="done"><td>US4</td><td>Done</td><td>ProxyEnv + frozen P2 on shared <code>V</code>; see <code>P2_POLICY</code> / <code>PROXY_PHYSICS</code></td></tr>
           <tr class="done"><td>US5</td><td>Done</td><td>Heuristic + System One emit skills ∈ <code>V</code>; decision JSONL; hold-gated calls</td></tr>
           <tr><td>US6</td><td>Done</td><td>Eval harness + metrics CLI (2026-11-22)</td></tr>
-          <tr class="next"><td>US7</td><td>Next</td><td>Replay fixtures (physics recal done 2026-11-22)</td></tr>
+          <tr class="done"><td>US7</td><td>Done</td><td>Replay fixtures Path B (2026-11-22)</td></tr>
+          <tr class="next"><td>US8</td><td>Next</td><td>Scientific improve loop (dev seeds only)</td></tr>
           <tr><td>US4b</td><td>Parallel</td><td>Read 2–3 seeds in <code>report/references/starter.md</code>; keep adding IEEE refs</td></tr>
         </tbody>
       </table>
       <div class="callout ok">
-        <p class="label">US6 closed — fight-shaped recal done — next US7</p>
+        <p class="label">US7 closed — next US8</p>
         <p>
-          Agents pick from shared <code>V</code>; JSONL under <code>results/runs/</code>; decide only when <code>p1_needs_decision</code>.
-          Proxy hit/chip softened (~11 decisions/round on dev); see <code>docs/PROXY_PHYSICS.md</code>.
+          Path B: <code>scripts/replay_decisions.py</code> + <code>experiments/fixtures/proxy_heuristic_seeds_0_1</code> (no Ollama).
+          Outcome metrics exact; latency ignored — see <code>docs/REPRODUCIBILITY.md</code>.
         </p>
       </div>
     </section>
@@ -540,7 +541,7 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
             <li class="done">After US5: watch one System One stage; confirm decision JSONL exists</li>
             <li class="done">After US6: run <code>--dry-run</code>, then a tiny N=2 plumbing eval</li>
             <li class="done">After US6: <strong>fight-shaped proxy recal</strong> (softer damage / more decisions per round; re-check heuristic WR on dev seeds) — before US8</li>
-            <li>After US7: run replay path on a weak-machine mental model (no Ollama)</li>
+            <li class="done">After US7: run replay path on a weak-machine mental model (no Ollama)</li>
             <li>Keep adding IEEE refs until ≥8 real ones</li>
           </ul>
           <div class="callout stop">
@@ -742,13 +743,13 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
         </div>
       </div>
 
-      <div class="phase">
-        <header><h3>US7 — Replay fixtures</h3><span class="when">Bonus path</span></header>
+      <div class="phase done">
+        <header><h3>US7 — Replay fixtures</h3><span class="when">Done 2026-11-22</span></header>
         <div class="body">
           <h4>You verify</h4>
           <ul class="checks">
-            <li>Committed fixture under <code>experiments/fixtures/</code></li>
-            <li>Replay aggregate matches within documented tolerance <em>without</em> Ollama</li>
+            <li class="done">Committed fixture under <code>experiments/fixtures/</code></li>
+            <li class="done">Replay aggregate matches within documented tolerance <em>without</em> Ollama</li>
           </ul>
           <div class="callout stop">
             <p class="label">Stop &amp; study (~15 min)</p>
