@@ -56,13 +56,18 @@ class DecisionLog:
         self,
         *,
         step: int,
-        intent: str,
+        intent: str | None = None,
+        skill: str | None = None,
         obs: dict[str, Any],
         confidence: float | None = None,
         state_text: str | None = None,
         error: str | None = None,
         extra: dict[str, Any] | None = None,
     ) -> None:
+        """Log one agent decision. Prefer ``skill`` (shared ``V``); ``intent`` kept for legacy."""
+        chosen = skill if skill is not None else intent
+        if chosen is None:
+            raise ValueError("decision() requires skill= or intent=")
         snap = {
             k: obs.get(k)
             for k in (
@@ -81,7 +86,8 @@ class DecisionLog:
         rec: dict[str, Any] = {
             "event": "decision",
             "step": step,
-            "intent": intent,
+            "skill": skill if skill is not None else chosen,
+            "intent": intent if intent is not None else chosen,
             "confidence": confidence,
             "state_text": state_text,
             "obs": snap,

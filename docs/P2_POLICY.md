@@ -17,7 +17,7 @@ Proxy physics resolves each skill with its own range/damage row ([`PROXY_PHYSICS
 P2 hold length is **seed-selected** `K_p2 ∈ {4, 6, 8}` (episode diversity).  
 P1 `intent_hold_k` stays locked in `configs/track_a.toml` (method knob).
 
-Until US5, the heuristic still emits 6 intents; `run_episode` maps them to default skills (`attack`→`st_mp`, `special`→`hadouken`, …).
+P1 agents (heuristic / System One) emit skills ∈ shared `V` directly (US5). P2 stays on the same `V`.
 
 ## Seed-derived phases (decorrelated + well-mixed)
 

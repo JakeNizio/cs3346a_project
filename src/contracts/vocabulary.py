@@ -1,9 +1,9 @@
-"""Shared skill vocabulary V — locked for all scored P1s (US3)."""
+"""Shared skill vocabulary V — locked for all scored P1s (US3/US5)."""
 
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any
+from typing import Any, Mapping
 
 import tomllib
 
@@ -21,7 +21,7 @@ DEFAULT_SKILLS: tuple[str, ...] = (
     "tick_throw",
 )
 
-# Track A = one flat choice over V_legal(state). Track B = category → menu ⊆ V.
+# Track A = one flat choice over V (plan: V_legal). Track B = category → menu ⊆ V.
 TRACK_A_CHOICE_MODE: str = "flat_over_V"
 
 
@@ -40,3 +40,21 @@ def load_skills(config_path: str | Path | None = None) -> tuple[str, ...]:
     if not skills:
         return DEFAULT_SKILLS
     return tuple(str(s) for s in skills)
+
+
+def legal_skills(
+    obs: Mapping[str, Any] | None = None,
+    skills: tuple[str, ...] = DEFAULT_SKILLS,
+) -> tuple[str, ...]:
+    """``V_legal(state)`` — full shared ``V`` (v1: no agent-side menu filter).
+
+    Bad / whiffing choices (e.g. throw vs air) stay on the menu; physics resolves
+    them. Between-round dead time is handled by the env / episode loop via
+    ``round_active`` (do not call the agent), not by shrinking ``V``.
+    """
+    _ = obs
+    return tuple(skills)
+
+
+# Alias matching plan / ARCHITECTURE naming.
+V_legal = legal_skills

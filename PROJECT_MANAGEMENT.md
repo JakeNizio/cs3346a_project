@@ -30,7 +30,7 @@ Agents: pick the highest-priority story whose dependencies are **Done**. Update 
 | US3 | Freeze shared state + intent contracts | P0 | **Done** | US1 |
 | US4 | ProxyEnv + stronger frozen P2 | P1 | **Done** | US3 |
 | US4b | Related-work starter → bibliography | P1 | Todo | US1 |
-| US5 | Locked shared `V` + Track A agents | P1 | Todo | US3, US4 |
+| US5 | Locked shared `V` + Track A agents | P1 | **Done** | US3, US4 |
 | US6 | Eval harness, metrics, test sequence CLI | P1 | Todo | US4, US5 |
 | US7 | Replay + TA fixtures | P1 | Todo | US6 |
 | US8 | Scientific improve loop (dev only) | P2 | Todo | US6 |
@@ -39,7 +39,7 @@ Agents: pick the highest-priority story whose dependencies are **Done**. Update 
 | US11 | IEEE report | P3 | Todo | US9 (+ US10 if claiming ablation) |
 | US12 | Video + submit package | P3 | Todo | US11 |
 
-**Next up:** US5 (locked `V` agents) — deps US3+US4 Done. US4b bib can still run in parallel.
+**Next up:** US6 (eval harness) — deps US4+US5 Done. US4b bib can still run in parallel.
 
 **Cut order if behind:** Track C → shorter Track B N → MAME N reduction (keep proxy ≥50 Track A) → never cut US4–US7 or Track A hold-out.
 
@@ -138,17 +138,19 @@ Agents: pick the highest-priority story whose dependencies are **Done**. Update 
 
 ### US5 — Locked shared `V` + Track A agents
 
-**Priority:** P1 · **Deps:** US3, US4 · **Status:** Todo
+**Priority:** P1 · **Deps:** US3, US4 · **Status:** Done (2026-11-22)
 
 **Story:** As a researcher, heuristic and System One share one frozen skill vocabulary and executor.
 
 **Acceptance criteria:**
 
-- [ ] `V` documented and loaded from config; heuristic maps state → skill ∈ `V`
-- [ ] Track A System One: flat choice over `V_legal(state)` (no gates/rewrites)
-- [ ] Ollama `/v1/systemone` with configurable model name
-- [ ] No skill available to Track B that Track A/heuristic cannot execute
-- [ ] Decision JSONL written per episode
+- [x] `V` documented and loaded from config; heuristic maps state → skill ∈ `V`
+- [x] Track A System One: flat choice over `V_legal(state)` (no gates/rewrites)
+- [x] Ollama `/v1/systemone` with configurable model name
+- [x] No skill available to Track B that Track A/heuristic cannot execute
+- [x] Decision JSONL written per episode
+
+**Notes:** Heuristic + System One emit skills ∈ locked `V` (full menu; `V_legal`≡`V` v1); agent called only when `p1_needs_decision` (hold K); between-round via `round_active`; Ollama `/v1/systemone` via `--model`/`SFIII_MODEL`; Track B menus ⊆ same `V`; `DecisionLog` per episode (2026-11-22).
 
 ---
 
@@ -165,6 +167,8 @@ Agents: pick the highest-priority story whose dependencies are **Done**. Update 
 - [ ] Aggregate includes win rate, HP margins, latency, specials, intent_counts, config_hash, git commit
 - [ ] `experiments/PROTOCOL.md` encodes the §5 sequence
 - [ ] Command dry-run prints plan (N, seeds, agent) without executing if `--dry-run`
+
+**After US6 (before US8):** operator-scheduled **proxy fight-shaped recalibration** (softer damage / longer rounds on dev seeds; re-check heuristic WR). See `docs/PROXY_PHYSICS.md` and `docs/RESEARCH_PROTOCOL.md`. Not an AC of US6 itself.
 
 ---
 

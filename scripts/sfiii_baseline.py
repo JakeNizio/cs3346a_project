@@ -9,7 +9,7 @@ import sys
 import numpy as np
 
 from agents.heuristic import heuristic
-from executor.executor import IntentExecutor
+from executor.skills import SkillExecutor
 from sfiii_agent_env import MatchConfig, SFIIIEnv
 
 
@@ -33,7 +33,7 @@ def main() -> int:
     )
 
     env = SFIIIEnv(cfg)
-    executor = IntentExecutor(hold_k=cfg.intent_hold_k)
+    executor = SkillExecutor(hold_k=cfg.intent_hold_k)
     obs, info = env.reset(seed=cfg.seed)
     print(
         f"P1={obs['own_character']} P2={obs['opp_character']} "
@@ -49,13 +49,13 @@ def main() -> int:
             action = np.array([0, 0], dtype=np.int64)
         else:
             if executor.empty():
-                intent = heuristic(obs)
-                if intent == "special":
+                skill = heuristic(obs)
+                if skill in ("hadouken", "shoryu"):
                     env.note_special_attempt()
-                executor.enqueue(intent, int(obs["own_side"]))
+                executor.enqueue(skill, int(obs["own_side"]))
                 if steps % 12 == 0:
                     print(
-                        f"intent={intent} dist={int(obs['distance'])} "
+                        f"skill={skill} dist={int(obs['distance'])} "
                         f"hp={int(obs['own_health'])}/{int(obs['opp_health'])} "
                         f"wins={int(obs['own_wins'])}-{int(obs['opp_wins'])}",
                         flush=True,

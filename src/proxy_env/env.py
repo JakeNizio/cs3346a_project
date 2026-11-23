@@ -400,6 +400,9 @@ class ProxyEnv(Env):
             # Legacy aliases for trajectory / scripts during US4→US5 bridge.
             "p1_intent": skill_to_intent(self.p1_skill),
             "p2_intent": skill_to_intent(self.last_p2_skill),
+            # Hold window: agent should only pick a new skill when this is 0.
+            "p1_hold_left": int(self.p1_hold_left),
+            "p1_needs_decision": self.p1_hold_left <= 0,
             "k_p2": self._factors.k_p2 if self._factors else None,
             "phase_throw": self._factors.phase_throw if self._factors else None,
             "phase_special": self._factors.phase_special if self._factors else None,

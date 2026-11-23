@@ -1,14 +1,14 @@
 # Architecture (contracts)
 
-**Status:** frozen in US3 (2026-11-21).
+**Status:** contracts frozen US3 (2026-11-21); Track A agents on shared `V` in US5 (2026-11-22).
 
 Source detail: [`RESEARCH_PLAN.md`](RESEARCH_PLAN.md) §2–§3, §7–§8.  
-Code: `src/contracts/` (`POLICY_OBS_KEYS`, `MatchConfig`, `V`, `compact_state` v1).
+Code: `src/contracts/` (`POLICY_OBS_KEYS`, `MatchConfig`, `V`, `V_legal`, `compact_state` v1); agents in `src/agents/`.
 
 ## Dual path
 
 ```text
-Track A: obs → compact_state → skill ∈ V_legal(state) → executor → env
+Track A: obs → compact_state → skill ∈ V (= V_legal v1) → executor → env
 Track B: obs → compact_state → category=f(state) → menu ⊆ V → skill → executor
 ```
 
@@ -24,7 +24,11 @@ Loaded from `configs/track_a.toml` / `track_b.toml` `[vocabulary].skills` (ident
 
 - Every scored P1 (heuristic, Track A System One, Track B) uses this `V` only.
 - Supers (SA) are **out of `V` for v1**.
-- Hard preconditions (e.g. illegal air options) filter the same way for all agents.
+- `V_legal(state)` ≡ full `V` in v1 (no agent-side menu filter). Whiffs (e.g. throw vs air) stay choosable; physics resolves them.
+- Between-round dead time: env `round_active` + episode loop skips the agent (do not shrink `V`).
+- Heuristic and Track A System One emit **skills ∈ `V`**. Track A = flat choice over full `V`; no vocab gates / post-choice rewrites.
+- Shared executor: proxy → `skill_to_action`; MAME → `executor.SkillExecutor` (one plan per skill in `V`).
+- Decision JSONL per episode: `logging_util.DecisionLog` (`skill` field).
 
 ## Raw obs schema (plan §3)
 
@@ -114,8 +118,8 @@ MAME runtime still uses `sfiii_agent_env.config.MatchConfig` for ROM/emulator kn
 | `src/contracts/` | Obs keys, `V`, compact_state v1, shared MatchConfig |
 | `src/proxy_env/` | ROM-free Gymnasium env + frozen P2 (US4) |
 | `src/sfiii_agent_env/` | Open MAME facade |
-| `src/executor/` | Skill/intent → button plans + hold K |
-| `src/agents/` | `heuristic`, `system_one`, later `staged_skills` |
+| `src/executor/` | `SkillExecutor` (V → buttons) + legacy `IntentExecutor` |
+| `src/agents/` | `heuristic`, `system_one` (flat over `V`); later `staged_skills` |
 | `src/eval/` | Trials + aggregates |
 | `src/logging_util/` | Decision JSONL |
 
@@ -125,9 +129,11 @@ MAME runtime still uses `sfiii_agent_env.config.MatchConfig` for ROM/emulator kn
 - Action space = Discrete over locked **`V`**; per-skill range/damage rows (SFIII-ish roles).
 - P2 also picks from `V`: [`P2_POLICY.md`](P2_POLICY.md) · physics: [`PROXY_PHYSICS.md`](PROXY_PHYSICS.md).
 - Decorrelated seed factors: `proxy_env.seeds.derive_seed_factors`.
-- Episode CLI: `scripts/run_episode.py --env proxy --agent heuristic` (heuristic intents → default skills until US5).
+- Episode CLI: `scripts/run_episode.py --env proxy --agent {heuristic,system_one}` (skills ∈ `V`; decide only when `p1_needs_decision`; JSONL under `results/runs/`).
+- Proxy damage table is US4 baseline; **fight-shaped recalibration scheduled after US6** (`docs/PROXY_PHYSICS.md`) before Track A freeze.
 
 ## Contract test
 
 `tests/test_obs_contract.py`: proxy sample obs keys ⊇ MAME policy keys (fixture equality on `POLICY_OBS_KEYS`).  
-`tests/test_proxy_env.py`: determinism + trajectory hash (US4).
+`tests/test_proxy_env.py`: determinism + trajectory hash (US4).  
+`tests/test_agents_v.py`: shared `V`, heuristic/System One skills, Track B menus ⊆ `V`, decision JSONL (US5).

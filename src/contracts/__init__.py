@@ -22,7 +22,13 @@ from contracts.obs import (
     PROXY_ONLY_DEBUG_KEYS,
     proxy_sample_obs,
 )
-from contracts.vocabulary import DEFAULT_SKILLS, load_skills, track_a_choice_mode
+from contracts.vocabulary import (
+    DEFAULT_SKILLS,
+    V_legal,
+    legal_skills,
+    load_skills,
+    track_a_choice_mode,
+)
 
 __all__ = [
     "COMPACT_STATE_SCHEMA_VERSION",
@@ -37,7 +43,9 @@ __all__ = [
     "POLICY_OBS_KEYS",
     "PROXY_ONLY_DEBUG_KEYS",
     "SCORE_MARGIN",
+    "V_legal",
     "format_compact_state",
+    "legal_skills",
     "load_match_config",
     "load_skills",
     "proxy_sample_obs",

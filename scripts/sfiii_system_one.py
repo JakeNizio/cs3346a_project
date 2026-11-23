@@ -9,7 +9,7 @@ import sys
 import numpy as np
 
 from agents.system_one import SystemOneAgent
-from executor.executor import IntentExecutor
+from executor.skills import SkillExecutor
 from logging_util import DecisionLog
 from sfiii_agent_env import MatchConfig, SFIIIEnv
 
@@ -35,7 +35,7 @@ def main() -> int:
     )
 
     env = SFIIIEnv(cfg)
-    executor = IntentExecutor(hold_k=cfg.intent_hold_k)
+    executor = SkillExecutor(hold_k=cfg.intent_hold_k)
     agent = SystemOneAgent(model=model)
     log = DecisionLog(
         agent="system_one",
@@ -61,16 +61,16 @@ def main() -> int:
                 action = np.array([0, 0], dtype=np.int64)
             else:
                 if executor.empty():
-                    intent = agent.act(obs)
+                    skill = agent.act(obs)
                     decisions += 1
-                    if intent == "special":
+                    if skill in ("hadouken", "shoryu"):
                         env.note_special_attempt()
-                    executor.enqueue(intent, int(obs["own_side"]))
+                    executor.enqueue(skill, int(obs["own_side"]))
                     conf = agent.last_confidence
                     conf_s = f"{conf:.3f}" if conf is not None else "n/a"
                     err = f" err={agent.last_error}" if agent.last_error else ""
                     print(
-                        f"intent={intent} conf={conf_s} dist={int(obs['distance'])} "
+                        f"skill={skill} conf={conf_s} dist={int(obs['distance'])} "
                         f"hp={int(obs['own_health'])}/{int(obs['opp_health'])} "
                         f"wins={int(obs['own_wins'])}-{int(obs['opp_wins'])} "
                         f"state={agent.last_state}{err}",
@@ -78,7 +78,7 @@ def main() -> int:
                     )
                     log.decision(
                         step=steps,
-                        intent=intent,
+                        skill=skill,
                         obs=obs,
                         confidence=conf,
                         state_text=agent.last_state,

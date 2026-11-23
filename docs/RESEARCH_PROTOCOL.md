@@ -6,19 +6,26 @@ Full rules: [`RESEARCH_PLAN.md`](RESEARCH_PLAN.md) §4–§5.
 ## Loop
 
 ```text
-seed v0 from heuristic bands → dev seeds 0–49 (N≤15)
+US6 eval harness
+  → (scheduled) proxy fight-shaped physics recalibration on dev seeds
+  → seed v0 from heuristic bands → dev seeds 0–49 (N≤15)
   → one hypothesis change → gate vs heuristic
   → freeze (config hash + commit) → hold-out 1000–1049 (N≥50)
   → write table once
 ```
 
+## Proxy physics window (operator lock — 2026-11-22)
+
+US5 review: current damage/`K` yields ~2–3 decisions per round — too toy vs SFIII-shaped narrative.  
+**Recalibrate once after US6, before US8 improve / Track A freeze.** Details: [`PROXY_PHYSICS.md`](PROXY_PHYSICS.md). No physics edits after freeze.
+
 ## Rules (locked)
 
 1. Seed v0 from heuristic decision surface — not craft atomic gates.
-2. One change per iteration (prompt **or** criteria order **or** single threshold).
+2. One change per iteration (prompt **or** criteria order **or** single threshold). Physics recalibration is a **separate** pre-improve pass — do not mix with prompt edits.
 3. Dev budget ≤15 stages on seeds `0–49`.
 4. Promotion: ≥5pp vs heuristic on dev **or** clear HP-margin lift + non-collapsed skill histogram.
-5. Hold-out only on frozen configs; **no edits** after freeze.
+5. Hold-out only on frozen configs; **no edits** after freeze (includes proxy damage rows).
 6. Size ladder: freeze prompts on `tev1:0.8b`; larger models get the **same** criteria.
 7. Track B: same rules; freeze menus before hold-out.
 8. Failure to hit +10pp is a reported result, not a license to infinite craft.

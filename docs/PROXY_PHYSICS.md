@@ -1,7 +1,21 @@
-# Proxy physics — frozen US4 (per-skill `V`)
+# Proxy physics — US4 baseline (per-skill `V`)
 
 Authored lab rules for the ROM-free proxy. **Not** Capcom frame data — roles approximate SFIII so the jump to MAME stays structural (same skill names / range bands).  
 Code: `src/proxy_env/physics.py`, `src/proxy_env/seeds.py`, `src/proxy_env/env.py`.
+
+## Operator decision (2026-11-22) — fight-shaped recalibration
+
+US5 live System One review showed stages finishing in ~2–3 skill commits per round (`intent_hold_k=6`, current hit table). That is **too coarse** vs SFIII-shaped fights for the paper story.
+
+**Decision:** after **US6** (eval harness + metrics), before Track A **freeze** / US8 prompt loop / US9 hold-out:
+
+1. Recalibrate proxy toward longer rounds (more decisions per round) — prefer **lower hit/chip** and/or slightly softer tick pressure; keep shared `V` and P2 *rule structure*.
+2. Re-run the US4 gate on **dev seeds only** (`0–49`): heuristic WR not trivially ≈100%; update `notes/proxy_us4_dev_check.md`.
+3. Update this file’s skill table to match code; then treat numbers as frozen until hold-out.
+4. Do **not** mix physics edits with System One criteria edits in the same hypothesis iteration.
+5. Do **not** retune proxy physics after Track A freeze.
+
+Until that pass, tables below are the **US4 shipping baseline** (known short rounds).
 
 ## Space & HP
 

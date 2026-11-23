@@ -281,7 +281,7 @@ def resolve_combat(
     )
 
 
-# --- bridges: intents ↔ default skills (heuristic until US5 emits V) ---
+# --- bridges: legacy intents ↔ default skills (US4; agents emit V directly in US5) ---
 
 INTENT_TO_SKILL: dict[Intent, Skill] = {
     "approach": "walk_in",

@@ -482,16 +482,16 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
           <tr class="done"><td>US2</td><td>Done</td><td>Compose profiles; proxy smoke without ROM</td></tr>
           <tr class="done"><td>US3</td><td>Done</td><td>Contracts frozen — <code>src/contracts/</code> + ARCHITECTURE</td></tr>
           <tr class="done"><td>US4</td><td>Done</td><td>ProxyEnv + frozen P2 on shared <code>V</code>; see <code>P2_POLICY</code> / <code>PROXY_PHYSICS</code></td></tr>
-          <tr class="next"><td>US5</td><td>Next</td><td>Heuristic + System One emit skills ∈ <code>V</code> (drop intent bridge)</td></tr>
+          <tr class="done"><td>US5</td><td>Done</td><td>Heuristic + System One emit skills ∈ <code>V</code>; decision JSONL; hold-gated calls</td></tr>
+          <tr class="next"><td>US6</td><td>Next</td><td>Eval harness + metrics CLI; then fight-shaped proxy recal (scheduled)</td></tr>
           <tr><td>US4b</td><td>Parallel</td><td>Read 2–3 seeds in <code>report/references/starter.md</code>; keep adding IEEE refs</td></tr>
         </tbody>
       </table>
       <div class="callout ok">
-        <p class="label">Proxy wall frozen</p>
+        <p class="label">US5 closed — next US6</p>
         <p>
-          US4 done: per-skill proxy physics, lingering hadouken, mixed seeds, P2 on same <code>V</code>.
-          Large-N heuristic WR ~0.44 (<code>notes/proxy_us4_dev_check.md</code>).
-          Next: US5 — agents choose skills ∈ <code>V</code> directly.
+          Agents pick from shared <code>V</code>; JSONL under <code>results/runs/</code>; decide only when <code>p1_needs_decision</code>.
+          <strong>After US6:</strong> recalibrate proxy damage for longer, more fight-shaped rounds (dev seeds only) before US8 — see <code>docs/PROXY_PHYSICS.md</code>.
         </p>
       </div>
     </section>
@@ -536,14 +536,15 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
           <ul class="checks">
             <li>After US4: play one heuristic proxy stage; confirm same seed → same trajectory</li>
             <li>Read <code>docs/P2_POLICY.md</code> / <code>PROXY_PHYSICS.md</code> — freeze numbers only on <em>dev</em> seeds</li>
-            <li>After US5: watch one System One stage; confirm decision JSONL exists</li>
+            <li class="done">After US5: watch one System One stage; confirm decision JSONL exists</li>
             <li>After US6: run <code>--dry-run</code>, then a tiny N=2 plumbing eval</li>
+            <li>After US6: <strong>fight-shaped proxy recal</strong> (softer damage / more decisions per round; re-check heuristic WR on dev seeds) — before US8</li>
             <li>After US7: run replay path on a weak-machine mental model (no Ollama)</li>
             <li>Keep adding IEEE refs until ≥8 real ones</li>
           </ul>
           <div class="callout stop">
             <p class="label">Hard stop</p>
-            <p>No “improve until Ken looks good.” Improve only starts at US8 with hypotheses.md.</p>
+            <p>No “improve until Ken looks good.” Physics recal is one scheduled pass after US6; prompt improve only starts at US8 with hypotheses.md.</p>
           </div>
         </div>
       </div>
@@ -680,7 +681,7 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
             <p class="label">Closed 2026-11-22</p>
             <p>
               Shared <code>V</code> physics + lingering hadouken; P2 frozen on same skills; mixed seed factors.
-              Do not retune proxy after Track A freeze. Heuristic still intent→skill until US5.
+              Do not retune proxy after Track A freeze. Fight-shaped recal is scheduled once after US6 (see <code>PROXY_PHYSICS.md</code>).
             </p>
           </div>
         </div>
@@ -702,33 +703,33 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
         </div>
       </div>
 
-      <div class="phase">
-        <header><h3>US5 — Shared V agents</h3><span class="when">After US3+US4</span></header>
+      <div class="phase done">
+        <header><h3>US5 — Shared V agents</h3><span class="when">Nov 22 · Done</span></header>
         <div class="body">
-          <h4>You verify</h4>
+          <h4>Shipped</h4>
           <ul class="checks">
-            <li>Heuristic and System One only emit skills ∈ V</li>
-            <li>No post-choice rewrites / saturation gates</li>
-            <li>Decision JSONL written; Ollama model name configurable</li>
+            <li class="done">Heuristic and System One only emit skills ∈ V</li>
+            <li class="done">No post-choice rewrites / saturation gates; <code>V_legal</code>≡full <code>V</code> v1</li>
+            <li class="done">Decision JSONL; Ollama model configurable; hold-gated decisions</li>
           </ul>
-          <div class="callout stop">
-            <p class="label">Stop &amp; study (~30 min)</p>
+          <div class="callout ok">
+            <p class="label">Closed 2026-11-22</p>
             <p>
-              Diff heuristic vs System One choice surface. Confirm matched action space.
-              Watch one live System One stage so the video demo isn’t your first time.
+              Live System One stage reviewed. Short rounds noted — fight-shaped physics recal scheduled after US6.
             </p>
           </div>
         </div>
       </div>
 
       <div class="phase">
-        <header><h3>US6 — Eval harness</h3><span class="when"></span></header>
+        <header><h3>US6 — Eval harness</h3><span class="when">Next</span></header>
         <div class="body">
           <h4>You verify</h4>
           <ul class="checks">
             <li><code>--dry-run</code> prints plan without executing</li>
             <li>Aggregate JSON has win rate, margins, latency, config_hash, git commit fields</li>
             <li><code>experiments/PROTOCOL.md</code> matches plan §5 sequence</li>
+            <li>Then: fight-shaped proxy recal (dev seeds) before starting US8 — <code>docs/PROXY_PHYSICS.md</code></li>
           </ul>
           <div class="callout stop">
             <p class="label">Stop &amp; study (~25 min)</p>

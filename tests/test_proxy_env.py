@@ -13,7 +13,6 @@ from proxy_env import ProxyEnv, derive_seed_factors, step_record, trajectory_has
 from proxy_env.physics import (
     ROUNDS_TO_WIN,
     SKILL_TABLE,
-    intent_to_default_skill,
     resolve_combat,
     skill_to_action,
 )
@@ -26,18 +25,21 @@ TRACK_A = REPO_ROOT / "configs" / "track_a.toml"
 def _run_heuristic_stage(seed: int) -> tuple[str, dict]:
     cfg = load_match_config(TRACK_A)
     env = ProxyEnv(cfg)
-    obs, _ = env.reset(seed=seed)
+    obs, info = env.reset(seed=seed)
     records = []
     terminated = truncated = False
+    skill = "walk_in"
     for step in range(5000):
         bands = cfg.ranges_proxy
-        skill = intent_to_default_skill(
-            heuristic(obs),
-            distance=int(obs["distance"]),
-            opp_air=bool(obs.get("opp_air", False)),
-            near=bands.near,
-            far=bands.far,
-        )
+        if info.get("p1_needs_decision", True):
+            skill = heuristic(
+                obs,
+                throw=bands.throw,
+                near=bands.near,
+                far=bands.far,
+                low_health=cfg.health.low,
+                skills=cfg.skills,
+            )
         obs, reward, terminated, truncated, info = env.step(
             skill_to_action(skill, cfg.skills)
         )
@@ -135,6 +137,18 @@ class TestProxyEnv(unittest.TestCase):
         self.assertEqual(obs["own_health"], 160)
         self.assertIn("k_p2", info)
         self.assertIn("p1_skill", info)
+        self.assertTrue(info["p1_needs_decision"])
+        self.assertEqual(info["p1_hold_left"], 0)
+        env.close()
+
+    def test_hold_k_defers_next_decision(self) -> None:
+        cfg = load_match_config(TRACK_A)
+        env = ProxyEnv(cfg)
+        obs, info = env.reset(seed=0)
+        action = skill_to_action("hadouken", cfg.skills)
+        obs, _, _, _, info = env.step(action)
+        self.assertFalse(info["p1_needs_decision"])
+        self.assertEqual(info["p1_hold_left"], cfg.intent_hold_k - 1)
         env.close()
 
     def test_stage_first_to_two(self) -> None:

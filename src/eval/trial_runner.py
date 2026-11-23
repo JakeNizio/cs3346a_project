@@ -10,7 +10,7 @@ from typing import Any, Callable
 import numpy as np
 
 from eval.exchange_tracker import ExchangeTracker
-from executor.executor import IntentExecutor
+from executor.skills import SkillExecutor
 from logging_util import DecisionLog
 from sfiii_agent_env import MatchConfig, SFIIIEnv
 
@@ -52,7 +52,7 @@ def run_stage_trial(
         extra={"trial": trial_index, "seed": seed},
     )
     agent = agent_factory(log)
-    executor = IntentExecutor(hold_k=cfg.intent_hold_k)
+    executor = SkillExecutor(hold_k=cfg.intent_hold_k)
     tracker = ExchangeTracker()
 
     intent_counts: Counter[str] = Counter()
@@ -80,20 +80,19 @@ def run_stage_trial(
                 if executor.empty():
                     t_dec = time.perf_counter()
                     if hasattr(agent, "act"):
-                        # Macro agent takes step=; heuristic is a function.
                         try:
-                            intent = agent.act(obs, step=steps)
+                            skill = agent.act(obs, step=steps)
                         except TypeError:
-                            intent = agent.act(obs)
+                            skill = agent.act(obs)
                     else:
-                        intent = agent(obs)
+                        skill = agent(obs)
                     decision_latencies_ms.append(
                         (time.perf_counter() - t_dec) * 1000.0
                     )
                     decisions += 1
-                    intent_counts[str(intent)] += 1
+                    intent_counts[str(skill)] += 1
                     rng = _band(getattr(agent, "last_state", None), "range")
-                    intent_by_range[f"{rng}|{intent}"] += 1
+                    intent_by_range[f"{rng}|{skill}"] += 1
 
                     override = getattr(agent, "last_override", None)
                     stance = None
@@ -109,42 +108,31 @@ def run_stage_trial(
                         confidences.append(float(conf))
                     macros = int(getattr(agent, "macro_count", macros))
 
-                    if intent == "special" and hasattr(env, "note_special_attempt"):
+                    if skill in ("hadouken", "shoryu") and hasattr(
+                        env, "note_special_attempt"
+                    ):
                         env.note_special_attempt()
+                        special_macro_counts[str(skill)] += 1
+                    if skill in ("st_mp", "st_mk", "cr_lk", "jump_in_jmk"):
+                        attack_macro_counts[str(skill)] += 1
 
-                    special_macro = getattr(agent, "last_special_macro", None)
-                    attack_macro = getattr(agent, "last_attack_macro", None)
-                    if intent == "special" and special_macro:
-                        special_macro_counts[str(special_macro)] += 1
-                    if intent == "attack" and attack_macro:
-                        attack_macro_counts[str(attack_macro)] += 1
-                    move_label = None
-                    if intent == "special" and special_macro:
-                        move_label = str(special_macro)
-                    elif intent == "attack" and attack_macro:
-                        move_label = str(attack_macro)
                     closed = tracker.begin_intent(
                         step=steps,
-                        intent=str(intent),
+                        intent=str(skill),
                         obs=obs,
                         override=override,
                         stance=stance,
-                        move=move_label,
+                        move=str(skill),
                     )
                     if closed is not None and log is not None:
                         log.write(
                             {"event": "exchange", **closed.to_dict()}
                         )
 
-                    executor.enqueue(
-                        intent,
-                        int(obs["own_side"]),
-                        special_macro=special_macro,
-                        attack_macro=attack_macro,
-                    )
+                    executor.enqueue(str(skill), int(obs["own_side"]))
                     log.decision(
                         step=steps,
-                        intent=str(intent),
+                        skill=str(skill),
                         obs=obs,
                         confidence=conf,
                         state_text=getattr(agent, "last_state", None),
@@ -159,12 +147,6 @@ def run_stage_trial(
                             if patch is not None
                             else None,
                             "override": override,
-                            "special_macro": special_macro
-                            if intent == "special"
-                            else None,
-                            "attack_macro": attack_macro
-                            if intent == "attack"
-                            else None,
                             "trial": trial_index,
                         },
                     )
