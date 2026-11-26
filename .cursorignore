@@ -16,7 +16,8 @@ __pycache__/
 dist/
 build/
 
-# Heavy experiment dumps (keep fixtures/docs searchable)
+# Heavy experiment dumps (keep fixtures/docs searchable).
+# Stay ignored for normal indexing; /us8b-improve reads them via Shell+all.
 results/runs/
 *.log
 

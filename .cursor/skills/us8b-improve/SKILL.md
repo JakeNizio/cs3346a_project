@@ -43,7 +43,26 @@ If H0 baseline is empty, say so and prefer logging baseline before proposing cri
 
 ## Phase 1: diagnose (before any proposal)
 
-Gather evidence (as available): last hyp `result`, recent `results/runs/` summary (win rate, HP margin, `intent_counts` / skill mix, latency). Skim current `SKILL_CRITERIA` in `src/agents/system_one.py`.
+Gather evidence (as available): last hyp `result`, then deeper run dumps, then current criteria.
+
+**Run dumps stay ignored for normal search.** `results/runs/` is in `.cursorignore` / `.gitignore` on purpose so other chats don’t index JSONL. This skill still needs them for strengths/weaknesses:
+
+1. Start from paths named in the latest hyp `result` (e.g. `results/runs/h1_system_one_0_14`).
+2. Prefer the skill helper (Shell with `required_permissions: ["all"]` — sandbox blocks cursorignored paths otherwise):
+
+```bash
+uv run python .cursor/skills/us8b-improve/scripts/diagnose_run.py \
+  results/runs/h1_system_one_0_14
+# optional heuristic / prior-hyp diff, focal skill context, per-trial strip:
+uv run python .cursor/skills/us8b-improve/scripts/diagnose_run.py \
+  results/runs/h1_system_one_0_14 --compare results/runs/h0_heuristic_0_14 \
+  --focus block --trials
+```
+
+   It prints WR, HP, intent mix, latency, **skill × range** (rebuilt from `trial_*/decisions.jsonl` — summary `intent_counts_by_range_*` is often empty), collapse bands, watched zero-counts (`st_mp` / `hadouken` / `jump_in_jmk`), **focus contexts** (`--focus`, default `auto` = mix leader), and optional **`--trials`** (seed / W-L / HP / top intents).
+3. Only fall back to hand-reading `summary.json` / `decisions.jsonl` if the helper fails. Do **not** remove the ignore, copy dumps into the repo tree, or grepping `results/runs/` outside this phase.
+
+Also skim current `SKILL_CRITERIA` / instructions in `src/agents/system_one.py`.
 
 Output **before** candidates:
 

@@ -22,7 +22,7 @@ One change per iteration. Log every row before the next edit.
 | --- | --- | --- | --- | --- | --- |
 | H0 | baseline (no criteria edit): heuristic vs tev1:0.8b on fixed band | 15 | 0–14 | heur WR 0.20 (3/15), HP mean −17.2; S1 WR 0.00 (0/15), HP mean −59.8; S1 mix: cr_lk 97, walk_in 80, tick_throw 64, block 29, shoryu 3 (no hadouken/st_mp/st_mk/retreat/jump_in). runs: `results/runs/h0_heuristic_0_14`, `h0_system_one_0_14` | n |
 | H1 | instructions only: 1v1 2D fighter framing + plain range-band glossary; drop Ken/SFIII/poke slang (criteria unchanged) | 15 | 0–14 | S1 WR 0.20 (3/15) vs H0 0.00 / heur 0.20; HP mean −29.9 (was −59.8). Mix shifted to block 289, walk_in 133, tick_throw 85, retreat 49, shoryu 42, cr_lk 9, st_mk 1 (still 0 hadouken). run: `results/runs/h1_system_one_0_14` | y |
-| H2 | | ≤15 | 0–14 | | y/n |
+| H2 | criteria only (`st_mp`): plain NEAR pressure wording (prefer active offense over endless block; leave room for defense; avoid alone at THROW) — no if-then flags | 15 | 0–14 | S1 WR 0.33 (5/15) vs H1 0.20 / heur 0.20; HP mean −43.3 (was −29.9). Mix: block 281, walk_in 123, tick_throw 112, st_mk 35, shoryu 23, cr_lk 17, retreat 11; **still 0 st_mp / 0 hadouken**. NEAR still ~all block. run: `results/runs/h2_system_one_0_14` | n |
 
 **Promote:** `y` = keep as working baseline for later hyps. Fill freeze record below only when announcing Track A freeze for US9 (not for intermediate keeps).
 
@@ -52,6 +52,19 @@ git show <promote-sha>:src/agents/system_one.py
 - **Why promote (outcome):** Instructions-only change moved S1 from WR 0.00 / HP −59.8 → WR 0.20 / HP −29.9, matching heuristic WR on this band, without touching `V`, per-skill criteria, physics, or heuristic. Supports “clearer framing helps” as a real lever.
 - **Caveats:** Mix skewed to `block` (289) — possible new collapse; still 0 `hadouken`. Not ≥+5pp vs heuristic → **do not freeze** for hold-out; keep iterating from this instructions text.
 - **Refs:** `config_hash=f8a153056ebb`, `git_commit=83b3c8d` (at eval; instructions live in `src/agents/system_one.py`).
+
+### H2
+- **Promote:** n (reverted `st_mp` to H1 text — working baseline stays H1).
+- **Background / design intent:**
+  - Target weakness: NEAR poke death (H1: NEAR ≈108/110 `block`, heuristic heavy on `st_mp`).
+  - Lever = one `SKILL_CRITERIA["st_mp"]` rewrite only (instructions / other criteria untouched).
+  - Kept soft literacy (NEAR pressure vs endless turtling; defense still allowed) — rejected if-then flags (`hp_danger=NO`) and “never block” framing from earlier drafts.
+  - Locked wording (for retry): *“A basic NEAR attack for close pressure when you want to push rather than sit still. Prefer it as active offense at NEAR over endless blocking; still leave room for defense when threatened. Avoid relying on it alone at THROW.”*
+- **Outcome:** WR 0.33 (+13pp vs heuristic on this band) but HP worsened (−43.3 vs H1 −29.9 / heur −17.2). **Intended skill never fired** (`st_mp` still 0); spillover was `st_mk` at MID (35) + more `tick_throw`. Block collapse intact (281; NEAR still almost all block).
+- **Why not promote:** Mechanism miss + worse HP; do not keep as baseline. WR bump alone is not enough attribution while `st_mp` count stays 0.
+- **Follow-up (do not lose):** **Retry this exact `st_mp` string after a `block`-criteria-only hyp** that actually opens NEAR. Hypothesis: soft `st_mp` text is invisible under block monoculture but may help (and the WR lift may reappear more cleanly) once defense is less sticky. Sequence: H1 → block-alone → re-apply H2 `st_mp` as its own row.
+- **Caveats:** N=15 noise; do **not** freeze (mix still collapsed; HP not a clear lift).
+- **Refs:** `config_hash=f8a153056ebb`, eval `git_commit=2643c616` (working-tree criteria; uncommitted at run).
 
 ### Freeze / promotion record (US8b → US9)
 
