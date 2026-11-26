@@ -54,6 +54,8 @@ One change per iteration. Log every row before the next edit.
 | H31 | dual: instructions MID longer-range style (no skill names) + criteria `hadouken` “distance attack (hadouken)… Good at MID” (B2); H24 order/state + other criteria kept | 15 | 0–14 | S1 WR **0.07** (1/15) vs H24 0.00; HP **−38.9** (H24 −50.7). Mix: walk_in 64, st_mp 54, block 43, **hadouken 37**, retreat 37, shoryu 21, cr_lk 24. **All 37 hadouken at MID**; FAR 100% walk_in; POINTBLANK still mixed (not grab mono). MID split hadouken/retreat 37/37. 0 recorded hadouken successes. run: `results/runs/h31_system_one_0_14` | y (scaffold) |
 | H32 | Block D (≤3): instructions danger-zone FAR anti-walk-in + criteria `walk_in` “not already in danger” + `retreat` “Good at FAR when … in danger; Not for POINTBLANK or NEAR” (no “instead of walking in”); H31 hadouken/order/state kept | 15 | 0–14 | S1 WR 0.13 (2/15) vs H31 0.07; HP **−76.0** (was −38.9). Mix: **retreat 90**, walk_in 58, block 54, hadouken 38. **FAR retreat-led 64/82** (H31 0 retreat at FAR); MID still hadouken-led 38/26; POINTBLANK walk_in surge 37; NEAR block-led; `st_mp` 54→16. All retreats `hp_danger=YES` (mostly BEHIND). Hadouken held MID. run: `results/runs/h32_system_one_0_14` | n |
 | H33 | Block E (≤3): criteria `hadouken` “…when you have room” + `retreat` “Good when unsafe; Bad as the default answer at MID” + instructions “Prefer contesting at MID over repeated backdashes”; FAR/`walk_in` untouched; H31 order/state kept | 15 | 0–14 | S1 WR **0.27** (4/15) vs H31 0.07 / heur 0.20; HP **−23.9** (H31 −38.9; H14 −9.6; heur −17.2). Mix: walk_in 117, tick_throw 101, block 73, retreat 68, st_mp 50; **hadouken 37→14**. FAR 100% walk_in held. MID **retreat-led** 68/14 (intended contest miss). POINTBLANK grab/block heavy (93/70); cr_lk/shoryu nearly gone. Games longer (425 vs ~300 dec). run: `results/runs/h33_system_one_0_14` | y |
+| H34 | criteria only (`retreat`): sparse bad-for safe MID — “Good when unsafe. Bad at MID when you are not in danger.”; H33 other text/order/state kept | 15 | 0–14 | S1 WR **0.07** (1/15) vs H33 0.27; HP −28.7 (was −23.9). Retreat 68→38 (safe NO mostly cut); hadouken 14→41 MID. Collateral: **block 73→138** (POINTBLANK 126); tick_throw 101→85; lost H33 wins 9/10/11. Seed 11 walk_in/block marathon. run: `results/runs/h34_system_one_0_14` | n |
+| H35 | ≤3 criteria: re-apply H34 `retreat` safe-MID bad-for + `block` “Not your only answer every close beat” + `hadouken` drop “when you have room” (H31 MID line); H33 instructions/order/state kept | 15 | 0–14 | S1 WR **0.33** (5/15) vs H33 0.27 / H34 0.07 / heur 0.20; HP **−15.9** (H33 −23.9; heur −17.2; H14 −9.6). Mix: tick_throw 96, walk_in 82, **hadouken 58**, block 48, retreat **29** (all danger-YES). MID hadouken-led 58/29; POINTBLANK block 70→35; FAR 100% walk_in. run: `results/runs/h35_system_one_0_14` | y |
 
 **Promote:** `y` = keep as working baseline for later hyps. That can be an **outcome** keep (WR/HP lift, e.g. H1) or a **scaffold** keep (mix/mechanism worth building on even if WR/HP regressed — mark `y (scaffold)` in the table and spell out why in notes). Fill freeze record below only when announcing Track A freeze for US9 (not for intermediate keeps).
 
@@ -587,7 +589,37 @@ git show <promote-sha>:src/agents/system_one.py
   3. H14 remains HP bookmark if this path stalls (`git checkout` promote sha for agent text).
   4. Bookmark commit recommended (agent text + this log); not freeze.
 - **Caveats:** N=15; ≤3 dual-field; mechanism miss on MID. **Do not freeze** (WR CI overlaps; HP < heur; toolkit thinner than H31).
-- **Refs:** `config_hash=99f9572bd2c5`, eval `git_commit=4d618b5` (working-tree; uncommitted at run). Run dump: `results/runs/h33_system_one_0_14`.
+- **Refs:** `config_hash=99f9572bd2c5`, eval `git_commit=4d618b5` (working-tree; uncommitted at run). Run dump: `results/runs/h33_system_one_0_14`. Bookmark commit: `1ea1800`.
+
+### H34
+- **Promote:** n (reverted `retreat` to H33 text — working baseline stays H33).
+- **Background / design intent:**
+  - H33 weakness vs H14: MID retreat includes many `hp_danger=NO` (H14 retreats were all danger-YES). H33 “Bad as the default answer at MID” failed to cut safe backdashes.
+  - Lever = one `SKILL_CRITERIA["retreat"]` rewrite only. Locked: *“Step back to make space. Good when unsafe. Bad at MID when you are not in danger.”*
+  - Idea inventory considered but deferred: drop hadouken “room” cue; stronger grab brake; `cr_lk`/`st_mk` MID competitors; FAR walk_in-only; Block C close-pressure package.
+- **Outcome:** Intended safe-retreat cut mostly landed (NO-danger retreats ~36→4; total 68→38; hadouken 14→41). **Scoreboard crashed** WR 0.27→0.07; HP slightly worse. Spillover = POINTBLANK **block turtle** (70→126) + thinner grab; lost wins on seeds 9/10/11 (seed 11 long walk_in/block). FAR still 100% walk_in.
+- **Why not promote:** Mechanism half-hit on MID but destroyed H33 WR via defense overshoot. Do not keep.
+- **Follow-up (do not lose):**
+  1. Soft “bad when not in danger at MID” on `retreat` looks **dangerous** under H33 — cuts safe backdash but frees block monoculture at POINTBLANK. Don’t retry the same string.
+  2. Next prefer levers that **raise HP without deleting grab pressure**: e.g. mild `tick_throw` danger-context tighten short of H21; or `block` anti-spam (“not only answer”) without touching retreat; or restore `st_mp`/low at POINTBLANK.
+  3. Positive: explicit safe-MID bad-for *does* rebalance MID toward hadouken — useful if paired later with a POINTBLANK offense keep so block doesn’t eat the WR.
+  4. Do **not** freeze.
+- **Caveats:** N=15. **Do not freeze.**
+- **Refs:** `config_hash=99f9572bd2c5`, eval `git_commit=1ea1800` (working-tree criteria; uncommitted at run). Run dump: `results/runs/h34_system_one_0_14`.
+
+### H35
+- **Promote:** y (outcome keep — **not** US9 freeze). Working baseline = H35 criteria trio on H33 instructions + H6 order + v3 state.
+- **Background / design intent:**
+  - H34 taught: safe-MID `retreat` bad-for *works* for MID/hadouken but alone frees POINTBLANK **block turtle** and kills WR. H34 follow-up: pair that brake with a POINTBLANK offense/defense keep.
+  - Locked ≤3 criteria (instructions untouched): **(1)** H34 `retreat` *“Good when unsafe. Bad at MID when you are not in danger.”* **(2)** `block` append H25-style *“Not your only answer every close beat.”* **(3)** `hadouken` drop “when you have room” → *“A distance attack (hadouken). Good as offense at MID.”* so MID has a clear destination when not backdashing.
+- **Outcome:** WR 0.27→**0.33** (+13pp vs heur); HP −23.9→**−15.9** (≈ heur −17.2; still short of H14 −9.6). **Mechanism matched the package:** retreat 68→29 and **100% danger-YES** (safe MID backdashes gone); hadouken 14→58 all MID; block 73→48 (POINTBLANK 70→35) still danger-context; FAR walk_in held; grab pressure roughly kept (96 vs 101). Wins on seeds 2/4/9/11/12.
+- **Why promote:** First clear H33→better outcome with intended MID+defense balance (unlike H33’s MID-mechanism miss). Beats heur WR by ~+13pp and closes most of the HP gap to heur without H32 FAR collapse or H34 turtle. Dual ≤3 → cannot split credit across the three criteria. Not freeze (N=15; HP < H14; 0 hadouken successes; Wilson CI still wide).
+- **Follow-up (do not lose):**
+  1. Next single-lever on this baseline if possible: mild grab danger tighten, or `st_mp`/low at POINTBLANK, or hadouken success/timing literacy — watch WR.
+  2. Optional isolate later: which of the three H35 lines was necessary (retreat vs block vs hadouken) — only if attribution matters for the paper.
+  3. Bookmark commit recommended; not freeze.
+- **Caveats:** N=15; ≤3 dual-field. **Do not freeze** yet — close to heur HP but hold-out needs freeze discipline; mix still grab-heavy at POINTBLANK.
+- **Refs:** `config_hash=99f9572bd2c5`, eval `git_commit=1ea1800` (working-tree; uncommitted at run). Run dump: `results/runs/h35_system_one_0_14`.
 
 ### Freeze / promotion record (US8b → US9)
 

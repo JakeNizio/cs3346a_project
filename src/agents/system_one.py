@@ -35,13 +35,16 @@ DEFAULT_URL = "http://localhost:11434/v1/systemone"
 # H32 Block D anti-wipeout reverted (n — FAR retreat overshoot / HP crash).
 # H33 Block E promote y: hadouken room cue + retreat anti-default-at-MID
 # + instructions prefer contesting at MID (FAR / walk_in untouched).
+# H34 retreat safe-MID bad-for reverted (n — WR crash; POINTBLANK block surge).
+# H35 promote y (≤3): H34 retreat safe-MID brake + ``block`` anti-spam (H25-style)
+# + drop hadouken ``when you have room`` so MID has a destination (H34 follow-up).
 SKILL_CRITERIA: dict[str, str] = {
     "walk_in": (
         "Walk forward to close distance. Good at FAR when you need to get closer."
     ),
     "retreat": (
-        "Step back to make space. Good when unsafe. Bad as the default answer "
-        "at MID."
+        "Step back to make space. Good when unsafe. Bad at MID when you are "
+        "not in danger."
     ),
     "st_mp": (
         "Short standing punch for close pressure. Good as active offense at NEAR."
@@ -53,14 +56,12 @@ SKILL_CRITERIA: dict[str, str] = {
     ),
     "block": (
         "Defensive guard. Good at POINTBLANK or NEAR when you expect a hit or "
-        "are in danger."
+        "are in danger. Not your only answer every close beat."
     ),
     "jump_in_jmk": (
         "Jumping overhead kick. Good from MID or FAR for overhead pressure."
     ),
-    "hadouken": (
-        "A distance attack (hadouken). Good as offense at MID when you have room."
-    ),
+    "hadouken": "A distance attack (hadouken). Good as offense at MID.",
     "shoryu": (
         "Rising special that hits airborne foes. Good as anti-air at NEAR or "
         "POINTBLANK when the opponent is jumping."
