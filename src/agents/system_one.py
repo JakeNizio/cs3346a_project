@@ -41,6 +41,7 @@ DEFAULT_URL = "http://localhost:11434/v1/systemone"
 # H36 tick_throw+st_mp POINTBLANK package reverted (n — WR 0; jab mono; hadouken die).
 # H37 tick_throw ``not in danger`` good-for alone reverted (n — WR 0; hadouken crash).
 # H38 ≤2: instructions POINTBLANK lows amplify + ``cr_lk`` (cr_lk) menu bind (H31-style).
+# H39 ≤2: instructions POINTBLANK offense-when-safe + ``block`` anti-spam tighten (anti-turtle).
 SKILL_CRITERIA: dict[str, str] = {
     "walk_in": (
         "Walk forward to close distance. Good at FAR when you need to get closer."
@@ -60,7 +61,8 @@ SKILL_CRITERIA: dict[str, str] = {
     ),
     "block": (
         "Defensive guard. Good at POINTBLANK or NEAR when you expect a hit or "
-        "are in danger. Not your only answer every close beat."
+        "are in danger. Not your only answer every close beat, especially when "
+        "you are safe and ahead."
     ),
     "jump_in_jmk": (
         "Jumping overhead kick. Good from MID or FAR for overhead pressure."
@@ -101,7 +103,7 @@ def system_one_questions(skills: tuple[str, ...]) -> dict[str, Any]:
                 "at MID over repeated backdashes. Treat POINTBLANK as a mix of "
                 "grab / low / defense / anti-air as the situation warrants — "
                 "when the opponent is grounded and you are safe, lows are part "
-                "of that mix. "
+                "of that mix; prefer offense over holding every beat. "
                 "Do not spam retreat when behind. "
                 "Distance Bands: POINTBLANK (closest), NEAR, MID, FAR. "
                 "Game notes: damage on hit; jumping opponents can only be hit "

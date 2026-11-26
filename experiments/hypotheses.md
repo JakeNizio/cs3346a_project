@@ -47,7 +47,7 @@ Lessons from the improve path (esp. H34→H35 / H31 / H38 package success vs H36
 5. Unrelated skill collapse (e.g. hadouken→0 after a POINTBLANK edit) = global identity shift — stop narrating it as local.
 6. On a strong baseline, packages still off-attractor when possible; scoreboard first.
 
-Concrete notes (H36–H38): leave H14-meaning `tick_throw` alone; do not invite `st_mp` at POINTBLANK; H38 baseline kept (dual-field lows amplify + `cr_lk` bind) — `cr_lk` id still dead, close mix is block/shoryu-heavy; next probes prefer gated packages off grab+jab, not lonely win-skill rewrites.
+Concrete notes (H36–H39): leave H14-meaning `tick_throw` alone; do not *criteria-invite* `st_mp` at POINTBLANK (H36 wipe) — H39’s organic PB jab spill from offense-vs-hold demand is a different story and paid off. H39 baseline kept (dual-field anti-turtle: instructions offense-when-safe + `block` safe/ahead anti-spam) on H38 text; `cr_lk` still 0; NEAR jab-mono + MID fireball collapse bands to watch; next probes still prefer gated packages off grab rewrites / explicit `st_mp`@PB invites.
 
 ## Log
 
@@ -92,6 +92,7 @@ Concrete notes (H36–H38): leave H14-meaning `tick_throw` alone; do not invite 
 | H36 | ≤2 criteria: `tick_throw` good-for adds “and you are not in danger” (short of H21) + `st_mp` “NEAR or POINTBLANK when safe”; H35 other text kept | 15 | 0–14 | S1 WR **0.00** (0/15) vs H35 0.33; HP **−56.9** (was −15.9). Mix: st_mp 88, walk_in 81, block 67, tick_throw 62; **hadouken 58→2**. POINTBLANK jab-led 73/131; grab 92→18; MID tick_throw spill 37. run: `results/runs/h36_system_one_0_14` | n |
 | H37 | criteria only (`tick_throw`): isolate H36 grab half — good-for adds “and you are not in danger”; `st_mp`/other H35 text kept | 15 | 0–14 | S1 WR **0.00** (0/15) vs H35 0.33; HP **−52.9**. Grab **96→124**; POINTBLANK ≥85% tick_throw; MID grab spill 33; hadouken 58→15. Danger grabs not cleaned. run: `results/runs/h37_system_one_0_14` | n |
 | H38 | ≤2 (H31-style demand+bind): instructions POINTBLANK lows amplify + criteria `cr_lk` “(cr_lk)… low option… Not when jumping/need defend”; H35 other text/order/state kept | 15 | 0–14 | S1 WR **0.33** (5/15) = H35 / vs heur 0.20; HP **−9.5** (H35 −15.9; H14 −9.6; heur −17.2). Mix: walk_in 128, block 94, hadouken **60**, tick_throw 60, shoryu **37**, st_mp 37, retreat 25; **`cr_lk` still 0**. MID hadouken-led held; FAR walk_in held; POINTBLANK block-led 87/173 (grab 56, shoryu 30). Seeds 8↑ 11↓. run: `results/runs/h38_system_one_0_14` | y |
+| H39 | ≤2 (anti-turtle demand+bind): instructions POINTBLANK “prefer offense over holding every beat” + criteria `block` anti-spam “…especially when you are safe and ahead”; H38 other text/order/state kept | 15 | 0–14 | S1 WR **0.67** (10/15) vs H38 0.33 / heur 0.20; HP mean **+4.5** (H38 −9.5; H14 −9.6; heur −17.2). Mix: walk_in 119, block 96, **st_mp 84**, hadouken **70**, tick_throw 37, shoryu 18, retreat 9; **`cr_lk` still 0**. POINTBLANK: block 96 / st_mp 46 / grab 37 / shoryu 15; NEAR st_mp collapse 38/40; MID hadouken-led 70/81; FAR walk_in held. Seed 11↑; flips 3/5/13/14. run: `results/runs/h39_system_one_0_14` | y |
 
 **Promote:** `y` = keep as working baseline for later hyps. That can be an **outcome** keep (WR/HP lift, e.g. H1) or a **scaffold** keep (mix/mechanism worth building on even if WR/HP regressed — mark `y (scaffold)` in the table and spell out why in notes). Fill freeze record below only when announcing Track A freeze for US9 (not for intermediate keeps).
 
@@ -703,6 +704,22 @@ git show <promote-sha>:src/agents/system_one.py
   5. Do **not** re-open grab “not in danger” / `st_mp`@POINTBLANK.
 - **Caveats:** N=15; ≤2 dual-field. **Do not freeze.**
 - **Refs:** `config_hash=99f9572bd2c5`, eval `git_commit=392e05f` (working-tree; uncommitted at run). Run dump: `results/runs/h38_system_one_0_14`.
+
+### H39
+- **Promote:** y (outcome keep — **not** US9 freeze). Working baseline = H39 instructions offense-when-safe + `block` safe/ahead anti-spam on H38 criteria/order/state. **Dual-field** — cannot split instructions vs `block` credit.
+- **Background / design intent:**
+  - Target: H38 POINTBLANK turtle (block-led 87/173; seed 11 walk_in/block marathon flipped win→loss). Grab/`st_mp` criteria left alone (H36–H37 banned).
+  - Locked ≤2 cross-field demand+bind: **(1)** instructions append *“prefer offense over holding every beat”* on the existing grounded/safe POINTBLANK lows clause. **(2)** criteria `block` tighten H35 anti-spam → *“…especially when you are safe and ahead.”*
+- **Outcome:** WR 0.33→**0.67** (+47pp vs heur); HP −9.5→**+4.5** (first positive mean on this band). Block volume flat (94→96) but **offense filled the close mix**: `st_mp` 37→84 with **46 at POINTBLANK** (H38 had 0 PB jab); grab 60→37; hadouken **held/up** 60→70; retreat 25→9; seed 11 loss→win (+25). Collapse bands: NEAR 95% jab, MID 86% hadouken, FAR 100% walk_in — scoreboard-healthy but mix narrower.
+- **Why promote:** Clear WR+HP lift past promote gate with MID fireball intact; seed-11 turtle fixed. Dual-field attribution muddy by design. Organic PB jab is spill from offense demand, not an H36-style criteria invite — still watch jab mono.
+- **Why not freeze:** N=15; Wilson WR CI low ≈0.42 overlaps noise; `cr_lk` still 0; NEAR jab collapse; 0 special successes; operator may want one more stabilize cycle.
+- **Follow-up (do not lose):**
+  1. Do **not** criteria-invite `st_mp`@POINTBLANK or reopen grab “not in danger.”
+  2. Optional: soft NEAR jab anti-spam / restore `shoryu` air share if anti-air thins further.
+  3. `cr_lk` different-verb bind still open if low id matters for the paper story.
+  4. Bookmark commit recommended (agent text + this log); not freeze unless operator announces.
+- **Caveats:** N=15; ≤2 dual-field. **Do not freeze** without explicit announce.
+- **Refs:** `config_hash=99f9572bd2c5`, eval `git_commit=99fe9a0c` (working-tree; uncommitted at run). Run dump: `results/runs/h39_system_one_0_14`.
 
 ### Freeze / promotion record (US8b → US9)
 
