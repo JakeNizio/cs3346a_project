@@ -486,15 +486,17 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
           <tr><td>US6</td><td>Done</td><td>Eval harness + metrics CLI (2026-11-22)</td></tr>
           <tr class="done"><td>US7</td><td>Done</td><td>Replay fixtures Path B (2026-11-22)</td></tr>
           <tr class="done"><td>US8a</td><td>Done</td><td>Improve-loop repo prep (hypotheses.md + <code>--hold-out</code> guard) (2026-11-26)</td></tr>
-          <tr class="next"><td>US8b</td><td>Next</td><td>Hands-on System One improve (dev seeds) + freeze</td></tr>
+          <tr class="done"><td>US8b</td><td>Done</td><td>Track A frozen on <strong>H43</strong> (2026-11-26) — <code>config_hash=99f9572bd2c5</code>, freeze commit <code>875cb42</code></td></tr>
+          <tr class="next"><td>US9</td><td>Next</td><td>Scored Track A hold-out (seeds <code>1000–1049</code>, <code>--hold-out</code>)</td></tr>
           <tr><td>US4b</td><td>Parallel</td><td>Read 2–3 seeds in <code>report/references/starter.md</code>; keep adding IEEE refs</td></tr>
         </tbody>
       </table>
       <div class="callout ok">
-        <p class="label">US8a closed — next US8b hands-on improve</p>
+        <p class="label">US8b frozen — next US9 hold-out</p>
         <p>
-          Hyp log: <code>experiments/hypotheses.md</code>. Improve/dev mode refuses seeds <code>1000–1049</code> unless <code>--hold-out</code>.
-          Explicit ritual: <code>.cursor/skills/us8b-improve/</code> (invoke by name). Path B replay still in <code>docs/REPRODUCIBILITY.md</code>.
+          Soft text locked: H43 jump→AA instructions (<code>prefer anti-air over grounded punches</code>) on H39/H38 criteria.
+          Freeze record in <code>experiments/hypotheses.md</code>. <strong>No further Track A criteria/instructions edits.</strong>
+          Hold-out only with <code>--hold-out</code> on <code>1000–1049</code>; larger models keep the <em>same</em> criteria (RQ2).
         </p>
       </div>
     </section>
@@ -552,26 +554,25 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
         </div>
       </div>
 
-      <div class="phase">
+      <div class="phase done">
         <header>
           <h3>Phase C — Improve then freeze</h3>
-          <span class="when">Nov 26–28 · US8a → US8b</span>
+          <span class="when">Nov 26–28 · US8a → US8b · Done</span>
         </header>
         <div class="body">
           <h4>You do</h4>
           <ul class="checks">
             <li class="done">US8a first: hypotheses template + hold-out seed guard — no criteria edits yet (2026-11-26)</li>
-            <li>US8b: for each candidate, one hypothesis only; N≤15; seeds 0–49 (use <code>/us8b-improve</code>)</li>
-            <li>You record promote/no-promote — Cursor must not silently promote; log <em>why</em> in <code>hypotheses.md</code></li>
-            <li>After intermediate promote: commit agent text + hyp log as a <em>file bookmark</em> (restore later with <code>git checkout &lt;sha&gt; -- src/agents/system_one.py</code> — not hard-reset)</li>
-            <li>When freezing for US9: note config hash + git commit; say the word <strong>freeze</strong> in chat and in PM</li>
-            <li>Larger models get the <em>same</em> criteria (RQ2 fairness)</li>
+            <li class="done">US8b: improve on seeds 0–49 (N≤15); log rows + decision notes in <code>hypotheses.md</code></li>
+            <li class="done">Record promote/no-promote with <em>why</em>; bookmark commits for agent text</li>
+            <li class="done">Freeze-candidate confirm on unused bands + paired heuristic; pick H43</li>
+            <li class="done">Freeze announced for US9: H43; <code>config_hash=99f9572bd2c5</code>; freeze commit <code>875cb42</code> (2026-11-26)</li>
+            <li class="done">Larger models get the <em>same</em> criteria (RQ2 fairness) — locked with freeze</li>
           </ul>
-          <div class="callout warn">
-            <p class="label">Your highest-leverage human judgment</p>
+          <div class="callout ok">
+            <p class="label">Closed 2026-11-26</p>
             <p>
-              Promotion gate: ≥5pp on dev <em>or</em> clear HP-margin lift with non-collapsed skill mix.
-              If the histogram is one skill forever, do not freeze — change criteria once and retry.
+              No more Track A soft-text edits. Methods: H43 jump→AA demand; see freeze record + opponent AA check in <code>experiments/hypotheses.md</code>.
             </p>
           </div>
         </div>
@@ -580,12 +581,12 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
       <div class="phase">
         <header>
           <h3>Phase D — Scored tables</h3>
-          <span class="when">Nov 28–Dec 3 · US9 then US10</span>
+          <span class="when">Nov 28–Dec 3 · US9 then US10 · <strong>Next</strong></span>
         </header>
         <div class="body">
           <h4>You do</h4>
           <ul class="checks">
-            <li>Start hold-out only after freeze; seeds 1000–1049; N≥50 proxy</li>
+            <li>Start hold-out now (freeze done); seeds 1000–1049; N≥50 proxy; <code>--hold-out</code></li>
             <li>Unload Ollama models between tev1:0.8b → tev1 → nimble</li>
             <li>Primary +10pp pass/fail is on <strong>0.8b only</strong> — don’t pick “best model” after seeing data</li>
             <li>MAME mirror ≥20 if time; document shortfall if not</li>
@@ -773,20 +774,20 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
         </div>
       </div>
 
-      <div class="phase">
-        <header><h3>US8b — Hands-on improve</h3><span class="when">Nov 26–28</span></header>
+      <div class="phase done">
+        <header><h3>US8b — Hands-on improve</h3><span class="when">Nov 26 · Done · Frozen H43</span></header>
         <div class="body">
           <h4>Operator protocol</h4>
           <ul class="checks">
-            <li>Every change gets a row in <code>experiments/hypotheses.md</code> (include decision notes)</li>
-            <li>One change per iteration; warn if hold-out seeds appear in improve mode</li>
-            <li>Intermediate promote ≠ freeze; promote commits bookmark <code>system_one.py</code>, they do not rewind the whole repo</li>
-            <li>You announce freeze; Cursor records hash + freeze record</li>
+            <li class="done">Every change got a row in <code>experiments/hypotheses.md</code> (decision notes included)</li>
+            <li class="done">Dev-only improve; hold-out seeds refused without <code>--hold-out</code></li>
+            <li class="done">Intermediate promote bookmarks ≠ freeze; freeze record filled for H43</li>
+            <li class="done">Freeze announced: <code>config_hash=99f9572bd2c5</code>, <code>git_commit=875cb42</code> (2026-11-26)</li>
           </ul>
-          <div class="callout stop">
+          <div class="callout ok">
             <p class="label">Stop &amp; study after freeze (~20 min)</p>
             <p>
-              Write 5 sentences: what you changed, why, what you will <em>not</em> change on hold-out.
+              Write 5 sentences: what you changed (H43 jump→AA), why (confirm + N=50 + AA vs P2), what you will <em>not</em> change on hold-out.
               Paste into Methods draft immediately.
             </p>
           </div>
@@ -794,7 +795,7 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
       </div>
 
       <div class="phase">
-        <header><h3>US9 — Hold-out Track A</h3><span class="when">Main paper table</span></header>
+        <header><h3>US9 — Hold-out Track A</h3><span class="when">Main paper table · <strong>Next</strong></span></header>
         <div class="body">
           <h4>You verify</h4>
           <ul class="checks">

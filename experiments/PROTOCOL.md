@@ -2,15 +2,17 @@
 
 Encode of research plan §5 (locked US6). Do not interleave Tuning-style patches between hold-out steps.
 
+**Status (2026-11-26):** US8b Done — Track A **frozen on H43** (`config_hash=99f9572bd2c5`, freeze commit `875cb42`). Next = US9 hold-out. No further Track A criteria/instructions edits.
+
 Eval CLI: `uv run python scripts/run_eval.py --track A --env proxy --config configs/track_a.toml --agent heuristic --n 2 --dry-run`
 
 ## US8a → US8b split
 
 | Story | What | Seeds |
 | --- | --- | --- |
-| **US8a** (this prep) | Hypotheses template + `--hold-out` guard + protocol pointers | — |
-| **US8b** | Fill [`hypotheses.md`](hypotheses.md); prefer ≤3 Track A package per row when multi-change gates pass (single-lever fallback); N≤15; promote commits bookmark agent files (not hard-reset) | Dev `0–49` only |
-| **US9** | Scored hold-out after freeze (`config_hash` + `git_commit`) | `1000–1049` with `--hold-out` |
+| **US8a** | Hypotheses template + `--hold-out` guard + protocol pointers — **Done** | — |
+| **US8b** | Fill [`hypotheses.md`](hypotheses.md); improve + freeze — **Done (H43)** | Dev `0–49` only |
+| **US9** | Scored hold-out after freeze (`config_hash` + `git_commit`) — **Next** | `1000–1049` with `--hold-out` |
 
 Improve/dev mode (default): `run_eval.py` **refuses** seeds in `1000–1049` unless `--hold-out` is set.
 
@@ -20,12 +22,12 @@ Improve/dev mode (default): `run_eval.py` **refuses** seeds in `1000–1049` unl
 2. **Sanity N=5** proxy: heuristic + tev1:0.8b (dev seeds) — plumbing only  
 3. **Proxy fight-shaped recalibration** — **Done 2026-11-22** (after US6): ~40% hit/chip; heuristic WR 0.420 on `0–49`; ~11.5 decisions/round. Docs: `PROXY_PHYSICS.md` + `notes/proxy_us4_dev_check.md`. No further physics edits after Track A freeze.  
 4. **US8a — Repo prep:** `experiments/hypotheses.md` template + hold-out seed guard in improve mode  
-5. **US8b — Dev ladder** (seeds 0–49, N≤15): iterate plain System One per scientific loop; log each row in `hypotheses.md`  
-6. **Freeze** Track A configs (`configs/track_a.toml` + commit) — **no further proxy physics edits**  
-7. **Hold-out Track A proxy** N≥50 seeds `1000–1049` (`--hold-out`): heuristic → tev1:0.8b → tev1 → nimble (unload between models)  
+5. **US8b — Dev ladder** (seeds 0–49, N≤15): iterate plain System One per scientific loop; log each row in `hypotheses.md` — **Done**  
+6. **Freeze** Track A soft text + configs — **Done (H43, 2026-11-26)**; **no further** criteria/instructions or proxy physics edits  
+7. **Hold-out Track A proxy** N≥50 seeds `1000–1049` (`--hold-out`): heuristic → tev1:0.8b → tev1 → nimble (unload between models) — **Next**  
 8. **MAME mirror** same configs; target N≥20 per key challenger (document if less)  
 9. **Replay fixtures** from one frozen proxy heuristic (or decisions) run for TAs  
 10. **Track B** vs Track A S1 on same `V` — separate table + Wilson CIs  
 11. **Figures** from `results/` only after hold-out  
 
-Hypotheses log: [`experiments/hypotheses.md`](hypotheses.md) (US8a template; US8b fills). Protocol rules: [`docs/RESEARCH_PROTOCOL.md`](../docs/RESEARCH_PROTOCOL.md).
+Hypotheses log + freeze record: [`experiments/hypotheses.md`](hypotheses.md). Protocol rules: [`docs/RESEARCH_PROTOCOL.md`](../docs/RESEARCH_PROTOCOL.md).

@@ -42,8 +42,8 @@ Instructor sign-off: proxy is the graded path; MAME OK for author/video; DIAMBRA
 
 1. Meet every AC checkbox in `PROJECT_MANAGEMENT.md`.
 2. Mark the story **Done**, check boxes, add a one-line note + date.
-3. Do not start scored hold-out (US9) before US8b freeze.
+3. Do not start scored hold-out (US9) before US8b freeze. **US8b freeze Done 2026-11-26 (H43)** — US9 is next. No further Track A criteria/instructions edits.
 
 ## First slice order (from plan)
 
-US1 → US3 → US2 → US4 → US5 → US6 → US7 (done 2026-11-22); fight-shaped proxy recal done same day. Next: US8a (repo prep) → US8b (hands-on improve). US4b can run in parallel anytime after US1.
+US1 → US3 → US2 → US4 → US5 → US6 → US7 → US8a → US8b (**frozen H43**, 2026-11-26). Next: **US9 hold-out**. US4b can run in parallel anytime after US1.

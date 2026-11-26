@@ -28,10 +28,10 @@ todos:
     status: pending
   - id: US8a
     content: "US8a: Improve-loop repo prep (hypotheses.md + hold-out guard)"
-    status: pending
+    status: completed
   - id: US8b
     content: "US8b: Hands-on System One improve (dev seeds only) + freeze"
-    status: pending
+    status: completed
   - id: US9
     content: "US9: Scored Track A hold-out (≥50) proxy + MAME mirror"
     status: pending
@@ -709,21 +709,23 @@ Dependencies flow downward. Agents should pick the highest priority story whose 
 **Priority:** P2  
 **Deps:** US6  
 **Story:** As a researcher, the repo is ready for a scientific improve loop before I touch System One criteria.  
+**Status:** **Done** (2026-11-26)  
 **AC:**
-- [ ] `experiments/hypotheses.md` template (id, change, N, seeds, result, promote y/n) + allowed-change note
-- [ ] Dev seeds fixed `0–49`; scripts warn/refuse hold-out seeds in improve mode unless explicit hold-out flag
-- [ ] PROTOCOL docs point at hyp log and US8a→US8b split
-- [ ] Stale setup note points at live `system_one.py` / locked `V`
+- [x] `experiments/hypotheses.md` template (id, change, N, seeds, result, promote y/n) + allowed-change note
+- [x] Dev seeds fixed `0–49`; scripts warn/refuse hold-out seeds in improve mode unless explicit hold-out flag
+- [x] PROTOCOL docs point at hyp log and US8a→US8b split
+- [x] Stale setup note points at live `system_one.py` / locked `V`
 
 #### US8b — Hands-on System One improve (dev only)
 **Priority:** P2  
 **Deps:** US8a  
+**Status:** **Done** (2026-11-26) — frozen on **H43** (`config_hash=99f9572bd2c5`, freeze commit `875cb42`)  
 **Story:** As a researcher, I improve plain System One with hypotheses and small N, without contaminating hold-out.  
 **AC:**
-- [ ] Baseline logged; each iteration = one allowed Track A change; N≤15 on `0–49`
-- [ ] Promotion recorded with config hash (+ commit) before any hold-out
-- [ ] No staged-skills / menu / physics / heuristic edits credited as Track A improve
-- [ ] Freeze announced when promoting to US9
+- [x] Baseline logged; each iteration = one allowed Track A change; N≤15 on `0–49`
+- [x] Promotion recorded with config hash (+ commit) before any hold-out
+- [x] No staged-skills / menu / physics / heuristic edits credited as Track A improve
+- [x] Freeze announced when promoting to US9
 
 #### US9 — Scored Track A hold-out
 **Priority:** P2  
@@ -825,4 +827,4 @@ Also cite: proposal-era Gymnasium/ALE-style “locked eval” norms briefly; Foo
 3. US2 compose profiles  
 4. US4 ProxyEnv + P2  
 
-No scored claims and no Tuning loops until US8b freeze → US9.
+US8b freeze Done (H43, 2026-11-26). Next scored work = US9 hold-out; no Tuning-style retune after freeze.
