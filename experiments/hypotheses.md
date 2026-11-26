@@ -26,8 +26,9 @@ One change per iteration. Log every row before the next edit.
 | H3 | criteria only (`block`): situational defense (expect hit / pressure / behind) — not default just because close; leave room for attacks when unthreatened | 15 | 0–14 | S1 WR 0.07 (1/15) vs H1 0.20 / heur 0.20; HP mean −51.3 (was −29.9). Mix: block 231, retreat 96, shoryu 45, cr_lk 43, tick_throw 33, walk_in 15; **still 0 st_mp / 0 hadouken**. NEAR n collapsed (33; block 21 / shoryu 12); MID block 106/114; FAR retreat collapse 96/111. run: `results/runs/h3_system_one_0_14` | n |
 | H4 | attempted criteria-order (offense before `block` in `SKILL_CRITERIA`); H1 wording kept | 15 | 0–14 | **Invalid test — experimental procedure.** Emit still followed `V` (`system_one_questions` ignored dict key order). Outcome identical to H1 (WR 0.20, HP −29.9, same mix) because **nothing reached the model**, not because order was tried and failed. run: `results/runs/h4_system_one_0_14` | n |
 | H5 | criteria-order (real): emit follows `SKILL_CRITERIA` declaration order + offense before `block`; H1 prose unchanged | 15 | 0–14 | S1 WR 0.00 (0/15) vs H1 0.20; HP −53.3 (was −29.9). Mix: tick_throw 140, st_mp 51, retreat 34, block 16, walk_in 12, hadouken 4. THROW 100% tick_throw; NEAR opened (st_mp 17 / block 16) but MID tick_throw 49 + FAR retreat-heavy. run: `results/runs/h5_system_one_0_14` | n |
+| H6 | criteria-order (narrow): `st_mp`/`st_mk`/`cr_lk` before `block`; `tick_throw` last; movement early; H1 prose unchanged | 15 | 0–14 | S1 WR 0.00 (0/15) vs H1 0.20; HP −60.8 (was −29.9). Mix: st_mp 69, block 54, cr_lk 41, tick_throw 39, walk_in 35, shoryu 32, retreat 13 (0 st_mk/hadouken). **No ≥85% collapse.** NEAR open (st_mp 22 / block 19); THROW split cr_lk/tick_throw/shoryu (not grab mono); FAR walk_in-led. Games still short (FAR n=52 vs H1 182). run: `results/runs/h6_system_one_0_14` | y (scaffold) |
 
-**Promote:** `y` = keep as working baseline for later hyps. Fill freeze record below only when announcing Track A freeze for US9 (not for intermediate keeps).
+**Promote:** `y` = keep as working baseline for later hyps. That can be an **outcome** keep (WR/HP lift, e.g. H1) or a **scaffold** keep (mix/mechanism worth building on even if WR/HP regressed — mark `y (scaffold)` in the table and spell out why in notes). Fill freeze record below only when announcing Track A freeze for US9 (not for intermediate keeps).
 
 **Git bookmarks (promote commits):** After a `promote=y`, commit the kept agent text + this log. That commit is a **bookmark for prompt/criteria files** (mainly `src/agents/system_one.py`), not a reason to hard-reset the whole repo later. To revive an older promote without losing other work:
 
@@ -113,6 +114,25 @@ git show <promote-sha>:src/agents/system_one.py
   4. Soft `block` v2 (avoid “behind”) still available.
 - **Caveats:** N=15 noise; do **not** freeze. Confirms presentation order matters on `tev1:0.8b`, not that offense-first is good.
 - **Refs:** `config_hash=f8a153056ebb`, eval `git_commit=831adbfb` (working-tree; uncommitted at run).
+
+### H6
+- **Promote:** y (**scaffold** — keep poke-before-`block` order as working baseline for later **criteria** hyps; emit-follows-`SKILL_CRITERIA` wiring kept). **Not** an outcome keep; **not** US9 freeze.
+- **Background / design intent:**
+  - H5 showed presentation order is real on `tev1:0.8b`: full offense-before-`block` opened NEAR (`st_mp` finally non-zero) but collapsed THROW to 100% `tick_throw` and killed WR/HP. Mechanism half-hit; grab early in the list looked like the overshoot.
+  - Hypothesis: tiny choice models overweight **early** options. Keep the NEAR-open lever (pokes before `block`) but **demote grab** so it is not in the same early bucket as the poke trio.
+  - Narrow order (locked): `walk_in → retreat → st_mp → st_mk → cr_lk → block → jump_in_jmk → hadouken → shoryu → tick_throw`. H1 prose unchanged. One lever = order only.
+  - Why these three before `block`: they are the intended NEAR/MID pressure set (heuristic is `st_mp`-heavy on the same seeds); they do not require THROW the way `tick_throw` does; leaving grab last tests whether H5’s monoculture was list-position, not “any offense early.”
+  - Why keep movement early / specials after `block`: avoid a second variable (H5’s FAR retreat flip / specials bundled into “offense-first”). Isolate poke-vs-turtle ordering.
+  - Expected success shape: NEAR `st_mp` non-zero without THROW grab mono; FAR still walk_in-led; WR/HP ≥ H1. Failure shapes: still turtles → need criteria; grab still collapses → affinity not position; WR up / mechanism miss → do not promote.
+- **Outcome:** Mechanism matched the success *shape* on mix — NEAR open (22/19 st_mp/block), THROW split (39/39/23 cr_lk/tick_throw/shoryu), FAR walk_in-led (35/13), **no band ≥85% collapse**, `st_mp` 69 / `cr_lk` 41. But WR 0.00 / HP −60.8 (worse than H1 and slightly worse than H5). Games still short vs H1. `st_mk` stayed 0; `hadouken` 0. Loss drivers (not mix collapse): THROW **0** `block`; `cr_lk` often under `hp_danger`/`opp_air`; `st_mp` mostly MID not NEAR; `shoryu` attempts with 0 recorded successes.
+- **Why promote (scaffold) despite WR drop:** Operator decision after review — band mix is finally tunable (skills fire in the right ranges often enough that soft criteria can target *when*). Reverting to H1 would hide those skills under block monoculture again (H2 lesson). Keep H6 **order** as substrate; next iterations = **one criteria edit at a time** on top. H1 remains the last **outcome** bookmark (WR-matched heuristic) if scaffold path fails and we need to roll prose/order back.
+- **Why not freeze:** WR/HP worse than heuristic; wrong-context offense; N=15. Scaffold ≠ +5pp gate.
+- **Follow-up (do not lose):**
+  1. Next `/us8b-improve`: criteria-only on H6 order — priority candidates: `st_mp` (NEAR not MID mash), `cr_lk` (not into air/danger), or THROW/`block` (restore situational guard without H3 FAR-retreat spillover).
+  2. Do **not** change order again in the same lock as a criteria edit.
+  3. If criteria-on-scaffold still cannot recover toward H1 WR/HP, revisit rolling back to H1 outcome baseline (`git checkout <H1-promote-sha> -- src/agents/system_one.py` or re-declare H1 order).
+- **Caveats:** N=15 noise; do **not** freeze. Confirms narrow order opens a non-collapsed mix; does **not** claim poke-before-`block` alone is a path to +5pp.
+- **Refs:** `config_hash=f8a153056ebb`, eval `git_commit=a1684c6` (working-tree order; uncommitted at run).
 
 ### Freeze / promotion record (US8b → US9)
 
