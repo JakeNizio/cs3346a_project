@@ -5,22 +5,21 @@ Full rules: [`RESEARCH_PLAN.md`](RESEARCH_PLAN.md) §4–§5. CLI: `scripts/run_
 
 ## US8a → US8b split
 
-| | US8a (prep) | US8b (improve) |
+| | US8a (prep) — **Done** | US8b (improve) — **Done / frozen H43** |
 | --- | --- | --- |
 | Goal | Repo ready for scientific loop | Hands-on criteria edits on dev only |
-| Deliverable | [`experiments/hypotheses.md`](../experiments/hypotheses.md) template + `--hold-out` guard | Filled hyp rows + freeze record |
+| Deliverable | [`experiments/hypotheses.md`](../experiments/hypotheses.md) template + `--hold-out` guard | Filled hyp rows + freeze record (`99f9572bd2c5` / `875cb42`) |
 | Seeds | Guard refuses `1000–1049` without `--hold-out` | Dev `0–49`, N≤15 per iteration |
-| Criteria edits | None | Soft criteria / order / versioned compact_state labels only |
+| Criteria edits | None | Soft criteria / order / versioned compact_state labels only — **locked after freeze** |
 
 ## Loop
 
 ```text
 US6 eval harness
   → proxy fight-shaped physics recalibration (done 2026-11-22)
-  → US8a: hypotheses.md + hold-out seed guard + protocol pointers
-  → US8b: seed v0 from heuristic bands → dev seeds 0–49 (N≤15)
-  → one hypothesis change → gate vs heuristic → log row in hypotheses.md
-  → freeze (config hash + commit) → hold-out 1000–1049 (N≥50, --hold-out)
+  → US8a: hypotheses.md + hold-out seed guard + protocol pointers (done)
+  → US8b: seed v0 → dev 0–49 (N≤15) → promote/log → freeze H43 (done 2026-11-26)
+  → hold-out 1000–1049 (N≥50, --hold-out)  ← NEXT (US9)
   → write table once
 ```
 
