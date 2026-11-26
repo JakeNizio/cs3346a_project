@@ -47,7 +47,9 @@ Lessons from the improve path (esp. H34→H35 / H31 / H38 package success vs H36
 5. Unrelated skill collapse (e.g. hadouken→0 after a POINTBLANK edit) = global identity shift — stop narrating it as local.
 6. On a strong baseline, packages still off-attractor when possible; scoreboard first.
 
-Concrete notes (H36–H39): leave H14-meaning `tick_throw` alone; do not *criteria-invite* `st_mp` at POINTBLANK (H36 wipe) — H39’s organic PB jab spill from offense-vs-hold demand is a different story and paid off. H39 baseline kept (dual-field anti-turtle: instructions offense-when-safe + `block` safe/ahead anti-spam) on H38 text; `cr_lk` still 0; NEAR jab-mono + MID fireball collapse bands to watch; next probes still prefer gated packages off grab rewrites / explicit `st_mp`@PB invites.
+Concrete notes (H36–H42): leave H14-meaning `tick_throw` alone; do not *criteria-invite* `st_mp` at POINTBLANK (H36 wipe) — H39’s organic PB jab spill from offense-vs-hold demand is a different story and paid off. H39 baseline kept. **H40 wipe:** dual leave-room on jab+fireball erases MID `hadouken` — not a free rebalance lever. **H41:** AA demand+bind (`shoryu` Prefer + jump→anti-air instructions) **wakes AA** (18→33, all `opp_air=YES`; NEAR jab collapse opens) and **keeps fireball**, but WR 0.67→0.40 / block+FAR approach thins — mix tax is real; do not keep over H39 scoreboard.
+
+**No clean dial between H39 and H41:** tiny flat-choice models don’t interpolate soft English into “50% AA.” Criteria/instructions bump relative pull, then the menu snaps into another band attractor — discrete equilibria, not a continuous knob. H39 ≈ offense/defense economy that pays WR (AA sparse); H41 full package ≈ AA wakes but WR 0.40 + block/FAR tax. **H42** Prefer-alone: WR 0.40, `shoryu`→0 — criteria half is not a softer dial. **H43** instructions-only jump→AA (H41 demand half, `shoryu` stays Good): WR/HP **held at H39** (0.67 / +4.5) while `shoryu` 18→50 (mostly air) and NEAR jab mono opened — but block 96→8 and FAR 119→33 (much shorter games). So the “midpoint” on scoreboard was the **instructions half alone**; Prefer was the toxic add-on in H41. Still not a continuous dial — discrete package halves with different failure shapes.
 
 ## Log
 
@@ -93,6 +95,10 @@ Concrete notes (H36–H39): leave H14-meaning `tick_throw` alone; do not *criter
 | H37 | criteria only (`tick_throw`): isolate H36 grab half — good-for adds “and you are not in danger”; `st_mp`/other H35 text kept | 15 | 0–14 | S1 WR **0.00** (0/15) vs H35 0.33; HP **−52.9**. Grab **96→124**; POINTBLANK ≥85% tick_throw; MID grab spill 33; hadouken 58→15. Danger grabs not cleaned. run: `results/runs/h37_system_one_0_14` | n |
 | H38 | ≤2 (H31-style demand+bind): instructions POINTBLANK lows amplify + criteria `cr_lk` “(cr_lk)… low option… Not when jumping/need defend”; H35 other text/order/state kept | 15 | 0–14 | S1 WR **0.33** (5/15) = H35 / vs heur 0.20; HP **−9.5** (H35 −15.9; H14 −9.6; heur −17.2). Mix: walk_in 128, block 94, hadouken **60**, tick_throw 60, shoryu **37**, st_mp 37, retreat 25; **`cr_lk` still 0**. MID hadouken-led held; FAR walk_in held; POINTBLANK block-led 87/173 (grab 56, shoryu 30). Seeds 8↑ 11↓. run: `results/runs/h38_system_one_0_14` | y |
 | H39 | ≤2 (anti-turtle demand+bind): instructions POINTBLANK “prefer offense over holding every beat” + criteria `block` anti-spam “…especially when you are safe and ahead”; H38 other text/order/state kept | 15 | 0–14 | S1 WR **0.67** (10/15) vs H38 0.33 / heur 0.20; HP mean **+4.5** (H38 −9.5; H14 −9.6; heur −17.2). Mix: walk_in 119, block 96, **st_mp 84**, hadouken **70**, tick_throw 37, shoryu 18, retreat 9; **`cr_lk` still 0**. POINTBLANK: block 96 / st_mp 46 / grab 37 / shoryu 15; NEAR st_mp collapse 38/40; MID hadouken-led 70/81; FAR walk_in held. Seed 11↑; flips 3/5/13/14. run: `results/runs/h39_system_one_0_14` | y |
+| H40 | ≤3 rebalance: `st_mp` NEAR leave-room (“not every NEAR beat”) + `hadouken` MID leave-room (“not every MID beat”) + `shoryu` “Prefer as anti-air…”; H39 instructions/order/state + other criteria kept | 15 | 0–14 | S1 WR **0.13** (2/15) vs H39 0.67 / heur 0.20; HP **−35.6** (was +4.5). Mix: walk_in 168, block 148, tick_throw 147, retreat 33, st_mp **20**, shoryu 8; **`hadouken` 70→0**. POINTBLANK block/grab (132/101); NEAR open-ish (jab 20 / block 16 / shoryu 8); MID tick_throw+retreat (40/33) — fireball dead. Seeds 2/11 only wins. Reverted→H39. run: `results/runs/h40_system_one_0_14` | n |
+| H41 | ≤2 AA demand+bind: instructions “When the opponent is jumping, prefer anti-air over grounded punches” + criteria `shoryu` “Prefer as anti-air…”; H39 other text/order/state kept | 15 | 0–14 | S1 WR **0.40** (6/15) vs H39 0.67 / heur 0.20; HP **−2.3** (was +4.5). Mix: st_mp 66, hadouken **63**, walk_in 54, tick_throw 38, **shoryu 33**, block **31**, retreat 7. AA contexts all `opp_air=YES`; NEAR jab collapse opened (33/7 jab/shoryu); MID fireball held. Seed 11↓; games shorter (FAR 119→54). Reverted→H39. run: `results/runs/h41_system_one_0_14` | n |
+| H42 | criteria only (`shoryu`): Prefer-alone isolate of H41 half — no jump→AA instructions; H39 other text/order/state kept | 15 | 0–14 | S1 WR **0.40** (6/15) vs H39 0.67; HP **−17.2** (H39 +4.5; H41 −2.3). Mix: walk_in 127, block 109, st_mp 84, hadouken 63, tick_throw 51, retreat 14; **`shoryu` 18→0**. NEAR 100% jab; fireball held; not an H39–H41 midpoint. Reverted→H39. run: `results/runs/h42_system_one_0_14` | n |
+| H43 | instructions only: jump→AA demand (“When the opponent is jumping, prefer anti-air over grounded punches”); `shoryu` stays H39 Good; other H39 text/order/state kept | 15 | 0–14 | S1 WR **0.67** (10/15) = H39; HP **+4.5** = H39. Mix: st_mp 60, hadouken 50, **shoryu 50**, walk_in **33**, tick_throw 23, retreat 10, block **8**. AA mostly `opp_air=YES`; NEAR 20/11 jab/shoryu (collapse opened); MID fireball held. Seed flips 4↓9↓ / 6↑7↑. Games much shorter (FAR 119→33). run: `results/runs/h43_system_one_0_14` | y (scaffold) |
 
 **Promote:** `y` = keep as working baseline for later hyps. That can be an **outcome** keep (WR/HP lift, e.g. H1) or a **scaffold** keep (mix/mechanism worth building on even if WR/HP regressed — mark `y (scaffold)` in the table and spell out why in notes). Fill freeze record below only when announcing Track A freeze for US9 (not for intermediate keeps).
 
@@ -715,11 +721,67 @@ git show <promote-sha>:src/agents/system_one.py
 - **Why not freeze:** N=15; Wilson WR CI low ≈0.42 overlaps noise; `cr_lk` still 0; NEAR jab collapse; 0 special successes; operator may want one more stabilize cycle.
 - **Follow-up (do not lose):**
   1. Do **not** criteria-invite `st_mp`@POINTBLANK or reopen grab “not in danger.”
-  2. Optional: soft NEAR jab anti-spam / restore `shoryu` air share if anti-air thins further.
-  3. `cr_lk` different-verb bind still open if low id matters for the paper story.
+  2. H40 showed dual leave-room on jab+fireball **wipes** the H39 economy — do not retry that package.
+  3. H40/H41: dual jab+fireball leave-room wipes; AA demand+bind wakes AA but taxes WR — prefer freeze on H39 over more mix cosmetics.
   4. Bookmark commit recommended (agent text + this log); not freeze unless operator announces.
 - **Caveats:** N=15; ≤2 dual-field. **Do not freeze** without explicit announce.
 - **Refs:** `config_hash=99f9572bd2c5`, eval `git_commit=99fe9a0c` (working-tree; uncommitted at run). Run dump: `results/runs/h39_system_one_0_14`.
+
+### H40
+- **Promote:** n (reverted ≤3 leave-room package — working baseline stays H39).
+- **Background / design intent:**
+  - Operator asked for slightly more mix balance after H39 (NEAR jab mono 95%, MID fireball mono 86%, `shoryu` thinned), willing to trade some WR.
+  - Locked ≤3 cross-band: (1) `st_mp` soft NEAR leave-room / not every beat; (2) `hadouken` soft MID leave-room when unsafe / not every beat; (3) `shoryu` Prefer-AA amplify as destination. Soft leave-room (not H7 hard anti-spam). Instructions / grab / `block` / FAR untouched. **Dual-field** — cannot split credit.
+- **Outcome:** WR **0.67→0.13**; HP **+4.5→−35.6**. **`hadouken` erased** (70→0). `st_mp` 84→20 (PB jab gone); grab 37→147; block 96→148; POINTBLANK back to block/grab; MID became tick_throw+retreat. `shoryu` 18→8 (Prefer did not restore AA). Only seeds 2/11 won (long walk_in/block). Global identity shift, not a local rebalance.
+- **Why not promote:** Scoreboard crash + win-attractor death. Mechanism opposite of intent.
+- **Follow-up (do not lose):**
+  1. Treat H39 NEAR/MID collapses as **coupled to the WR economy** — dual brakes on both = H36-class wipe family.
+  2. H41 tried off-attractor AA demand+bind next (see H41).
+  3. Do **not** stack leave-room on `st_mp`+`hadouken` again.
+  4. Do **not** freeze.
+- **Caveats:** N=15; ≤3 dual-field. **Do not freeze.**
+- **Refs:** `config_hash=99f9572bd2c5`, eval `git_commit=c9286de` (working-tree H40 text; reverted after). Run dump: `results/runs/h40_system_one_0_14`.
+
+### H41
+- **Promote:** n (reverted AA demand+bind — working baseline stays H39).
+- **Background / design intent:**
+  - After H40, stay off jab/fireball criteria. Locked ≤2 H31/H38-style demand+bind for thinned AA: (1) instructions *“When the opponent is jumping, prefer anti-air over grounded punches.”* (2) criteria `shoryu` Good→Prefer. **Dual-field.**
+- **Outcome:** WR **0.67→0.40**; HP **+4.5→−2.3** (still ≥ heur WR/HP). **Mechanism hit:** `shoryu` 18→33, all air contexts; NEAR 38/2→33/7 jab/shoryu (collapse opened); **`hadouken` held** 70→63. Cost: block 96→31; FAR walk_in 119→54 (shorter games); seed 11 win→loss; flipped losses on 3/9/14.
+- **Why not promote:** Clear scoreboard regression vs H39. AA wake is real but not worth −27pp WR / defense+approach tax as new baseline. Keep H39; cite H41 as evidence that off-attractor AA bind works but is costly.
+- **Follow-up (do not lose):**
+  1. Strong case to **freeze H39** if softer AA probes still tax WR.
+  2. Do not retry this exact ≤2 AA package on H39 unless hold-out fails for air reasons.
+  3. H42 Prefer-alone done — not a midpoint; H43 = instructions half (see H43).
+  4. Do **not** freeze without explicit announce.
+- **Caveats:** N=15; ≤2 dual-field. **Do not freeze.**
+- **Refs:** `config_hash=99f9572bd2c5`, eval `git_commit=c9286de` (working-tree H41 text; reverted after). Run dump: `results/runs/h41_system_one_0_14`.
+
+### H42
+- **Promote:** n (reverted Prefer-alone — working baseline stays H39 until H43 decision).
+- **Background / design intent:**
+  - Operator asked whether a soft midpoint between H39 and H41 exists. Logged “No clean dial” in Model dynamics; locked the remaining honest probe: isolate H41’s criteria half — `shoryu` Good→Prefer only; instructions unchanged (no jump→AA demand).
+- **Outcome:** WR **0.67→0.40** (same point as H41, worse HP −17.2). **`shoryu` erased** (18→0). Hadouken held 63; block/FAR stayed H39-ish (109/127) — so Prefer-alone did **not** reproduce H41’s AA wake or its defense tax shape; it just lost WR/HP and killed AA. NEAR 100% jab. Not between H39 and H41.
+- **Why not promote:** Scoreboard regression + mechanism miss on intended skill. Confirms AA wake in H41 required the instructions demand half; Prefer wording alone is not a softer dial.
+- **Follow-up (do not lose):**
+  1. H43 isolates the instructions half next.
+  2. Do not retry Prefer-alone or full H41 AA package unless hold-out fails for air.
+  3. Do **not** freeze without explicit announce.
+- **Caveats:** N=15. **Do not freeze.**
+- **Refs:** `config_hash=99f9572bd2c5`, eval `git_commit=c9286de` (working-tree H42 text; reverted after). Run dump: `results/runs/h42_system_one_0_14`.
+
+### H43
+- **Promote:** y (**scaffold** — working baseline = H39 + jump→AA instructions; `shoryu` stays Good. **Not** US9 freeze). Operator chose keep-to-dial: bookmark H43, then soften AA demand toward more block/longer games without re-adding Prefer.
+- **Background / design intent:**
+  - Operator deferred freeze; chose isolate H41’s **instructions** half before new-seed confirm. Lever = instructions only: append *“When the opponent is jumping, prefer anti-air over grounded punches.”* `shoryu` criteria stays H39 *Good…* (no Prefer). Single-lever.
+- **Outcome:** WR **0.67** = H39; HP **+4.5** = H39 (same means; different seed flips: 4↓9↓ / 6↑7↑). **Mechanism hit:** `shoryu` 18→50 (mostly air; 3 grounded AHEAD mistargets); NEAR jab collapse opened (20/11); hadouken held 50. **Tax:** block 96→8; FAR walk_in 119→33; total decisions ~434→234 (much shorter games). PB now jab/shoryu/grab-led, almost no guard.
+- **Attribution vs H41/H42:** Instructions demand alone ≈ AA wake **without** WR crash; Prefer alone ≈ AA death + WR crash; full H41 = demand+Prefer ≈ AA wake **with** WR crash — Prefer was the toxic add-on on this baseline.
+- **Why promote (scaffold):** Flat scoreboard + intended AA/NEAR mix open — better substrate to *soften toward* H39’s defense than starting from H39 and re-pushing AA. H39 remains recoverable via promote bookmark `c9286de` (`git checkout c9286de -- src/agents/system_one.py`).
+- **Follow-up (do not lose):**
+  1. Bookmark commit (agent text + hyp log); then dial: soften jump→AA line (drop “over grounded punches” / milder “anti-air matters”) — **do not** re-add Prefer (H41).
+  2. Optional confirm on seeds `15–29` after a dial lands or if scoreboard wobbles.
+  3. Do **not** freeze without explicit announce.
+- **Caveats:** N=15; identical WR/HP means ≠ identical trials; block near-zero is the dial target. **Do not freeze.**
+- **Refs:** `config_hash=99f9572bd2c5`, eval `git_commit=c9286de` (working-tree H43; bookmark commit follows). Run dump: `results/runs/h43_system_one_0_14`.
 
 ### Freeze / promotion record (US8b → US9)
 
