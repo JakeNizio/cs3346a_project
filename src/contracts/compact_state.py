@@ -10,6 +10,7 @@ from contracts.obs import derive_air_flags
 COMPACT_STATE_SCHEMA_VERSION: str = "v1"
 
 # Locked band *names*; distance cutoffs are per-env (ranges.proxy / ranges.mame).
+# H15 tested THROW→POINTBLANK (schema v2) and reverted — naming confound not causal.
 RANGE_BANDS: tuple[str, ...] = ("THROW", "NEAR", "MID", "FAR")
 HP_BANDS: tuple[str, ...] = ("LOW", "MID", "HIGH")
 SCORE_BANDS: tuple[str, ...] = ("AHEAD", "EVEN", "BEHIND")

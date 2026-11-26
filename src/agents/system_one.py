@@ -18,6 +18,8 @@ DEFAULT_URL = "http://localhost:11434/v1/systemone"
 # Declaration order is the presentation order for ``system_one_questions``
 # (criteria-order lever). Working baseline = H12 role+good-for map (H6 order)
 # + H13 measured-pressure instructions + H14 ``tick_throw`` sparse "bad for".
+# H15 POINTBLANK label reverted (promote n). H16 ``block`` invite reverted (n).
+# H17 ``hadouken`` attack-literacy reverted (n — skill stayed 0).
 SKILL_CRITERIA: dict[str, str] = {
     "walk_in": (
         "Walk forward to close distance. Good at FAR when you need to get closer."

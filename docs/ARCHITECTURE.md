@@ -69,6 +69,8 @@ Constant: `contracts.obs.POLICY_OBS_KEYS` = keep ∪ add.
 Version string: `configs/track_*.toml` → `[compact_state].schema_version = "v1"`  
 Builder: `contracts.format_compact_state(obs, throw=…, near=…, far=…)`.
 
+US8b H15 briefly tested schema `v2` with closest band `POINTBLANK` (naming confound vs `tick_throw`) and **reverted** — mono-grab persisted. Labels remain versionable; current graded string is v1.
+
 ```text
 range={THROW|NEAR|MID|FAR}; own_hp={LOW|MID|HIGH}; opp_hp=…;
 meter_ready={YES|NO}; hp_danger={YES|NO}; score={AHEAD|EVEN|BEHIND};
@@ -77,7 +79,7 @@ own_air={YES|NO}; opp_air={YES|NO}; timer=…; wins=W-L
 
 | Locked everywhere | Per-env (then freeze) |
 | --- | --- |
-| Band **names** THROW / NEAR / MID / FAR | Distance cutoffs in `[ranges.proxy]` / `[ranges.mame]` |
+| Band **names** THROW / NEAR / MID / FAR (versionable; see H15) | Distance cutoffs in `[ranges.proxy]` / `[ranges.mame]` |
 | Same bands for heuristic, Track A, Track B on a given env | Calibrate so bands *feel* like throw/poke/walk |
 | **HP scale + band ints** (one table) | — do **not** split by env |
 

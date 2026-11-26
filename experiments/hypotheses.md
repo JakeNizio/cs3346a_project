@@ -35,6 +35,9 @@ One change per iteration. Log every row before the next edit.
 | H12 | criteria style (full map): role + “good for” only; no cross-skill referrals; no sparse “bad for”; H6 order + H1 instructions kept | 15 | 0–14 | S1 WR **0.07** (1/15) vs H9 0.33 / heur 0.20; HP mean **−41.1** (was −29.5). Mix: retreat 238, tick_throw 170, st_mp 80, walk_in 21, block 1; **0 shoryu/hadouken/cr_lk**. Collapse: THROW tick_throw 170/171; NEAR st_mp 80/80; MID retreat 129/129; FAR retreat-led 109/130. run: `results/runs/h12_system_one_0_14` | y (scaffold) |
 | H13 | instructions only: measured-pressure personality (option A); H12 criteria map + H6 order kept | 15 | 0–14 | S1 WR **0.20** (3/15) vs H12 0.07 / H9 0.33 / heur 0.20; HP mean **−19.2** (H12 −41.1; H9 −29.5; heur −17.2). Mix: tick_throw 229, walk_in 114, retreat 81, st_mp 80; **block/shoryu/hadouken 0**. Retreat cut; FAR walk_in 85/85; THROW still 100% tick_throw; NEAR 100% st_mp; MID retreat-led. run: `results/runs/h13_system_one_0_14` | y |
 | H14 | criteria only (`tick_throw`): sparse “bad for” when hurt/behind/jumping; H12 map + H13 instructions + H6 order kept | 15 | 0–14 | S1 WR **0.27** (4/15) vs H13 0.20 / heur 0.20; HP mean **−9.6** (H13 −19.2; heur −17.2). Mix: tick_throw 168, walk_in 108, st_mp 101, retreat 53; **still 0 block/shoryu/hadouken**. THROW still 100% tick_throw (168/168) but grab volume 229→168; danger grabs cut (~109→49). Seed 14 grab-zombie flipped −7→+46. run: `results/runs/h14_system_one_0_14` | y |
+| H15 | compact_state label: closest band `THROW`→`POINTBLANK` (schema v1→v2) + sync instructions/criteria band tokens; `tick_throw` skill id / other criteria meaning / order / H14 bad-for kept | 15 | 0–14 | S1 WR **0.27** (4/15) = H14; HP **−18.5** (was H14 −9.6). Mix: tick_throw 172, walk_in 120, retreat 98, st_mp 84; **still 0 block/shoryu**. **POINTBLANK 100% tick_throw** (172/172) — naming rename did not open closest band. MID more retreat-heavy. Reverted to v1/`THROW`. run: `results/runs/h15_system_one_0_14` | n |
+| H16 | criteria only (`block`): hurt/behind/expect-hit invite (mirror H14 grab bad-for contexts); H12 map + H13 instructions + H14 `tick_throw` + H6 order kept | 15 | 0–14 | S1 WR **0.27** (4/15) = H14; HP −11.9 (H14 −9.6). Mix: tick_throw 185, walk_in 115, st_mp 100, retreat 53; **`block` still 0**. THROW 100% tick_throw (185/185). Soft block invite inert. Reverted. run: `results/runs/h16_system_one_0_14` | n |
+| H17 | criteria only (`hadouken`): attack/damage literacy (“mid-range attack… fireball… can damage”); H12 map + H13 instructions + H14 `tick_throw` + H6 order kept | 15 | 0–14 | S1 WR 0.33 (5/15) vs H14 0.27; HP −9.4 ≈ H14 −9.6. Mix: tick_throw 172, walk_in 103, st_mp 97, retreat 45; **`hadouken` still 0**. Seed 0 flipped loss→win. Attack-wording inert. Reverted. run: `results/runs/h17_system_one_0_14` | n |
 
 **Promote:** `y` = keep as working baseline for later hyps. That can be an **outcome** keep (WR/HP lift, e.g. H1) or a **scaffold** keep (mix/mechanism worth building on even if WR/HP regressed — mark `y (scaffold)` in the table and spell out why in notes). Fill freeze record below only when announcing Track A freeze for US9 (not for intermediate keeps).
 
@@ -284,6 +287,49 @@ git show <promote-sha>:src/agents/system_one.py
   5. Do **not** change order in the same lock as a criteria/instructions edit.
 - **Caveats:** N=15 noise; do **not** freeze. Confirms sparse bad-for on `tick_throw` can improve HP/WR without deleting grab — does **not** claim THROW mix is solved.
 - **Refs:** `config_hash=f8a153056ebb`, eval `git_commit=20c975c` (working-tree criteria; uncommitted at run). Run dump: `results/runs/h14_system_one_0_14`.
+
+### H15
+- **Promote:** n (reverted schema/`THROW` label + synced tokens — working baseline stays H14).
+- **Background / design intent:**
+  - Target confound: closest-band token `THROW` string-similar to skill `tick_throw` (and criteria “Grab at THROW…”) may cause sticky mono-grab on `tev1:0.8b` (PRIOR_LEARNINGS THROW→throw script; H13–H14 THROW 100% grab).
+  - Lever = **versioned compact_state label** only: rename band → `POINTBLANK` (no `throw`/`grab` stem), bump schema `v1`→`v2`, sync instructions/criteria **tokens** that name that band (same meaning). Skill id `tick_throw` unchanged (`V` locked). Cutoffs unchanged.
+  - Success shape: closest band not 100% `tick_throw`; some defense/other skills appear. Fail: still mono-grab → affinity not string match.
+- **Outcome:** WR flat vs H14 (0.27). HP worse (−18.5 vs −9.6). **Mechanism miss:** `POINTBLANK` still 172/172 `tick_throw`; toolkit still empty; MID retreat up (53→98). Danger grabs not improved vs H14.
+- **Why not promote:** Confound test failed cleanly — renaming the band did not break grab monoculture. Do not keep v2 labels; restore H14 baseline (`THROW` / schema v1 / H14 criteria).
+- **Follow-up (do not lose):**
+  1. Closest-band mono-grab is **not** primarily `THROW`↔`tick_throw` string match (under this rename). Resume H14 follow-ups: soft **`block`** restore or defense/`shoryu` nudge so threatened beats have a competitor.
+  2. Optional later: rename is exhausted for this stem; don’t burn `CLINCH`/`CONTACT` unless a new angle appears.
+  3. Do **not** change order in the same lock as a criteria/instructions edit.
+- **Caveats:** N=15; skill key still contains `throw` (forbidden to rename `V`) — residual token overlap in the choice menu only. **Do not freeze.**
+- **Refs:** eval `config_hash=1a2ff422d703` (schema v2 at run; reverted), `git_commit=9879eab` (working-tree labels; uncommitted at run). Run dump: `results/runs/h15_system_one_0_14`.
+
+### H16
+- **Promote:** n (reverted `block` to H12/H14 text — working baseline stays H14).
+- **Background / design intent:**
+  - After H15 killed the `THROW`↔`tick_throw` naming confound, resume H14 follow-up: give threatened THROW/NEAR beats a **positive competitor** so grab bad-for has somewhere to go.
+  - Lever = one `SKILL_CRITERIA["block"]` rewrite only. Locked wording: *“Defensive guard. Good at THROW or NEAR when you are hurt, behind, or expect a hit.”* (mirrors H14 grab bad-for contexts; no cross-skill “instead of grab”).
+- **Outcome:** WR flat (0.27). HP slightly worse (−11.9 vs −9.6). **`block` never chosen** (0). THROW still 100% grab (185; volume up). Seed W/L nearly identical to H14 — change look inert on the wire for this model.
+- **Why not promote:** Mechanism miss (intended skill stay-zero, H10-family). Do not keep.
+- **Follow-up (do not lose):**
+  1. Soft `block` good-for alone looks inert under H12+H13+H14 — next options: stronger `tick_throw` brake; **`st_mp` sparse bad-for** (NEAR jab-into-danger); instructions-only “guard when threatened” amplify; or order-only bump `block` earlier (separate lock). Don’t burn another mild `block` paraphrase.
+  2. H9 had living `block` under a different criteria map — restoring defense may need a different substrate, not one soft invite on this path.
+  3. Do **not** change order in the same lock as a criteria edit.
+- **Caveats:** N=15; do **not** freeze.
+- **Refs:** `config_hash=f8a153056ebb`, eval `git_commit=9879eab` (working-tree criteria; uncommitted at run). Run dump: `results/runs/h16_system_one_0_14`.
+
+### H17
+- **Promote:** n (reverted `hadouken` to H12 text — working baseline stays H14).
+- **Background / design intent:**
+  - Hypothesis: abstract “projectile / space control” may not read as an offensive damaging option on `tev1:0.8b` vs punch/grab verbs.
+  - Lever = one `SKILL_CRITERIA["hadouken"]` rewrite only. Locked: *“A mid-range attack that throws a fireball and can damage the opponent. Good at MID or FAR.”*
+- **Outcome:** WR 0.27→0.33 / HP flat (−9.4 vs −9.6) but **intended skill never fired** (`hadouken` 0). Same band collapses as H14. Seed-0 flip looks like N=15 noise, not fireball literacy.
+- **Why not promote:** Mechanism miss (H2/H10 lesson — WR bump with count 0 is not attribution). Do not keep.
+- **Follow-up (do not lose):**
+  1. Soft `hadouken` prose family (H10 + H17) looks exhausted on this scaffold — prefer **order-only** bump of `hadouken` earlier, or try **`shoryu` attack literacy** (cand 2) knowing H12 map killed living shoryu once already.
+  2. Don’t burn another hadouken paraphrase; band-script / list-position likely dominate.
+  3. Do **not** change order in the same lock as a criteria edit.
+- **Caveats:** N=15; do **not** freeze.
+- **Refs:** `config_hash=f8a153056ebb`, eval `git_commit=9879eab` (working-tree criteria; uncommitted at run). Run dump: `results/runs/h17_system_one_0_14`.
 
 ### Freeze / promotion record (US8b → US9)
 

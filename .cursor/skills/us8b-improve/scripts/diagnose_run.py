@@ -25,7 +25,8 @@ from pathlib import Path
 
 RANGE_RE = re.compile(r"range=(\w+)")
 FLAG_RE = re.compile(r"(hp_danger|score|opp_air)=(\w+)")
-BANDS = ("THROW", "NEAR", "MID", "FAR")
+# Include legacy THROW so pre-H15 dumps still group; POINTBLANK is schema v2.
+BANDS = ("POINTBLANK", "THROW", "NEAR", "MID", "FAR")
 WATCH_ZEROS = ("st_mp", "hadouken", "jump_in_jmk")
 
 

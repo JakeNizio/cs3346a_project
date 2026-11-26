@@ -40,6 +40,7 @@ score_margin = 20
 
 [ranges.proxy]
 # Distance only: calibrate in US4; band *names* locked (THROW/NEAR/MID/FAR)
+# H15 tested POINTBLANK rename (schema v2) and reverted — see hyp log.
 throw = 55
 near = 80
 far = 140
