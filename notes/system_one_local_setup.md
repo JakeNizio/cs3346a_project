@@ -1,5 +1,13 @@
 # Local System One agent — setup and create
 
+> **Stale / historical setup note (US8a).** Graded Track A System One already lives at  
+> [`src/agents/system_one.py`](../src/agents/system_one.py): flat choice over locked skill vocab **`V`**,  
+> soft criteria in `SKILL_CRITERIA`, `compact_state` v1. Shared `V` is frozen in  
+> [`configs/track_a.toml`](../configs/track_a.toml) / [`src/contracts/vocabulary.py`](../src/contracts/vocabulary.py).  
+> The six-intent menu + “create the agent” walkthrough below is a **pre-US5 intent-menu example —  
+> non-graded**. Do not treat it as the scored interface. For improve/dev rules see  
+> [`experiments/hypotheses.md`](../experiments/hypotheses.md) and [`docs/RESEARCH_PROTOCOL.md`](../docs/RESEARCH_PROTOCOL.md).
+
 **Audience.** You (or a coding agent) wiring the first live Ollama System One P1 into this repo.  
 **Depends on.** Heuristic baseline already working (`scripts/sfiii_baseline.py`).  
 **Source of graded scope.** [`proposal/CS3346A_Project_Proposal.md`](../proposal/CS3346A_Project_Proposal.md)  

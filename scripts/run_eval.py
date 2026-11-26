@@ -28,6 +28,10 @@ CRAFT_AGENTS = frozenset({"atomic_macro", "macro_micro", "memory"})
 TRACK_A_AGENTS = frozenset({"heuristic", "system_one"})
 TRACK_B_AGENTS = frozenset({"staged_skills"})
 
+# Hold-out band locked in plan §4 / track_a.toml — refuse in improve/dev unless --hold-out.
+HOLD_OUT_START = 1000
+HOLD_OUT_END = 1049  # inclusive; hold_out_n=50
+
 
 def _parse_seeds(spec: str | None) -> list[int] | None:
     """Parse ``0,1,2`` or ``0-4`` or ``0-2,10,20-21`` into an ordered seed list."""
@@ -128,8 +132,21 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         action="store_true",
         help="Print plan (N, seeds, agent) without executing",
     )
+    p.add_argument(
+        "--hold-out",
+        action="store_true",
+        help=(
+            "Allow hold-out seeds 1000–1049 (US9). Default improve/dev mode "
+            "refuses that band so US8b cannot contaminate scored eval."
+        ),
+    )
     p.add_argument("--max-steps", type=int, default=5000)
     return p.parse_args(argv)
+
+
+def _hold_out_seeds_in(seeds: list[int]) -> list[int]:
+    """Return seeds that fall in the locked hold-out band 1000–1049."""
+    return [s for s in seeds if HOLD_OUT_START <= s <= HOLD_OUT_END]
 
 
 def _resolve_plan(args: argparse.Namespace, cfg: Any) -> dict[str, Any]:
@@ -199,6 +216,19 @@ def _resolve_plan(args: argparse.Namespace, cfg: Any) -> dict[str, Any]:
             seeds = seeds[: args.n]
         # else: use full seed list
 
+    # US8a: improve/dev mode must not use hold-out seeds unless --hold-out.
+    contaminated = _hold_out_seeds_in(seeds)
+    if contaminated and not args.hold_out:
+        preview = contaminated[:5]
+        more = "" if len(contaminated) <= 5 else f" (+{len(contaminated) - 5} more)"
+        raise SystemExit(
+            "error: hold-out seeds "
+            f"{HOLD_OUT_START}–{HOLD_OUT_END} are reserved for US9 scored eval; "
+            f"got {preview}{more}. Use --hold-out explicitly, or stay on "
+            f"dev seeds {cfg.seed_dev_start}–{cfg.seed_dev_end} "
+            "(see experiments/hypotheses.md)."
+        )
+
     model = args.model or os.environ.get("SFIII_MODEL") or cfg.model
     if args.agent == "heuristic":
         model_out = None
@@ -213,6 +243,7 @@ def _resolve_plan(args: argparse.Namespace, cfg: Any) -> dict[str, Any]:
         "model": model_out,
         "n": len(seeds),
         "seeds": seeds,
+        "hold_out": bool(args.hold_out),
         "config_hash": cfg.config_hash(),
         "range_threshold_id": _range_threshold_id(cfg, args.env),
         "intent_hold_k": cfg.intent_hold_k,

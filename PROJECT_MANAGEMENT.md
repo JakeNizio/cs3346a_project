@@ -4,7 +4,7 @@
 **Plan copy:** [`docs/RESEARCH_PLAN.md`](docs/RESEARCH_PLAN.md)  
 **Agent briefing:** [`docs/AGENT_CONTEXT.md`](docs/AGENT_CONTEXT.md)  
 **Deadline:** Dec 7 (firm Dec 9)  
-**Last updated:** 2026-11-26 (US8 → US8a prep / US8b improve)
+**Last updated:** 2026-11-26 (US8a Done — improve-loop repo prep)
 
 Agents: pick the highest-priority story whose dependencies are **Done**. Update this file when a story’s status or AC checkboxes change.
 
@@ -33,14 +33,14 @@ Agents: pick the highest-priority story whose dependencies are **Done**. Update 
 | US5 | Locked shared `V` + Track A agents | P1 | **Done** | US3, US4 |
 | US6 | Eval harness, metrics, test sequence CLI | P1 | **Done** | US4, US5 |
 | US7 | Replay + TA fixtures | P1 | **Done** | US6 |
-| US8a | Improve-loop repo prep | P2 | Todo | US6 |
+| US8a | Improve-loop repo prep | P2 | **Done** | US6 |
 | US8b | Hands-on System One improve (dev only) | P2 | Todo | US8a |
 | US9 | Scored Track A hold-out | P2 | Todo | US6, US7, US8b |
 | US10 | Track B staged-skills ablation | P2 | Todo | US6 (prefer after US9) |
 | US11 | IEEE report | P3 | Todo | US9 (+ US10 if claiming ablation) |
 | US12 | Video + submit package | P3 | Todo | US11 |
 
-**Next up:** US8a (repo prep) — deps US6 Done; then US8b hands-on improve. US4b bib can still run in parallel.
+**Next up:** US8b (hands-on System One improve) — deps US8a Done. US4b bib can still run in parallel.
 
 **Cut order if behind:** Track C → shorter Track B N → MAME N reduction (keep proxy ≥50 Track A) → never cut US4–US7 or Track A hold-out.
 
@@ -196,18 +196,18 @@ Agents: pick the highest-priority story whose dependencies are **Done**. Update 
 
 ### US8a — Improve-loop repo prep
 
-**Priority:** P2 · **Deps:** US6 · **Status:** Todo
+**Priority:** P2 · **Deps:** US6 · **Status:** Done (2026-11-26)
 
 **Story:** As a researcher, the repo is ready for a scientific improve loop before I touch System One criteria.
 
 **Acceptance criteria:**
 
-- [ ] `experiments/hypotheses.md` template (id, change, N, seeds, result, promote y/n) + allowed-change note (soft criteria / order / versioned compact_state labels only — not `V`, physics, heuristic, Track B menus)
-- [ ] Dev seeds fixed `0–49`; `run_eval.py` warns or refuses when hold-out seeds (`1000–1049`) are used in improve/dev mode unless an explicit hold-out flag is set
-- [ ] `experiments/PROTOCOL.md` + `docs/RESEARCH_PROTOCOL.md` point at the hyp log and US8a→US8b split
-- [ ] Stale setup note: `notes/system_one_local_setup.md` points at live `src/agents/system_one.py` / locked `V` (old intent-menu example marked non-graded)
+- [x] `experiments/hypotheses.md` template (id, change, N, seeds, result, promote y/n) + allowed-change note (soft criteria / order / versioned compact_state labels only — not `V`, physics, heuristic, Track B menus)
+- [x] Dev seeds fixed `0–49`; `run_eval.py` warns or refuses when hold-out seeds (`1000–1049`) are used in improve/dev mode unless an explicit hold-out flag is set
+- [x] `experiments/PROTOCOL.md` + `docs/RESEARCH_PROTOCOL.md` point at the hyp log and US8a→US8b split
+- [x] Stale setup note: `notes/system_one_local_setup.md` points at live `src/agents/system_one.py` / locked `V` (old intent-menu example marked non-graded)
 
-**Notes:** Prep only — no criteria promotion, no freeze.
+**Notes:** Prep only — `hypotheses.md` template + `run_eval.py --hold-out` guard; no criteria promotion, no freeze (2026-11-26).
 
 ---
 

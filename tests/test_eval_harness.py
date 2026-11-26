@@ -144,6 +144,66 @@ class TestDryRunAndRefuse(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn('"n": 2', r.stdout)
 
+    def test_refuse_hold_out_seeds_in_dev_mode(self) -> None:
+        r = _run(
+            [
+                "--track",
+                "A",
+                "--env",
+                "proxy",
+                "--config",
+                str(TRACK_A),
+                "--agent",
+                "heuristic",
+                "--seeds",
+                "1000,1001",
+                "--dry-run",
+            ]
+        )
+        self.assertEqual(r.returncode, 2)
+        self.assertIn("hold-out", r.stderr.lower())
+        self.assertIn("--hold-out", r.stderr)
+
+    def test_hold_out_flag_allows_hold_out_seeds(self) -> None:
+        r = _run(
+            [
+                "--track",
+                "A",
+                "--env",
+                "proxy",
+                "--config",
+                str(TRACK_A),
+                "--agent",
+                "heuristic",
+                "--seeds",
+                "1000-1001",
+                "--hold-out",
+                "--dry-run",
+            ]
+        )
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn('"hold_out": true', r.stdout)
+        self.assertIn("1000", r.stdout)
+
+    def test_dev_seeds_ok_without_hold_out_flag(self) -> None:
+        r = _run(
+            [
+                "--track",
+                "A",
+                "--env",
+                "proxy",
+                "--config",
+                str(TRACK_A),
+                "--agent",
+                "heuristic",
+                "--seeds",
+                "0-2",
+                "--dry-run",
+            ]
+        )
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn('"hold_out": false', r.stdout)
+
 
 class TestProxyEvalPlumbing(unittest.TestCase):
     def test_n2_heuristic_writes_schema(self) -> None:

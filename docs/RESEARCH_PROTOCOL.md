@@ -1,7 +1,16 @@
 # Research protocol
 
-**Status:** US6 eval harness live (2026-11-22); US8a = repo prep; US8b = hands-on improve / freeze.  
+**Status:** US8a repo prep Done (2026-11-26); next = US8b hands-on improve / freeze.  
 Full rules: [`RESEARCH_PLAN.md`](RESEARCH_PLAN.md) §4–§5. CLI: `scripts/run_eval.py`. Stories: [`../PROJECT_MANAGEMENT.md`](../PROJECT_MANAGEMENT.md).
+
+## US8a → US8b split
+
+| | US8a (prep) | US8b (improve) |
+| --- | --- | --- |
+| Goal | Repo ready for scientific loop | Hands-on criteria edits on dev only |
+| Deliverable | [`experiments/hypotheses.md`](../experiments/hypotheses.md) template + `--hold-out` guard | Filled hyp rows + freeze record |
+| Seeds | Guard refuses `1000–1049` without `--hold-out` | Dev `0–49`, N≤15 per iteration |
+| Criteria edits | None | Soft criteria / order / versioned compact_state labels only |
 
 ## Loop
 
@@ -10,8 +19,8 @@ US6 eval harness
   → proxy fight-shaped physics recalibration (done 2026-11-22)
   → US8a: hypotheses.md + hold-out seed guard + protocol pointers
   → US8b: seed v0 from heuristic bands → dev seeds 0–49 (N≤15)
-  → one hypothesis change → gate vs heuristic
-  → freeze (config hash + commit) → hold-out 1000–1049 (N≥50)
+  → one hypothesis change → gate vs heuristic → log row in hypotheses.md
+  → freeze (config hash + commit) → hold-out 1000–1049 (N≥50, --hold-out)
   → write table once
 ```
 
@@ -24,12 +33,14 @@ US5 review: US4 damage/`K` yielded ~2–3 decisions per round — too toy vs SFI
 
 1. Seed v0 from heuristic decision surface — not craft atomic gates.
 2. One change per iteration (prompt **or** criteria order **or** single threshold). Physics recalibration is a **separate** pre-improve pass — do not mix with prompt edits.
-3. Dev budget ≤15 stages on seeds `0–49`.
+3. Dev budget ≤15 stages on seeds `0–49`. Log every iteration in [`experiments/hypotheses.md`](../experiments/hypotheses.md).
 4. Promotion: ≥5pp vs heuristic on dev **or** clear HP-margin lift + non-collapsed skill histogram.
-5. Hold-out only on frozen configs; **no edits** after freeze (includes proxy damage rows).
+5. Hold-out only on frozen configs (`run_eval.py --hold-out`); **no edits** after freeze (includes proxy damage rows).
 6. Size ladder: freeze prompts on `tev1:0.8b`; larger models get the **same** criteria.
 7. Track B: same rules; freeze menus before hold-out.
 8. Failure to hit +10pp is a reported result, not a license to infinite craft.
+
+**Allowed Track A improve surface:** soft criteria / order / versioned `compact_state` labels — not `V`, physics, heuristic, or Track B menus. See hyp log header.
 
 ## Metrics (locked suite)
 
