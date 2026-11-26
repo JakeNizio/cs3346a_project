@@ -796,7 +796,7 @@ git show <promote-sha>:src/agents/system_one.py
   3. NEAR jab mono watch; further dials only with a new named weakness.
   4. Do **not** freeze without explicit announce.
 - **Caveats:** N=15 (−2 wins vs H43 may be noise). **Do not freeze.**
-- **Refs:** `config_hash=99f9572bd2c5`, eval `git_commit=7b1e6f8` (working-tree H44; bookmark commit follows). Run dump: `results/runs/h44_system_one_0_14`.
+- **Refs:** `config_hash=99f9572bd2c5`, eval `git_commit=7b1e6f8` (at run); bookmark `git_commit=16c4775`. Run dump: `results/runs/h44_system_one_0_14`. Revive: H44=`16c4775`, H43=`7b1e6f8`, H39=`c9286de`.
 
 ### Freeze / promotion record (US8b → US9)
 
