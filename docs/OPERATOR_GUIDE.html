@@ -562,8 +562,9 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
           <ul class="checks">
             <li class="done">US8a first: hypotheses template + hold-out seed guard — no criteria edits yet (2026-11-26)</li>
             <li>US8b: for each candidate, one hypothesis only; N≤15; seeds 0–49 (use <code>/us8b-improve</code>)</li>
-            <li>You record promote/no-promote — Cursor must not silently promote</li>
-            <li>When promoting: note config hash + git commit; say the word <strong>freeze</strong> in chat and in PM</li>
+            <li>You record promote/no-promote — Cursor must not silently promote; log <em>why</em> in <code>hypotheses.md</code></li>
+            <li>After intermediate promote: commit agent text + hyp log as a <em>file bookmark</em> (restore later with <code>git checkout &lt;sha&gt; -- src/agents/system_one.py</code> — not hard-reset)</li>
+            <li>When freezing for US9: note config hash + git commit; say the word <strong>freeze</strong> in chat and in PM</li>
             <li>Larger models get the <em>same</em> criteria (RQ2 fairness)</li>
           </ul>
           <div class="callout warn">
@@ -777,9 +778,10 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
         <div class="body">
           <h4>Operator protocol</h4>
           <ul class="checks">
-            <li>Every change gets a row in <code>experiments/hypotheses.md</code></li>
+            <li>Every change gets a row in <code>experiments/hypotheses.md</code> (include decision notes)</li>
             <li>One change per iteration; warn if hold-out seeds appear in improve mode</li>
-            <li>You announce freeze; Cursor records hash</li>
+            <li>Intermediate promote ≠ freeze; promote commits bookmark <code>system_one.py</code>, they do not rewind the whole repo</li>
+            <li>You announce freeze; Cursor records hash + freeze record</li>
           </ul>
           <div class="callout stop">
             <p class="label">Stop &amp; study after freeze (~20 min)</p>

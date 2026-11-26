@@ -80,9 +80,12 @@ uv run python scripts/run_eval.py --track A --env proxy \
 
    (Adjust N/seeds only within `0–49` and N≤15; never `--hold-out`.)
 
-3. Append/update the hyp row in `experiments/hypotheses.md` (`id`, `change`, `N`, `seeds`, `result`, `promote` y/n — ask user for promote if unclear).  
-4. On promote `y`: fill freeze/promotion record (config hash + git commit) before any hold-out talk.  
-5. Stop. Next improve = new invoke / new propose cycle.
+3. Append/update the hyp row in `experiments/hypotheses.md` (`id`, `change`, `N`, `seeds`, `result`, `promote` y/n — ask user for promote if unclear). Write **decision notes** (background intent + why y/n + caveats).  
+4. On intermediate promote `y`: suggest a commit of kept agent text + hyp log (bookmark). Do **not** fill the US9 freeze record yet.  
+5. On user-announced **freeze** only: fill freeze record (`config_hash`, `git_commit`, date) before any hold-out talk.  
+6. Stop. Next improve = new invoke / new propose cycle.
+
+**Git restore:** a promote commit bookmarks prompt files — revive with `git checkout <sha> -- src/agents/system_one.py`, never imply `git reset --hard` of the whole repo.
 
 If the user aborts after lock but before eval, leave the hyp row incomplete and say so.
 

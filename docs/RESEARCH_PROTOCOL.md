@@ -34,13 +34,22 @@ US5 review: US4 damage/`K` yielded ~2–3 decisions per round — too toy vs SFI
 1. Seed v0 from heuristic decision surface — not craft atomic gates.
 2. One change per iteration (prompt **or** criteria order **or** single threshold). Physics recalibration is a **separate** pre-improve pass — do not mix with prompt edits.
 3. Dev budget ≤15 stages on seeds `0–49`. Log every iteration in [`experiments/hypotheses.md`](../experiments/hypotheses.md).
-4. Promotion: ≥5pp vs heuristic on dev **or** clear HP-margin lift + non-collapsed skill histogram.
+4. Promotion (working baseline): keep a hyp when it clearly helps on the fixed dev band (≥5pp vs heuristic **or** clear HP-margin lift + non-collapsed skill mix). Log **why** in [`experiments/hypotheses.md`](../experiments/hypotheses.md). Intermediate promote ≠ freeze.
 5. Hold-out only on frozen configs (`run_eval.py --hold-out`); **no edits** after freeze (includes proxy damage rows).
 6. Size ladder: freeze prompts on `tev1:0.8b`; larger models get the **same** criteria.
 7. Track B: same rules; freeze menus before hold-out.
 8. Failure to hit +10pp is a reported result, not a license to infinite craft.
 
 **Allowed Track A improve surface:** soft criteria / order / versioned `compact_state` labels — not `V`, physics, heuristic, or Track B menus. See hyp log header.
+
+## Promote commits vs freeze
+
+| Event | What to do | Git meaning |
+| --- | --- | --- |
+| Intermediate `promote=y` | Commit kept soft text + hyp log | Bookmark for **agent files** (e.g. `src/agents/system_one.py`) |
+| Track A **freeze** (→ US9) | Commit again; fill freeze record (`config_hash` + `git_commit` + date) | Scored artifact; no further Track A criteria/instructions edits |
+
+To restore an older promote **without** discarding the rest of the repo, checkout the file from that SHA (`git checkout <sha> -- src/agents/system_one.py`), not `git reset --hard`. `config_hash` = toml knobs; `git_commit` = exact prompt/criteria text.
 
 ## Metrics (locked suite)
 

@@ -42,10 +42,13 @@ def system_one_questions(skills: tuple[str, ...]) -> dict[str, Any]:
         "skill": {
             "type": "choice",
             "instructions": (
-                "You are Ken in Street Fighter III. Choose exactly one next "
-                "skill from the listed options that best matches the fight state. "
-                "Prefer pokes, throws, or specials when close. Choose walk_in "
-                "only when range is FAR."
+                "You are a fighter in a 1v1 2D fighting game. You choose the "
+                "next high-level fighting action. The state uses range bands "
+                "THROW (grab distance), NEAR, MID, FAR (farther = more space). "
+                "Pick exactly one skill from the options. Match the skill to "
+                "the situation. Prefer quick safe attacks, grabs, or specials "
+                "when the opponent is near; use walk_in mainly to close space "
+                "when the opponent is far. Do not ignore air or low-health danger."
             ),
             "criteria": criteria,
         }

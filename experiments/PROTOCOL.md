@@ -9,8 +9,8 @@ Eval CLI: `uv run python scripts/run_eval.py --track A --env proxy --config conf
 | Story | What | Seeds |
 | --- | --- | --- |
 | **US8a** (this prep) | Hypotheses template + `--hold-out` guard + protocol pointers | — |
-| **US8b** | Fill [`hypotheses.md`](hypotheses.md); one allowed Track A change per row; N≤15 | Dev `0–49` only |
-| **US9** | Scored hold-out after freeze | `1000–1049` with `--hold-out` |
+| **US8b** | Fill [`hypotheses.md`](hypotheses.md); one allowed Track A change per row; N≤15; promote commits bookmark agent files (not hard-reset) | Dev `0–49` only |
+| **US9** | Scored hold-out after freeze (`config_hash` + `git_commit`) | `1000–1049` with `--hold-out` |
 
 Improve/dev mode (default): `run_eval.py` **refuses** seeds in `1000–1049` unless `--hold-out` is set.
 
