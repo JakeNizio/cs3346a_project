@@ -791,17 +791,132 @@ git show <promote-sha>:src/agents/system_one.py
 - **Outcome:** WR **0.67→0.53**; HP **+4.5→+0.3** (still ≫ heur 0.20 / −17.2). **Dial hit on mix:** block 8→68; FAR walk_in 33→101; `shoryu` 50→29 (still > H39’s 18); hadouken held 50. NEAR jab mono returned (35/37). Closest soft midpoint yet between H39 defense-rich and H43 AA-rich.
 - **Why promote:** Operator wanted the in-between shape; mix dial succeeded while promote gate vs heur still clear. Scoreboard giveback vs H43 accepted for defense/length recovery.
 - **Follow-up (do not lose):**
-  1. Bookmark commit (agent text + hyp log).
-  2. Do **not** re-add Prefer; optional confirm on seeds `15–29`.
-  3. NEAR jab mono watch; further dials only with a new named weakness.
+  1. Bookmark commit done (`16c4775`).
+  2. Confirm band `15–29` done — see **Freeze-candidate selection** below (H43 led that slice).
+  3. Do **not** re-add Prefer; further dials only with a new named weakness.
   4. Do **not** freeze without explicit announce.
-- **Caveats:** N=15 (−2 wins vs H43 may be noise). **Do not freeze.**
+- **Caveats:** N=15 (−2 wins vs H43 on 0–14 may be noise). **Do not freeze.**
 - **Refs:** `config_hash=99f9572bd2c5`, eval `git_commit=7b1e6f8` (at run); bookmark `git_commit=16c4775`. Run dump: `results/runs/h44_system_one_0_14`. Revive: H44=`16c4775`, H43=`7b1e6f8`, H39=`c9286de`.
+
+## Freeze-candidate selection (confirm band)
+
+**Status:** **FROZEN on H43** (2026-11-26) → US9 hold-out. Confirm ladder complete on all unused dev `15–49` + improve `0–14`. Working tree = H43 soft text (`prefer anti-air over grounded punches`). No further Track A criteria/instructions edits.
+
+### Is this in the research plan?
+
+**Yes — this is US8b’s endgame, not a new protocol.**
+
+- Plan / protocol: improve on **dev** `0–49` (N≤15) → intermediate `promote=y` bookmarks → **one** freeze (config_hash + git_commit) → US9 hold-out `1000–1049` only after freeze (`docs/RESEARCH_PLAN.md` § improve loop; `docs/RESEARCH_PROTOCOL.md` promote vs freeze; US8b AC in `PROJECT_MANAGEMENT.md`).
+- Intermediate promote ≠ freeze. Comparing promote bookmarks on unused `0–49` slices + paired heuristic is still improve/dev (no `--hold-out`).
+- Still forbidden until freeze announce: hold-out seeds, post-freeze criteria edits, inventing a second scoring protocol.
+
+### Method (2026-11-26)
+
+Sequential (single Ollama): same `tev1:0.8b` / `configs/track_a.toml` / `config_hash=99f9572bd2c5`. No text edits during confirm. Restored HEAD → H44 after. Selection use of leftover `45–49` (N=5) is within rules (freeze-candidate evidence, not an improve iteration).
+
+### Band scoreboards (vs heuristic)
+
+**Improve band `0–14`:** heur WR **0.20** / HP **−17.2** (`h0_heuristic_0_14`).
+
+| Config | sha | 0–14 WR / HP | vs heur |
+| --- | --- | --- | --- |
+| H39 | `c9286de` | 0.67 / +4.5 | **+47pp** |
+| H43 | `7b1e6f8` | 0.67 / +4.5 | **+47pp** |
+| H44 | `16c4775` | 0.53 / +0.3 | **+33pp** |
+
+**Confirm `15–29`:** heur WR **0.60** / HP **+19.9** (`h0_heuristic_15_29`) — much harder bar than 0–14.
+
+| Config | WR / HP | vs heur WR | Mix highlights | run |
+| --- | --- | --- | --- | --- |
+| H39 | 0.60 / +13.4 | **+0pp** (tie; HP worse) | shoryu 14, block 44, hadouken 85 | `h39_confirm_15_29` |
+| H43 | **0.80 / +30.5** | **+20pp** | shoryu 34, block 36, hadouken 58 | `h43_confirm_15_29` |
+| H44 | 0.73 / +17.8 | **+13pp** | shoryu 23, block 43, hadouken 74 | `h44_confirm_15_29` |
+
+Shared hard seeds **15–17** lose for all three S1 configs.
+
+**Confirm `30–44`:** heur WR **0.53** / HP **+2.6** (`h0_heuristic_30_44`).
+
+| Config | WR / HP | vs heur WR | Mix highlights | run |
+| --- | --- | --- | --- | --- |
+| H39 | 0.40 / −2.3 | **−13pp** (below heur) | shoryu 27, block 35, hadouken 82 | `h39_confirm_30_44` |
+| H43 | **0.80 / +14.1** | **+27pp** | shoryu **54**, block 31, hadouken 51 | `h43_confirm_30_44` |
+| H44 | 0.33 / −7.9 | **−20pp** (below heur) | shoryu 32, block 64, hadouken 64 | `h44_confirm_30_44` |
+
+**Leftover `45–49` (N=5):** heur WR **0.20** / HP **−11.4** (`h0_heuristic_45_49`). Small-N — treat as tie-break, not a standalone gate.
+
+| Config | WR / HP | vs heur WR | run |
+| --- | --- | --- | --- |
+| H39 | 0.40 / −11.2 | **+20pp** | `h39_confirm_45_49` |
+| H43 | **0.80 / +14.4** | **+60pp** | `h43_confirm_45_49` |
+| H44 | 0.20 / −8.2 | **+0pp** | `h44_confirm_45_49` |
+
+**Pooled unused dev `15–49` (N=35, descriptive only):** heur 18/35 (**0.51**); H39 17/35 (**0.49**); H43 **28/35 (0.80)**; H44 17/35 (**0.49**).
+
+### Aggregated all tracked dev seeds `0–49` (N=50)
+
+Pooled from improve `0–14` + confirms `15–29` / `30–44` / `45–49` (paired heur on each band). Descriptive selection summary — not a single N=50 improve iteration. Same `config_hash=99f9572bd2c5` / `tev1:0.8b`.
+
+| Config | W–L | WR | Wilson 95% | HP mean | HP 95% CI | dec/trial |
+| --- | --- | --- | --- | --- | --- | --- |
+| heuristic | 21–29 | 0.420 | [0.294, 0.558] | +0.46 | [−10.3, +11.2] | 27.7 |
+| H39 (`c9286de`) | 27–23 | 0.540 | [0.404, 0.670] | +3.54 | [−6.7, +13.8] | 25.9 |
+| **H43** (`7b1e6f8`) | **38–12** | **0.760** | **[0.626, 0.857]** | **+16.16** | **[+7.3, +25.1]** | **16.6** |
+| H44 (`16c4775`) | 25–25 | 0.500 | [0.366, 0.634] | +2.24 | [−7.3, +11.8] | 26.4 |
+
+**vs pooled heuristic:** H39 **+12.0pp** WR / +3.1 HP; **H43 +34.0pp** WR / **+15.7** HP; H44 +8.0pp WR / +1.8 HP.
+
+**Game-length signature:** short (≤12 decisions) — H39 8/50, **H43 27/50**, H44 9/50; long (≥60) — H39 6/50, H43 2/50, H44 6/50.
+
+**Pooled intent mix (decision share):**
+
+| Config | top skills |
+| --- | --- |
+| heuristic | retreat 29%, st_mp 29%, tick_throw 15%, hadouken 15%, shoryu 8%, walk_in 5% |
+| H39 | walk_in 23%, hadouken 20%, st_mp 19%, **block 19%**, tick_throw 12%, shoryu **5%** |
+| H43 | st_mp 22%, hadouken 21%, **shoryu 19%**, walk_in 17%, block **9%**, tick_throw 9% |
+| H44 | walk_in 25%, st_mp 19%, **block 18%**, hadouken 16%, tick_throw 10%, shoryu 7% |
+
+**Behavior read (anti-gimmick):** H39 = pressure/guard, thin AA, confirm-fragile. H44 = prettier mix on some bands, does not generalize. H43 = AA-forward with mostly on-context shoryu (`opp_air=YES`); stable across bands; tradeoff is shorter games + thinner block — coherent policy cost, not a one-seed cheese. Full band tables above + runs under `results/runs/h{39,43,44}_*` / `h0_heuristic_*`.
+
+### Opponent behaviour vs H43 AA / low block (anti-gimmick check)
+
+**P2 (frozen wall):** same scripted opponent for all P1s (`docs/P2_POLICY.md` / `src/proxy_env/p2.py`). MID cycle is `hadouken` / **`jump_in_jmk`** / `st_mk` / `st_mk` — **designed jump-ins**, plus FAR fireballs and close lows/grabs. Air is a recurring real threat, not a dummy that never leaves the ground.
+
+**Method:** pool all tracked dev runs `0–49`; parse each P1 decision’s `state_text` for “opponent is jumping” vs grounded. Compare H39 / H43 / H44 (heuristic dumps lack comparable NL air tags here — skipped for air metrics).
+
+| Config | Decisions | Opp-air rate | Shoryu n | Precision (shoryu→air) | Recall (air→shoryu) | Overall block% |
+| --- | --- | --- | --- | --- | --- | --- |
+| H39 | 1294 | 12.0% | 70 | **100%** | **45%** | 18.6% |
+| **H43** | 830 | **17.8%** | 161 | **91%** | **99%** | 9.0% |
+| H44 | 1322 | 12.0% | 99 | **100%** | **62%** | 17.9% |
+
+**When opponent is jumping:** H43 answers with shoryu on **99%** of those beats; H44 62%; H39 only **45%** (often jab/grab into air). Air mostly at POINTBLANK/NEAR for all three.
+
+**Shoryu mistargets (grounded):** H43 **14/161 (9%)**; H39/H44 **0%** mistarget (they simply anti-air less). So high shoryu on H43 is mostly **earned AA**, with a small soft-text over-pull residue — not the win engine.
+
+**Low overall block%:** not “never guards.” On **close + danger + grounded** contexts: H39 blocks **90%** (268 contexts); H43 **77%** (only **98** such contexts); H44 **84%** (281). H43’s lower global block share tracks **fewer long danger-turtle beats** (shorter games), not refusal to block when that situation appears. Higher opp-air rate per decision on H43 (18% vs 12%) is an **interaction** with the same P2 script (tempo/spacing pulls more jump-in moments into the log), not a different opponent.
+
+**Verdict:** High AA ≈ response to P2’s designed jump-ins (high recall + precision). Thin block share ≈ tempo/shorter fights. Honest caveat = shorter games + ~9% grounded DP — not “fake air” or a block-exploit gimmick.
+
+### Read (freeze choice)
+
+1. **H43** leads every confirm slice vs heur and the **N=50 aggregate** (+34pp WR / +15.7 HP); Wilson WR CI stays above heur’s point estimate.
+2. **H39** strong on `0–14` only; broad confirm + aggregate barely clear heur; thin AA + occasional turtle marathons.
+3. **H44** midpoint story is band-local; aggregate ≈ coin-flip WR vs much stronger H43.
+4. 0–14 “H43 defense tax” did **not** predict confirm/aggregate — H43 wins the full leftover pool.
+5. Promote-gate lesson: pair confirms with **same-band heuristic** — 0–14 heur (0.20) was an easy bar; 15–29 heur (0.60) is not.
+
+### Operator decision (fill when choosing)
+
+- Freeze candidate (H39 / H43 / H44 / other): **H43**
+- Why: Only candidate clearing ≥+5pp vs heur on every confirm slice; N=50 aggregate WR 0.760 (+34pp) / HP +16.2; AA mostly earned vs P2 jump-ins (99% recall, 91% precision); H39/H44 confirm-fragile. Tradeoff (shorter games, thinner block) accepted as coherent tempo, not gimmick.
+- Next: **US9 hold-out** (`1000–1049`, `--hold-out`); same frozen criteria for size ladder; no Track A soft-text edits.
+- Date: **2026-11-26**
 
 ### Freeze / promotion record (US8b → US9)
 
-- promote id:
-- config_hash:
-- git_commit:
-- freeze announced (date):
-- notes:
+- promote id: **H43**
+- config_hash: **99f9572bd2c5**
+- git_commit: *(filled after freeze commit)*
+- freeze announced (date): **2026-11-26**
+- notes: Track A soft text = H43 instructions jump→AA demand + H39/H38 criteria stack (`shoryu` stays Good; no Prefer). Agent bookmark `7b1e6f8`; working tree restored to that text at freeze. Dev evidence: confirm `15–49` + pooled `0–49` in section above. **No further Track A criteria/instructions edits.** RQ2 size ladder uses this same criteria. Hold-out only with `--hold-out` on `1000–1049`.

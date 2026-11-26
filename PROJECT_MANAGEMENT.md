@@ -34,13 +34,13 @@ Agents: pick the highest-priority story whose dependencies are **Done**. Update 
 | US6 | Eval harness, metrics, test sequence CLI | P1 | **Done** | US4, US5 |
 | US7 | Replay + TA fixtures | P1 | **Done** | US6 |
 | US8a | Improve-loop repo prep | P2 | **Done** | US6 |
-| US8b | Hands-on System One improve (dev only) | P2 | Todo | US8a |
+| US8b | Hands-on System One improve (dev only) | P2 | **Done** | US8a |
 | US9 | Scored Track A hold-out | P2 | Todo | US6, US7, US8b |
 | US10 | Track B staged-skills ablation | P2 | Todo | US6 (prefer after US9) |
 | US11 | IEEE report | P3 | Todo | US9 (+ US10 if claiming ablation) |
 | US12 | Video + submit package | P3 | Todo | US11 |
 
-**Next up:** US8b (hands-on System One improve) — deps US8a Done. US4b bib can still run in parallel.
+**Next up:** US9 (Track A hold-out) — US8b frozen on H43 (2026-11-26). US4b bib can still run in parallel.
 
 **Cut order if behind:** Track C → shorter Track B N → MAME N reduction (keep proxy ≥50 Track A) → never cut US4–US7 or Track A hold-out.
 
@@ -213,19 +213,19 @@ Agents: pick the highest-priority story whose dependencies are **Done**. Update 
 
 ### US8b — Hands-on System One improve (dev only)
 
-**Priority:** P2 · **Deps:** US8a · **Status:** Todo
+**Priority:** P2 · **Deps:** US8a · **Status:** **Done** (2026-11-26)
 
 **Story:** As a researcher, I improve plain System One with hypotheses and small N, without contaminating hold-out.
 
 **Acceptance criteria:**
 
-- [ ] Baseline logged (heuristic + `tev1:0.8b` plumbing / small-N on seeds `0–49`) in `experiments/hypotheses.md`
-- [ ] Each improve iteration = one allowed Track A change; N≤15 on `0–49`; row recorded (result + promote y/n)
-- [ ] Promotion recorded with config hash (+ git commit) before any hold-out
-- [ ] No staged-skills / menu / physics / heuristic edits credited as Track A improve
-- [ ] Freeze announced when promoting to US9 (no further Track A criteria edits after freeze)
+- [x] Baseline logged (heuristic + `tev1:0.8b` plumbing / small-N on seeds `0–49`) in `experiments/hypotheses.md`
+- [x] Each improve iteration = one allowed Track A change; N≤15 on `0–49`; row recorded (result + promote y/n)
+- [x] Promotion recorded with config hash (+ git commit) before any hold-out
+- [x] No staged-skills / menu / physics / heuristic edits credited as Track A improve
+- [x] Freeze announced when promoting to US9 (no further Track A criteria edits after freeze)
 
-**Notes:** Soft criteria in `SKILL_CRITERIA` / question instructions are the primary lever. Size ladder uses the same frozen criteria.
+**Notes:** Soft criteria in `SKILL_CRITERIA` / question instructions are the primary lever. Size ladder uses the same frozen criteria. **Freeze:** H43 jump→AA instructions-only on H39/H38 criteria stack; `config_hash=99f9572bd2c5`; see `experiments/hypotheses.md` freeze record (2026-11-26).
 
 ---
 

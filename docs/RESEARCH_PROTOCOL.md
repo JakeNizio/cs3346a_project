@@ -1,6 +1,6 @@
 # Research protocol
 
-**Status:** US8a repo prep Done (2026-11-26); next = US8b hands-on improve / freeze.  
+**Status:** US8b Done — Track A frozen on H43 (2026-11-26); next = US9 hold-out.  
 Full rules: [`RESEARCH_PLAN.md`](RESEARCH_PLAN.md) §4–§5. CLI: `scripts/run_eval.py`. Stories: [`../PROJECT_MANAGEMENT.md`](../PROJECT_MANAGEMENT.md).
 
 ## US8a → US8b split

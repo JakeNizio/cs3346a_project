@@ -44,7 +44,8 @@ DEFAULT_URL = "http://localhost:11434/v1/systemone"
 # H39 ≤2: instructions POINTBLANK offense-when-safe + ``block`` anti-spam tighten (anti-turtle).
 # H40–H42 AA/leave-room probes reverted (n). H43 instructions-only: jump→AA demand
 # (isolate H41 instructions half; ``shoryu`` stays H39 Good).
-# H44 instructions soften: jump→AA “anti-air matters” (drop prefer-over-punches).
+# *** Track A FREEZE (US8b→US9): H43 — 2026-11-26. No further criteria/instructions
+# edits on this Track A path. Size ladder uses this same soft text. ***
 SKILL_CRITERIA: dict[str, str] = {
     "walk_in": (
         "Walk forward to close distance. Good at FAR when you need to get closer."
@@ -110,7 +111,8 @@ def system_one_questions(skills: tuple[str, ...]) -> dict[str, Any]:
                 "Do not spam retreat when behind. "
                 "Distance Bands: POINTBLANK (closest), NEAR, MID, FAR. "
                 "Game notes: damage on hit; jumping opponents can only be hit "
-                "by an anti-air. When the opponent is jumping, anti-air matters."
+                "by an anti-air. When the opponent is jumping, prefer anti-air "
+                "over grounded punches."
             ),
             "criteria": criteria,
         }
