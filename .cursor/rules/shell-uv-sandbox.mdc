@@ -1,0 +1,13 @@
+---
+description: Always use full Shell permissions for uv and results/runs
+alwaysApply: true
+---
+
+# Shell / `uv` sandbox
+
+Default Cursor sandbox breaks this repo’s `uv` + run dumps:
+
+- `uv run` may try to create/touch `.venv` and fail with **Read-only file system** (`CACHEDIR.TAG`).
+- `results/runs/` is `.cursorignore`d / gitignored — sandbox cannot read diagnose/eval JSONL.
+
+**Rule:** For any Shell that runs `uv`, `uv run`, `scripts/run_eval.py`, `diagnose_run.py`, or reads `results/runs/`, set `required_permissions: ["all"]` on the **first** attempt. Do not retry from a failed sandboxed `uv` create-venv error — re-run with `all`.

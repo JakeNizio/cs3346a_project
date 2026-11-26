@@ -25,4 +25,6 @@ uv run python scripts/run_eval.py --track A --env proxy \
 docker compose --profile proxy run --rm proxy-agent python scripts/proxy_smoke.py
 ```
 
+**Agent Shell note:** `uv run` and anything under `results/runs/` need `required_permissions: ["all"]` (sandbox breaks `.venv` + ignored dumps). See `.cursor/rules/shell-uv-sandbox.mdc`.
+
 Do not commit `roms/` or resurrect craft Tuning agents into runtime.

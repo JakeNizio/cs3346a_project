@@ -15,6 +15,8 @@ DEFAULT_URL = "http://localhost:11434/v1/systemone"
 
 # Soft criteria seeded from the heuristic decision surface (plan §4).
 # Track A always exposes the full V (no agent-side filters).
+# Declaration order is the presentation order for ``system_one_questions``
+# (criteria-order lever). Working baseline = H1 key order + H1 prose.
 SKILL_CRITERIA: dict[str, str] = {
     "walk_in": "ONLY when range is FAR. Walk forward to close distance.",
     "retreat": "Rare. Only hp_danger at MID — never at FAR.",
@@ -37,7 +39,15 @@ SKILL_CRITERIA: dict[str, str] = {
 
 def system_one_questions(skills: tuple[str, ...]) -> dict[str, Any]:
     """One flat choice question over all skills in ``V`` (Track A — no menus/gates)."""
-    criteria = {s: SKILL_CRITERIA.get(s, s) for s in skills}
+    # Emit in SKILL_CRITERIA declaration order (not V order) so criteria-order
+    # edits actually reach the model; append any skills missing from the map.
+    skill_set = set(skills)
+    criteria: dict[str, str] = {
+        s: SKILL_CRITERIA[s] for s in SKILL_CRITERIA if s in skill_set
+    }
+    for s in skills:
+        if s not in criteria:
+            criteria[s] = s
     return {
         "skill": {
             "type": "choice",

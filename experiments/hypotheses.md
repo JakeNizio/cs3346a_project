@@ -24,6 +24,8 @@ One change per iteration. Log every row before the next edit.
 | H1 | instructions only: 1v1 2D fighter framing + plain range-band glossary; drop Ken/SFIII/poke slang (criteria unchanged) | 15 | 0–14 | S1 WR 0.20 (3/15) vs H0 0.00 / heur 0.20; HP mean −29.9 (was −59.8). Mix shifted to block 289, walk_in 133, tick_throw 85, retreat 49, shoryu 42, cr_lk 9, st_mk 1 (still 0 hadouken). run: `results/runs/h1_system_one_0_14` | y |
 | H2 | criteria only (`st_mp`): plain NEAR pressure wording (prefer active offense over endless block; leave room for defense; avoid alone at THROW) — no if-then flags | 15 | 0–14 | S1 WR 0.33 (5/15) vs H1 0.20 / heur 0.20; HP mean −43.3 (was −29.9). Mix: block 281, walk_in 123, tick_throw 112, st_mk 35, shoryu 23, cr_lk 17, retreat 11; **still 0 st_mp / 0 hadouken**. NEAR still ~all block. run: `results/runs/h2_system_one_0_14` | n |
 | H3 | criteria only (`block`): situational defense (expect hit / pressure / behind) — not default just because close; leave room for attacks when unthreatened | 15 | 0–14 | S1 WR 0.07 (1/15) vs H1 0.20 / heur 0.20; HP mean −51.3 (was −29.9). Mix: block 231, retreat 96, shoryu 45, cr_lk 43, tick_throw 33, walk_in 15; **still 0 st_mp / 0 hadouken**. NEAR n collapsed (33; block 21 / shoryu 12); MID block 106/114; FAR retreat collapse 96/111. run: `results/runs/h3_system_one_0_14` | n |
+| H4 | attempted criteria-order (offense before `block` in `SKILL_CRITERIA`); H1 wording kept | 15 | 0–14 | **Invalid test — experimental procedure.** Emit still followed `V` (`system_one_questions` ignored dict key order). Outcome identical to H1 (WR 0.20, HP −29.9, same mix) because **nothing reached the model**, not because order was tried and failed. run: `results/runs/h4_system_one_0_14` | n |
+| H5 | criteria-order (real): emit follows `SKILL_CRITERIA` declaration order + offense before `block`; H1 prose unchanged | 15 | 0–14 | S1 WR 0.00 (0/15) vs H1 0.20; HP −53.3 (was −29.9). Mix: tick_throw 140, st_mp 51, retreat 34, block 16, walk_in 12, hadouken 4. THROW 100% tick_throw; NEAR opened (st_mp 17 / block 16) but MID tick_throw 49 + FAR retreat-heavy. run: `results/runs/h5_system_one_0_14` | n |
 
 **Promote:** `y` = keep as working baseline for later hyps. Fill freeze record below only when announcing Track A freeze for US9 (not for intermediate keeps).
 
@@ -83,6 +85,34 @@ git show <promote-sha>:src/agents/system_one.py
   3. If rewriting `block` again: avoid “when behind” as a broad invite — H3 blocked heavily on `score=BEHIND` even with `hp_danger=NO`; also watch FAR/`retreat` coupling when defense text softens.
 - **Caveats:** N=15 noise; do **not** freeze.
 - **Refs:** `config_hash=f8a153056ebb`, eval `git_commit=4859e5ec` (working-tree criteria; uncommitted at run).
+
+### H4
+- **Promote:** n (reverted `SKILL_CRITERIA` key order to H1 — working baseline stays H1).
+- **Status:** **Failed experimental procedure**, not a negative result on order bias. Kept in the log so we don’t repeat the same mistake; do **not** cite H4 as evidence that presentation order is inert.
+- **Background / design intent:**
+  - Target: presentation-order bias on `tev1:0.8b` (block listed before pokes may sticky-pick defense).
+  - Intended lever = **criteria order only** — H1 prose unchanged; offense keys before `block`.
+- **What went wrong:** `system_one_questions` rebuilt criteria with `{s: … for s in skills}`, so payload order stayed `V` even after reordering `SKILL_CRITERIA` keys. The model never saw a different order.
+- **Outcome:** Bit-identical to H1 (WR/HP/mix/per-seed) because the intervention was a no-op on the wire.
+- **Why not promote:** Procedure miss — nothing to keep. Baseline remains H1.
+- **Follow-up:** Done as H5 (real order test). H2 `st_mp` retry / soft `block` v2 still open for later cycles.
+- **Caveats:** Do **not** freeze; do not treat H4 as an order-bias finding.
+- **Refs:** `config_hash=f8a153056ebb`, eval `git_commit=831adbfb` (working-tree; uncommitted at run).
+
+### H5
+- **Promote:** n (reverted offense-before-`block` key order to H1; **kept** emit-follows-`SKILL_CRITERIA` wiring — under H1 key order that is behaviorally H1 and makes future order edits real). Working baseline stays H1.
+- **Background / design intent:**
+  - Fix H4 procedure: `system_one_questions` now emits criteria in `SKILL_CRITERIA` declaration order (append any skills missing from the map).
+  - Same scientific lever as intended H4: offense before `block`; H1 prose unchanged. No `V` edit.
+- **Outcome:** Order **did** reach the model. `st_mp` finally non-zero (51; NEAR 17/36 vs H1 0). Block crash (289→16). But WR 0.00 / HP −53.3 — collapse moved to **THROW `tick_throw` 91/91** and MID `tick_throw` 49/84; FAR approach weakened (walk_in 12 vs 133); `shoryu` 0; fewer decisions overall (games die fast).
+- **Why not promote:** Mechanism half-hit (NEAR poke open) but net much worse vs H1/heuristic; new grab monoculture. Do not keep offense-first order as baseline.
+- **Follow-up (do not lose):**
+  1. Order lever is real now — future order hyps only need to reorder `SKILL_CRITERIA` keys.
+  2. Offense-first overshot toward early `tick_throw`/`st_mp` in the map; a narrower reorder (e.g. only `st_mp`/`st_mk`/`cr_lk` before `block`, leave `tick_throw` after) is a candidate.
+  3. H2 `st_mp` text retry is more plausible now that NEAR can open via order — but only after a promote-worthy open, not from this WR-0 row.
+  4. Soft `block` v2 (avoid “behind”) still available.
+- **Caveats:** N=15 noise; do **not** freeze. Confirms presentation order matters on `tev1:0.8b`, not that offense-first is good.
+- **Refs:** `config_hash=f8a153056ebb`, eval `git_commit=831adbfb` (working-tree; uncommitted at run).
 
 ### Freeze / promotion record (US8b → US9)
 

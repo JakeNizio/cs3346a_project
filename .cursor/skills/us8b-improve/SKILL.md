@@ -19,6 +19,7 @@ Hands-on Track A improve on **dev seeds only**. One allowed change per locked it
 - Forbidden as Track A improve: `V`, proxy/MAME physics, heuristic, Track B menus, craft agents, gates, post-choice rewrites.
 - **No code edits until the user locks a proposal** (see phases).
 - One change per lock. Log the hyp row before starting another propose cycle.
+- **Shell:** every `uv` / `uv run` / `run_eval` / `diagnose_run` / `results/runs/` command must use `required_permissions: ["all"]` on the first try (sandbox = read-only `.venv` + blocked run dumps). See `.cursor/rules/shell-uv-sandbox.mdc`.
 
 ## On every invoke — Phase 0: progress
 
@@ -48,7 +49,7 @@ Gather evidence (as available): last hyp `result`, then deeper run dumps, then c
 **Run dumps stay ignored for normal search.** `results/runs/` is in `.cursorignore` / `.gitignore` on purpose so other chats don’t index JSONL. This skill still needs them for strengths/weaknesses:
 
 1. Start from paths named in the latest hyp `result` (e.g. `results/runs/h1_system_one_0_14`).
-2. Prefer the skill helper (Shell with `required_permissions: ["all"]` — sandbox blocks cursorignored paths otherwise):
+2. Prefer the skill helper via Shell with `required_permissions: ["all"]` (mandatory — see Hard rules):
 
 ```bash
 uv run python .cursor/skills/us8b-improve/scripts/diagnose_run.py \
@@ -89,7 +90,7 @@ Then **wait**. Refine with the user (tweak wording, drop a candidate, combine id
 Only when the user clearly locks (e.g. “lock H2”, “go with candidate 1”, “lock it in”):
 
 1. Apply **that one** change.  
-2. Run small-N proxy eval, e.g.:
+2. Run small-N proxy eval via Shell with `required_permissions: ["all"]`, e.g.:
 
 ```bash
 uv run python scripts/run_eval.py --track A --env proxy \
@@ -97,7 +98,7 @@ uv run python scripts/run_eval.py --track A --env proxy \
   --model tev1:0.8b --seeds 0-14 --n 15
 ```
 
-   (Adjust N/seeds only within `0–49` and N≤15; never `--hold-out`.)
+   (Adjust N/seeds only within `0–49` and N≤15; never `--hold-out`. Never sandboxed `uv` — see Hard rules.)
 
 3. Append/update the hyp row in `experiments/hypotheses.md` (`id`, `change`, `N`, `seeds`, `result`, `promote` y/n — ask user for promote if unclear). Write **decision notes** (background intent + why y/n + caveats).  
 4. On intermediate promote `y`: suggest a commit of kept agent text + hyp log (bookmark). Do **not** fill the US9 freeze record yet.  
