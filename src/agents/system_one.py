@@ -17,13 +17,17 @@ DEFAULT_URL = "http://localhost:11434/v1/systemone"
 # Track A always exposes the full V (no agent-side filters).
 # Declaration order is the presentation order for ``system_one_questions``
 # (criteria-order lever). Working baseline = H6 scaffold order + H1 prose
-# (outcome bookmark remains H1 if scaffold path is abandoned).
+# except H9 ``cr_lk`` (outcome promote). Prefer H9-length soft criteria
+# for later Track A wording hyps (not if-then flags / FG slang).
 SKILL_CRITERIA: dict[str, str] = {
     "walk_in": "ONLY when range is FAR. Walk forward to close distance.",
     "retreat": "Rare. Only hp_danger at MID — never at FAR.",
     "st_mp": "NEAR poke / default standing confirm. Avoid as the only tool at THROW.",
     "st_mk": "Longer standing kick into MID poke range.",
-    "cr_lk": "Low poke / tick setup at THROW or NEAR.",
+    "cr_lk": (
+        "Low attack at THROW or NEAR only when the opponent is on the ground "
+        "and you are safe. Not for jumping opponents or when you need to defend."
+    ),
     "block": "range is NEAR or THROW when hp_danger/BEHIND or you expect a hit.",
     "jump_in_jmk": "Jump-in from MID/FAR when you want overhead pressure.",
     "hadouken": (

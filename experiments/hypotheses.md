@@ -27,6 +27,9 @@ One change per iteration. Log every row before the next edit.
 | H4 | attempted criteria-order (offense before `block` in `SKILL_CRITERIA`); H1 wording kept | 15 | 0–14 | **Invalid test — experimental procedure.** Emit still followed `V` (`system_one_questions` ignored dict key order). Outcome identical to H1 (WR 0.20, HP −29.9, same mix) because **nothing reached the model**, not because order was tried and failed. run: `results/runs/h4_system_one_0_14` | n |
 | H5 | criteria-order (real): emit follows `SKILL_CRITERIA` declaration order + offense before `block`; H1 prose unchanged | 15 | 0–14 | S1 WR 0.00 (0/15) vs H1 0.20; HP −53.3 (was −29.9). Mix: tick_throw 140, st_mp 51, retreat 34, block 16, walk_in 12, hadouken 4. THROW 100% tick_throw; NEAR opened (st_mp 17 / block 16) but MID tick_throw 49 + FAR retreat-heavy. run: `results/runs/h5_system_one_0_14` | n |
 | H6 | criteria-order (narrow): `st_mp`/`st_mk`/`cr_lk` before `block`; `tick_throw` last; movement early; H1 prose unchanged | 15 | 0–14 | S1 WR 0.00 (0/15) vs H1 0.20; HP −60.8 (was −29.9). Mix: st_mp 69, block 54, cr_lk 41, tick_throw 39, walk_in 35, shoryu 32, retreat 13 (0 st_mk/hadouken). **No ≥85% collapse.** NEAR open (st_mp 22 / block 19); THROW split cr_lk/tick_throw/shoryu (not grab mono); FAR walk_in-led. Games still short (FAR n=52 vs H1 182). run: `results/runs/h6_system_one_0_14` | y (scaffold) |
+| H7 | criteria only (`st_mp`): soft close-pressure / anti-spam wording (original B — less if-then); H6 order + other H1 prose kept | 15 | 0–14 | S1 WR 0.00 (0/15) vs H6 0.00 / H1 0.20; HP −67.3 (was −60.8). Mix: cr_lk 109, block 53, tick_throw 35, st_mp 31, walk_in 25, shoryu 11. **st_mp NEAR 22→0; MID-only 31/31.** NEAR became block 21 / cr_lk 16. run: `results/runs/h7_system_one_0_14` | n |
+| H8 | criteria only (`st_mp`): H2 NEAR re-anchor wording; H6 order + other H1 prose kept | 15 | 0–14 | S1 WR 0.00 (0/15) vs H6 0.00 / H1 0.20; HP −61.9 (≈ H6 −60.8). Mix: block 271, st_mp 85, tick_throw 47, cr_lk 41, shoryu 24, walk_in 20. **NEAR st_mp held 21** (vs H7 erase) but MID still 56; NEAR block-heavy 61/82; FAR approach thinned (walk_in 20, retreat 0). run: `results/runs/h8_system_one_0_14` | n |
+| H9 | criteria only (`cr_lk`): plain soft “on the ground / safe; not jumping / need defend” (option C); H6 order + other H1 prose kept | 15 | 0–14 | S1 WR **0.33** (5/15) vs H6 0.00 / H1 0.20 / heur 0.20; HP mean **−29.5** (was H6 −60.8; ≈ H1 −29.9). Mix: block 162, walk_in 80, st_mp 72, shoryu 58, tick_throw 44, retreat 18; **cr_lk 41→0**. THROW gained block 46 (was 0); FAR walk_in-led 80/18; NEAR st_mp thinned 22→10. No ≥85% collapse. run: `results/runs/h9_system_one_0_14` | y |
 
 **Promote:** `y` = keep as working baseline for later hyps. That can be an **outcome** keep (WR/HP lift, e.g. H1) or a **scaffold** keep (mix/mechanism worth building on even if WR/HP regressed — mark `y (scaffold)` in the table and spell out why in notes). Fill freeze record below only when announcing Track A freeze for US9 (not for intermediate keeps).
 
@@ -133,6 +136,58 @@ git show <promote-sha>:src/agents/system_one.py
   3. If criteria-on-scaffold still cannot recover toward H1 WR/HP, revisit rolling back to H1 outcome baseline (`git checkout <H1-promote-sha> -- src/agents/system_one.py` or re-declare H1 order).
 - **Caveats:** N=15 noise; do **not** freeze. Confirms narrow order opens a non-collapsed mix; does **not** claim poke-before-`block` alone is a path to +5pp.
 - **Refs:** `config_hash=f8a153056ebb`, eval `git_commit=a1684c6` (working-tree order; uncommitted at run).
+
+### H7
+- **Promote:** n (reverted `st_mp` to H1 text — working baseline stays H6 scaffold order + H1 prose).
+- **Background / design intent:**
+  - Target weakness: H6 `st_mp` MID mash (47 MID / 22 NEAR) with NEAR already open via order.
+  - Lever = one `SKILL_CRITERIA["st_mp"]` rewrite only (H6 order / other criteria / instructions untouched).
+  - Locked wording = original B (role + habit, soft anti-spam, less band→rule than “prefer at NEAR / at MID…”): *“A short standing poke for close pressure when you want to push rather than sit still. Use it as active offense in tight space; don't spam it as your only answer every beat once there is more room to work. Still leave room for defense when threatened, and don't treat it as your whole plan at grab distance.”*
+  - Rejected for this lock: shorter B / ultra-short (length as possible later hyp); A/C with stronger range cues.
+- **Outcome:** WR still 0; HP slightly worse (−67.3 vs H6 −60.8). **Mechanism inverted:** intended NEAR poke **vanished** (`st_mp` NEAR 22→0); remaining `st_mp` is **100% MID** (31). Spillover = `cr_lk` surge (41→109) eating THROW/NEAR/MID; FAR approach thinned (walk_in 35→25; retreat 13→2). No ≥85% collapse, but scaffold’s NEAR `st_mp` open was lost.
+- **Why not promote:** Wrong-direction mechanism on the targeted skill + worse HP; do not keep as baseline.
+- **Follow-up (do not lose):**
+  1. Soft anti-spam / “more room” / “grab distance” without an explicit NEAR cue may have *suppressed* close `st_mp` and handed beats to early-list `cr_lk` — next `st_mp` retry should probably re-anchor NEAR (H2-ish or candidate A) rather than pure B.
+  2. **Length hyp still open:** same idea, shortened B vs original B — but only after a wording that preserves NEAR `st_mp`; don’t burn length on a dead mechanism.
+  3. H6 follow-ups still live: `cr_lk` criteria (danger/air) — now more urgent after H7 spillover; THROW/`block` situational guard.
+  4. Do **not** change order in the same lock as a criteria edit.
+- **Caveats:** N=15 noise; do **not** freeze. Confirms long soft `st_mp` text can move mix without improving WR — and can erase the scaffold’s NEAR open.
+- **Refs:** `config_hash=f8a153056ebb`, eval `git_commit=3d90e50d` (working-tree criteria; uncommitted at run).
+
+### H8
+- **Promote:** n (reverted `st_mp` to H1 text — working baseline stays H6 scaffold order + H1 prose).
+- **Background / design intent:**
+  - Target weakness: H6 `st_mp` MID mash (47 MID / 22 NEAR); H7 soft anti-spam erased NEAR `st_mp` (22→0).
+  - Lever = one `SKILL_CRITERIA["st_mp"]` rewrite only (H6 order / other criteria / instructions untouched).
+  - Locked wording = exact H2 NEAR re-anchor (explicit NEAR cue, soft offense-over-turtle, defense allowed, avoid alone at THROW): *“A basic NEAR attack for close pressure when you want to push rather than sit still. Prefer it as active offense at NEAR over endless blocking; still leave room for defense when threatened. Avoid relying on it alone at THROW.”*
+  - Rationale vs H7 B: re-anchor NEAR so scaffold open is preserved; H2 follow-up note said retry this string once NEAR can open via order.
+- **Outcome:** WR still 0; HP ≈ H6 (−61.9 vs −60.8). **NEAR `st_mp` preserved** (21 vs H6 22) — H7 erase avoided. MID mash not fixed (56 MID / 21 NEAR). Collateral: **block surge** 54→271 (NEAR 61/82 block-led; FAR block 52; many under `hp_danger=YES` BEHIND); walk_in 35→20; retreat 13→0. No ≥85% collapse, but approach + defense balance worse than H6.
+- **Why not promote:** Intended MID→NEAR shift did not land; WR/HP flat-to-worse; block/FAR collateral. Do not keep as baseline.
+- **Follow-up (do not lose):**
+  1. H2/`st_mp` soft-pressure family looks exhausted on this scaffold for MID mash — next hyps prefer other skills: **`cr_lk`** (danger/air) or narrow **`block`** (THROW/NEAR guard without FAR-retreat / without BEHIND invite).
+  2. Length hyp on `st_mp` still open only if a new NEAR-preserving angle appears; don’t burn it on another H2 paraphrase.
+  3. Do **not** change order in the same lock as a criteria edit.
+- **Caveats:** N=15 noise; do **not** freeze. Confirms H2 text can keep NEAR `st_mp` under H6 order without recovering WR — and can re-inflate block.
+- **Refs:** `config_hash=f8a153056ebb`, eval `git_commit=3d90e50d` (working-tree criteria; uncommitted at run).
+
+### H9
+- **Promote:** y (outcome keep — **not** US9 freeze). Working baseline = H6 order + H9 `cr_lk` + other H1 prose.
+- **Background / design intent:**
+  - Target weakness: H6 `cr_lk` into danger/air (39/41 at THROW; many `hp_danger=YES`, incl. `opp_air=YES`).
+  - Lever = one `SKILL_CRITERIA["cr_lk"]` rewrite only (H6 order / other criteria / instructions untouched).
+  - Locked wording = plain option C (no poke/tick/grounded jargon): *“Low attack at THROW or NEAR only when the opponent is on the ground and you are safe. Not for jumping opponents or when you need to defend.”*
+  - After H7/H8 exhausted `st_mp` family; H8 follow-up priority was `cr_lk` next.
+- **Style model (operator lock for later criteria hyps):** Treat H9’s length + specificity as the default template — ~1–2 short sentences, everyday words / range-band names the model already sees, soft prefer/avoid (role + habit), **not** token `if-then` flags (`hp_danger=YES`…), FG slang, or long multi-clause policy. Prefer this over H2/H7 long prose and over A’s paren/token form unless a later hyp explicitly tests those.
+- **Outcome:** Big lift vs scaffold and heuristic on this band — WR 0.33 (+13pp vs heur), HP −29.5 (H6 −60.8 → H1 territory). **Intended skill vanished** (`cr_lk` 0). Spillover looks useful: THROW `block` 0→46; FAR approach healthier (walk_in 80); games longer. NEAR poke thinned (st_mp 22→10; block-led). Still 0 `hadouken`; `shoryu` attempts up with 0 recorded successes.
+- **Why promote (outcome):** Clears ~≥+5pp WR vs heuristic on this N=15 band while keeping non-collapsed mix and recovering HP to last outcome-bookmark level — first scaffold-path row that beats heur WR. Mechanism is “remove bad `cr_lk` contexts” via total suppress + defense/approach fill, not “smarter `cr_lk` use.”
+- **Why not freeze:** N=15; HP still worse than heur (−29.5 vs −17.2); `cr_lk` erase may be overshoot; NEAR poke weaker than H6; no hold-out yet.
+- **Follow-up (do not lose):**
+  1. Next `/us8b-improve`: criteria-only on this baseline; draft candidates in **H9 style** (see Style model). Priority leftovers: NEAR turtle / `st_mp` MID mash, soft `block` without BEHIND invite, or `hadouken` literacy — one skill per lock.
+  2. Optional later: gentler `cr_lk` that preserves *some* grounded THROW use if zero-count hurts the paper story — still keep H9 length/spec.
+  3. Do **not** change order in the same lock as a criteria edit.
+  4. Bookmark commit recommended (agent text + this log); not freeze.
+- **Caveats:** N=15 noise; do **not** freeze. Confirms plain soft `cr_lk` constraints can move WR on this scaffold — attribution is “less bad low-poke,” not “correct low-poke.”
+- **Refs:** `config_hash=f8a153056ebb`, eval `git_commit=3d90e50d` (working-tree criteria; uncommitted at run).
 
 ### Freeze / promotion record (US8b → US9)
 
