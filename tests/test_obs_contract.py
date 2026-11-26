@@ -32,13 +32,15 @@ class TestObsContract(unittest.TestCase):
         # Fixture equality: both envs share one graded policy key set.
         self.assertEqual(POLICY_OBS_KEYS, MAME_POLICY_OBS_KEYS)
 
-    def test_compact_state_v1_format(self) -> None:
+    def test_compact_state_v3_format(self) -> None:
         text = format_compact_state(proxy_sample_obs())
-        self.assertIn("range=", text)
-        self.assertIn("own_hp=", text)
-        self.assertIn("meter_ready=", text)
-        self.assertIn("own_air=", text)
-        self.assertEqual(COMPACT_STATE_SCHEMA_VERSION, "v1")
+        self.assertIn("You are at", text)
+        self.assertIn("range", text)
+        self.assertIn("on health compared to your opponent", text)
+        self.assertIn("seconds left on the timer", text)
+        self.assertNotIn("meter_ready=", text)
+        self.assertNotIn("range=", text)
+        self.assertEqual(COMPACT_STATE_SCHEMA_VERSION, "v3")
 
     def test_proxy_sample_uses_canonical_max_hp(self) -> None:
         obs = proxy_sample_obs()
@@ -58,7 +60,7 @@ class TestMatchConfigToml(unittest.TestCase):
         self.assertEqual(cfg.seed_dev_end, 49)
         self.assertEqual(cfg.hold_out_start, 1000)
         self.assertEqual(cfg.hold_out_n, 50)
-        self.assertEqual(cfg.compact_state_schema, "v1")
+        self.assertEqual(cfg.compact_state_schema, "v3")
         self.assertEqual(cfg.skills, DEFAULT_SKILLS)
         self.assertEqual(cfg.track_a_choice, "flat_over_V")
         self.assertEqual(track_a_choice_mode(), "flat_over_V")
@@ -69,7 +71,7 @@ class TestMatchConfigToml(unittest.TestCase):
         a = load_match_config(TRACK_A)
         b = load_match_config(TRACK_B)
         self.assertEqual(a.skills, b.skills)
-        self.assertEqual(b.compact_state_schema, "v1")
+        self.assertEqual(b.compact_state_schema, "v3")
         self.assertEqual(b.difficulty, a.difficulty)
         self.assertEqual(b.intent_hold_k, a.intent_hold_k)
         self.assertEqual(a.health, b.health)

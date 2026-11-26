@@ -49,7 +49,7 @@ near = 80
 far = 140
 
 [compact_state]
-schema_version = "v1"
+schema_version = "v3"
 
 # category → menu ⊆ V (draft from plan; freeze with US10)
 [menus]

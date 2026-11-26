@@ -23,11 +23,55 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-RANGE_RE = re.compile(r"range=(\w+)")
+# v1 key=value and v3 NL ("You are at POINTBLANK range …").
+RANGE_RE = re.compile(
+    r"(?:range=(\w+)|You are at (POINTBLANK|THROW|NEAR|MID|FAR) range)"
+)
 FLAG_RE = re.compile(r"(hp_danger|score|opp_air)=(\w+)")
-# Include legacy THROW so pre-H15 dumps still group; POINTBLANK is schema v2.
+# Include legacy THROW so pre-H15 dumps still group; POINTBLANK is v2/v3.
 BANDS = ("POINTBLANK", "THROW", "NEAR", "MID", "FAR")
 WATCH_ZEROS = ("st_mp", "hadouken", "jump_in_jmk")
+
+
+def _range_from_state(state_text: str) -> str:
+    m = RANGE_RE.search(state_text or "")
+    if not m:
+        return "?"
+    return m.group(1) or m.group(2) or "?"
+
+
+def _flags_from_state(state_text: str) -> tuple[tuple[str, str], ...]:
+    """Return (hp_danger, score, opp_air) pairs for focus contexts (v1 or v3)."""
+    st = state_text or ""
+    v1 = FLAG_RE.findall(st)
+    if v1:
+        return tuple(v1)
+    # v3 NL → synthetic flags matching v1 names for compare readability
+    if "low enough to be in danger" in st:
+        danger = "YES"
+    elif "not in the danger zone" in st:
+        danger = "NO"
+    else:
+        danger = "?"
+    if "behind on health" in st:
+        score = "BEHIND"
+    elif "ahead on health" in st:
+        score = "AHEAD"
+    elif "even on health" in st:
+        score = "EVEN"
+    else:
+        score = "?"
+    if "opponent is jumping" in st:
+        air = "YES"
+    elif "opponent is on the ground" in st:
+        air = "NO"
+    else:
+        air = "?"
+    return (
+        ("hp_danger", danger),
+        ("score", score),
+        ("opp_air", air),
+    )
 
 
 def _load_summary(run_dir: Path) -> dict:
@@ -58,8 +102,7 @@ def _skill_by_range(run_dir: Path) -> dict[str, Counter[str]]:
         skill = row.get("skill") or row.get("intent")
         if not skill:
             continue
-        m = RANGE_RE.search(row.get("state_text") or "")
-        band = m.group(1) if m else "?"
+        band = _range_from_state(row.get("state_text") or "")
         by[band][skill] += 1
     return by
 
@@ -111,11 +154,9 @@ def _focus_section(run_dir: Path, skill: str) -> list[str]:
             continue
         n += 1
         st = row.get("state_text") or ""
-        m = RANGE_RE.search(st)
-        band = m.group(1) if m else "?"
+        band = _range_from_state(st)
         by_band[band] += 1
-        flags = tuple(FLAG_RE.findall(st))
-        ctx[flags] += 1
+        ctx[_flags_from_state(st)] += 1
     lines = [f"focus `{skill}` n={n}:"]
     if n == 0:
         lines.append("  (never chosen)")

@@ -38,6 +38,22 @@ One change per iteration. Log every row before the next edit.
 | H15 | compact_state label: closest band `THROW`→`POINTBLANK` (schema v1→v2) + sync instructions/criteria band tokens; `tick_throw` skill id / other criteria meaning / order / H14 bad-for kept | 15 | 0–14 | S1 WR **0.27** (4/15) = H14; HP **−18.5** (was H14 −9.6). Mix: tick_throw 172, walk_in 120, retreat 98, st_mp 84; **still 0 block/shoryu**. **POINTBLANK 100% tick_throw** (172/172) — naming rename did not open closest band. MID more retreat-heavy. Reverted to v1/`THROW`. run: `results/runs/h15_system_one_0_14` | n |
 | H16 | criteria only (`block`): hurt/behind/expect-hit invite (mirror H14 grab bad-for contexts); H12 map + H13 instructions + H14 `tick_throw` + H6 order kept | 15 | 0–14 | S1 WR **0.27** (4/15) = H14; HP −11.9 (H14 −9.6). Mix: tick_throw 185, walk_in 115, st_mp 100, retreat 53; **`block` still 0**. THROW 100% tick_throw (185/185). Soft block invite inert. Reverted. run: `results/runs/h16_system_one_0_14` | n |
 | H17 | criteria only (`hadouken`): attack/damage literacy (“mid-range attack… fireball… can damage”); H12 map + H13 instructions + H14 `tick_throw` + H6 order kept | 15 | 0–14 | S1 WR 0.33 (5/15) vs H14 0.27; HP −9.4 ≈ H14 −9.6. Mix: tick_throw 172, walk_in 103, st_mp 97, retreat 45; **`hadouken` still 0**. Seed 0 flipped loss→win. Attack-wording inert. Reverted. run: `results/runs/h17_system_one_0_14` | n |
+| H18 | dual-field: append `(dmg X/chip Y)` on all criteria + instructions legend (THROW=closest; symmetric dmg/chip; block→chip); H12 map prose + H14 grab bad-for + H6 order kept | 15 | 0–14 | S1 WR **0.00** (0/15) vs H14 0.27 / heur 0.20; HP **−85.5** (was −9.6). Mix: block 195, retreat 175, walk_in 99, st_mp 59; **tick_throw 0**. Collapse: THROW block 103/103; MID retreat 120/120. Chip/block literacy overshot. Reverted. run: `results/runs/h18_system_one_0_14` | n |
+| H19 | criteria-order only: `block` after movement / before pokes (`walk_in→retreat→block→st_mp→…→tick_throw`); H14 prose + H13 instructions kept | 15 | 0–14 | S1 WR **0.00** (0/15) vs H14 0.27 / heur 0.20; HP **−32.1** (was −9.6). Mix: walk_in 198, tick_throw 180, **block 116**, retreat 68, st_mp 32. **THROW still 100% tick_throw**; NEAR block-led 116/148 (st_mp 101→32). Block contexts all NEAR / mostly `hp_danger=YES`. Reverted. run: `results/runs/h19_system_one_0_14` | n |
+| H20 | criteria only (`st_mp`): sparse “bad for” when hurt/behind/jumping (mirror H14 grab); H12 map + H13 instructions + H14 `tick_throw` + H6 order kept | 15 | 0–14 | S1 WR **0.13** (2/15) vs H14 0.27 / heur 0.20; HP **−18.1** (was −9.6). Mix: tick_throw 174, walk_in 118, st_mp 74, retreat 70, **block 10**. NEAR still jab-led 74/84 (88%); THROW 100% grab. Lost H14 wins on seeds 9/10. Reverted. run: `results/runs/h20_system_one_0_14` | n |
+| H21 | criteria only (`tick_throw`): descriptive open (“A close-range grab”) + stronger brake (good only when ahead; bad adds even); H12 map + H13 instructions + H6 order kept | 15 | 0–14 | S1 WR **0.00** (0/15) vs H14 0.27; HP **−64.0** (was −9.6). Mix: walk_in 105, retreat 96, st_mp 92, **block 58**, tick_throw **12**. **THROW opened** (block 58 / retreat 36 / grab 12) but grab nearly erased; NEAR still 100% jab. Reverted. run: `results/runs/h21_system_one_0_14` | n |
+| H22 | criteria only (`tick_throw`): descriptive open + “Good at THROW…” band cue; H14 good/bad kept (ahead or even; bad hurt/behind/jumping); H12 map + H13 instructions + H6 order kept | 15 | 0–14 | S1 WR **0.20** (3/15) vs H14 0.27 / heur 0.20; HP **−14.3** (was −9.6). Mix ≈ H14: tick_throw 175, walk_in 108, st_mp 85, retreat 60; **THROW still 100% grab**; seed 10 win→loss. Soft rename inert. Reverted. run: `results/runs/h22_system_one_0_14` | n |
+| H23 | compact_state schema v1→v3: NL sentences (B′′′′) + closest `POINTBLANK` + omit meter/HP-band labels; sync instructions/criteria band tokens; H14 criteria meaning + H6 order kept | 15 | 0–14 | S1 WR **0.00** (0/15) vs H14 0.27; HP **−75.4**. Mix: retreat 96, cr_lk 84, block 45, walk_in 33, st_mp 33, **shoryu 18**, tick_throw **6**. **POINTBLANK opened** (cr_lk/block/shoryu/grab) — not mono-grab; FAR/MID retreat-heavy; approach broken. Reverted v1. run: `results/runs/h23_system_one_0_14` | n |
+| H24 | dual: re-apply H23 NL+POINTBLANK v3 + demanding instructions (Job/Style/Bands/Game notes; anti-retreat; POINTBLANK mix); H14 criteria meaning + H6 order; band tokens synced | 15 | 0–14 | S1 WR **0.00** (0/15) vs H14 0.27 / H23 0.00; HP **−50.7** (H23 −75.4; H14 −9.6). Mix: walk_in 151, **block 142**, st_mp 68, cr_lk 36, retreat **27**, shoryu 16, tick_throw 12. FAR 100% walk_in; POINTBLANK block-led 123/211. run: `results/runs/h24_system_one_0_14` | y (scaffold) |
+| H25 | criteria style (full map): NL-synced wording (`… range`, danger/health/ground/jumping) + mild `hadouken` damage cue; H24 instructions + v3 state + H6 order kept | 15 | 0–14 | S1 WR **0.00**; HP **−37.6** (H24 −50.7). Mix: st_mp 82, tick_throw 52, **shoryu 45**, walk_in 32, block 9; **hadouken still 0**. Games short (222 vs H24 452 dec). POINTBLANK grab-led; block turtle broken; FAR walk_in held but rare. Reverted criteria→H24. run: `results/runs/h25_system_one_0_14` | n |
+| H26 | criteria-order only: `hadouken` after `block` / before `jump_in_jmk`; H24 prose + instructions + v3 state kept | 15 | 0–14 | S1 WR **0.00**; HP **−50.8** ≈ H24 −50.7. Mix ≈ H24: walk_in 127, block 108, st_mp 75, retreat 47; **hadouken still 0**. Mild post-block bump inert. Reverted order→H24/H6. run: `results/runs/h26_system_one_0_14` | n |
+| H27 | criteria-order only: `hadouken` after `st_mk` / before `cr_lk` (MID-neighbor); H24 prose + instructions + v3 state kept | 15 | 0–14 | S1 WR **0.00**; HP **−41.3** (H24 −50.7). Mix: walk_in 178, block 131, cr_lk 57, st_mp 55, retreat 54, tick_throw 41; **hadouken still 0**. MID still retreat-led (no fireballs). Reverted order→H24/H6. run: `results/runs/h27_system_one_0_14` | n |
+| H28 | criteria-order only: `hadouken` after `retreat` / before pokes (cand 3); H24 prose + instructions + v3 state kept | 15 | 0–14 | S1 WR **0.00**; HP **−41.1**. Mix: walk_in 117, block 69, cr_lk 58, st_mp 54, tick_throw 48, retreat 48; **hadouken still 0** (emit order verified on wire). Reverted order→H24/H6. run: `results/runs/h28_system_one_0_14` | n |
+| H29 | instructions only: MID job clause (“at MID contest with long-range attacks that hit from a distance”); H24 criteria/order/state kept | 15 | 0–14 | S1 WR **0.00**; HP **−57.1** (H24 −50.7). Mix: walk_in 164, block 145, st_mp 120, retreat 44, shoryu 24; **hadouken still 0**; `cr_lk` 36→0; `jump_in_jmk` 2. MID still retreat-led (44/79); FAR 100% walk_in. Reverted instructions→H24. run: `results/runs/h29_system_one_0_14` | n |
+| H30 | criteria only (`hadouken`): MID-only across-screen attack literacy (drop projectile/FAR); H24 instructions/order/state kept | 15 | 0–14 | S1 WR **0.00**; HP **−60.4** (H24 −50.7). Mix ≈ H24: walk_in 126, block 114, st_mp 86, retreat 38, cr_lk 33, shoryu 13; **hadouken still 0**. MID still retreat-led (38/69); FAR 100% walk_in. Reverted criteria→H24. run: `results/runs/h30_system_one_0_14` | n |
+| H31 | dual: instructions MID longer-range style (no skill names) + criteria `hadouken` “distance attack (hadouken)… Good at MID” (B2); H24 order/state + other criteria kept | 15 | 0–14 | S1 WR **0.07** (1/15) vs H24 0.00; HP **−38.9** (H24 −50.7). Mix: walk_in 64, st_mp 54, block 43, **hadouken 37**, retreat 37, shoryu 21, cr_lk 24. **All 37 hadouken at MID**; FAR 100% walk_in; POINTBLANK still mixed (not grab mono). MID split hadouken/retreat 37/37. 0 recorded hadouken successes. run: `results/runs/h31_system_one_0_14` | y (scaffold) |
+| H32 | Block D (≤3): instructions danger-zone FAR anti-walk-in + criteria `walk_in` “not already in danger” + `retreat` “Good at FAR when … in danger; Not for POINTBLANK or NEAR” (no “instead of walking in”); H31 hadouken/order/state kept | 15 | 0–14 | S1 WR 0.13 (2/15) vs H31 0.07; HP **−76.0** (was −38.9). Mix: **retreat 90**, walk_in 58, block 54, hadouken 38. **FAR retreat-led 64/82** (H31 0 retreat at FAR); MID still hadouken-led 38/26; POINTBLANK walk_in surge 37; NEAR block-led; `st_mp` 54→16. All retreats `hp_danger=YES` (mostly BEHIND). Hadouken held MID. run: `results/runs/h32_system_one_0_14` | n |
+| H33 | Block E (≤3): criteria `hadouken` “…when you have room” + `retreat` “Good when unsafe; Bad as the default answer at MID” + instructions “Prefer contesting at MID over repeated backdashes”; FAR/`walk_in` untouched; H31 order/state kept | 15 | 0–14 | S1 WR **0.27** (4/15) vs H31 0.07 / heur 0.20; HP **−23.9** (H31 −38.9; H14 −9.6; heur −17.2). Mix: walk_in 117, tick_throw 101, block 73, retreat 68, st_mp 50; **hadouken 37→14**. FAR 100% walk_in held. MID **retreat-led** 68/14 (intended contest miss). POINTBLANK grab/block heavy (93/70); cr_lk/shoryu nearly gone. Games longer (425 vs ~300 dec). run: `results/runs/h33_system_one_0_14` | y |
 
 **Promote:** `y` = keep as working baseline for later hyps. That can be an **outcome** keep (WR/HP lift, e.g. H1) or a **scaffold** keep (mix/mechanism worth building on even if WR/HP regressed — mark `y (scaffold)` in the table and spell out why in notes). Fill freeze record below only when announcing Track A freeze for US9 (not for intermediate keeps).
 
@@ -330,6 +346,248 @@ git show <promote-sha>:src/agents/system_one.py
   3. Do **not** change order in the same lock as a criteria edit.
 - **Caveats:** N=15; do **not** freeze.
 - **Refs:** `config_hash=f8a153056ebb`, eval `git_commit=9879eab` (working-tree criteria; uncommitted at run). Run dump: `results/runs/h17_system_one_0_14`.
+
+### H18
+- **Promote:** n (reverted instructions + criteria append — working baseline stays H14).
+- **Background / design intent:**
+  - Hypothesis: tiny model lacks hit/chip literacy; append proxy `(dmg X/chip Y)` on every criteria line + instructions legend (symmetric both ways; THROW glossed as closest) without rewriting role/good-for prose.
+  - **Dual-field lock** (operator override of one-lever split): instructions glossary + full-map numeric append together. Attribution muddy by design; length-overwhelm risk called out pre-lock.
+  - Kept H14 `tick_throw` bad-for; H6 order; H12 role sentences.
+- **Outcome:** WR 0.27→**0.00**; HP −9.6→**−85.5**. **`block` finally non-zero** (195) but overshot: THROW 100% block (grab erased); MID 100% retreat; `tick_throw` 0; FAR split walk_in/retreat. Specials still 0. Latency median up (~32→40 ms) — longer prompt tax.
+- **Why not promote:** Catastrophic WR/HP + new collapses. Chip/mitigation emphasis likely sticky-picked guard + backdash; dual-field + length may have drowned measured-pressure identity.
+- **Follow-up (do not lose):**
+  1. Full-map dmg/chip + long legend looks **dangerous** on `tev1:0.8b` under H14 — don’t retry the same dual package. If revisiting numbers: much shorter legend **or** numbers on offense-only skills (no block mitigation clause) as a narrower hyp.
+  2. Resume pre-H18 leftovers: order-only `hadouken`/`block` bump; `st_mp` sparse bad-for; `shoryu` literacy — one lever.
+  3. Positive signal: mitigation text *can* wake `block` (H16 soft invite could not) — but needs a brake so it doesn’t delete grab/pressure.
+  4. Do **not** change order in the same lock as a criteria/instructions edit.
+- **Caveats:** N=15; dual-field → cannot split “legend vs numbers” credit. **Do not freeze.**
+- **Refs:** `config_hash=f8a153056ebb`, eval `git_commit=4d618b5` (working-tree; uncommitted at run). Run dump: `results/runs/h18_system_one_0_14`.
+
+### H19
+- **Promote:** n (reverted early-`block` order — working baseline stays H14 / H6 order).
+- **Background / design intent:**
+  - Target: H14 THROW grab mono + empty defense toolkit; H16 soft `block` invite inert; H18 chip flood woke `block` but overshot.
+  - Lever = **criteria order only** — move `block` after movement, before poke trio so threatened beats see guard earlier without prose edits.
+  - Locked order: `walk_in → retreat → block → st_mp → st_mk → cr_lk → jump_in_jmk → hadouken → shoryu → tick_throw`. H14 prose / H13 instructions frozen.
+- **Outcome:** WR 0.27→**0.00**; HP −9.6→**−32.1**. **Mechanism half-hit:** `block` finally non-zero (116) — all NEAR, mostly `hp_danger=YES` (80 EVEN / 25 BEHIND). **Did not open THROW** (still 180/180 `tick_throw`). Collateral: NEAR jab thinned (st_mp 101→32); FAR walk_in inflated (63→165); all 15 seeds losses.
+- **Why not promote:** Scoreboard crash; intended THROW competitor miss; NEAR pressure eroded. Do not keep early-`block` order.
+- **Follow-up (do not lose):**
+  1. Early-`block` order wakes NEAR turtle, not THROW mix — don’t retry the same slot. Milder order (e.g. `block` after `st_mp` only) is optional later; prefer other levers next.
+  2. Resume pre-H19 leftovers: **`st_mp` sparse bad-for**; stronger `tick_throw` brake; **`shoryu` literacy**; order-only `hadouken` bump — one lever.
+  3. Positive signal: presentation order *can* wake `block` without chip numbers (contrast H16 inert prose) — but needs a slot that doesn’t eat NEAR jab / still leave THROW grab mono.
+  4. Do **not** change order in the same lock as a criteria/instructions edit.
+- **Caveats:** N=15; **do not freeze.**
+- **Refs:** `config_hash=f8a153056ebb`, eval `git_commit=4d618b5` (working-tree order; uncommitted at run). Run dump: `results/runs/h19_system_one_0_14`.
+
+### H20
+- **Promote:** n (reverted `st_mp` to H12/H14 text — working baseline stays H14).
+- **Background / design intent:**
+  - Target: H14 NEAR 100% `st_mp` with many jabs under `hp_danger=YES` / BEHIND (diagnose: 34 YES EVEN, 15 YES BEHIND, …).
+  - Lever = one `SKILL_CRITERIA["st_mp"]` rewrite only — sparse bad-for mirroring H14 grab brake.
+  - Locked: *“Short standing punch for close pressure. Good as active offense at NEAR. Bad when you are hurt, behind, or the opponent is jumping.”*
+- **Outcome:** WR 0.27→**0.13**; HP −9.6→**−18.1**. `st_mp` 101→74; tiny `block` spillover (10, all NEAR / YES EVEN). Danger jabs only partly cut (YES EVEN 34→20). NEAR still ≥85% jab; THROW still 100% grab. Seeds 9/10 flipped win→loss; seed 8/14 wins held.
+- **Why not promote:** Scoreboard worse than H14 and below heuristic WR; mechanism too weak to open NEAR healthily. Do not keep.
+- **Follow-up (do not lose):**
+  1. H14-style sparse bad-for on `st_mp` is a soft miss (unlike grab) — don’t retry the same mirror string. Prefer other leftovers: stronger `tick_throw` brake; **`shoryu` literacy**; order-only `hadouken` bump.
+  2. Tiny `block` spillover under jab brake is a weak positive vs H16 inert invite — but not enough to keep this row.
+  3. Do **not** change order in the same lock as a criteria edit.
+- **Caveats:** N=15; **do not freeze.**
+- **Refs:** `config_hash=f8a153056ebb`, eval `git_commit=4d618b5` (working-tree criteria; uncommitted at run). Run dump: `results/runs/h20_system_one_0_14`.
+
+### H21
+- **Promote:** n (reverted `tick_throw` to H14 text — working baseline stays H14).
+- **Background / design intent:**
+  - Target: H14 THROW 100% grab; operator worry that “Grab at THROW range.” reads as a command biasing THROW→grab.
+  - Lever = one `SKILL_CRITERIA["tick_throw"]` rewrite: descriptive role + stronger good-for/bad-for (drop even from good; add even to bad).
+  - Locked: *“A close-range grab. Good only when ahead against a grounded opponent. Bad when you are hurt, behind, even, or the opponent is jumping.”*
+- **Outcome:** WR 0.27→**0.00**; HP −9.6→**−64**. Grab 168→**12** (over-suppress). **THROW mix finally split** (block 58 / retreat 36 / tick_throw 12) — first non-mono THROW on this H12+H13+H14 path — but remaining grabs often still BEHIND; NEAR jab mono intact; MID more retreat-heavy; all seeds losses.
+- **Why not promote:** Catastrophic scoreboard; mechanism overshot (H11-family erase). Do not keep.
+- **Follow-up (do not lose):**
+  1. Stronger brake + descriptive open **together** opens THROW but kills the H14 pressure/HP story — don’t retry this package. Optional later: **descriptive open alone** (keep H14 good/bad) to isolate the command-bias hypothesis; or mild good-for tweak without “even” in bad-for.
+  2. Positive signal: THROW *can* leave grab mono without order/chip — soft competitor was `block`/`retreat`, not specials.
+  3. Resume other leftovers: order-only `hadouken` bump; `shoryu` attack literacy — one lever.
+  4. Do **not** change order in the same lock as a criteria edit.
+- **Caveats:** N=15; dual intent (descriptive + stronger brake) muddies attribution. **Do not freeze.**
+- **Refs:** `config_hash=f8a153056ebb`, eval `git_commit=4d618b5` (working-tree criteria; uncommitted at run). Run dump: `results/runs/h21_system_one_0_14`.
+
+### H22
+- **Promote:** n (reverted `tick_throw` to H14 text — working baseline stays H14).
+- **Background / design intent:**
+  - Isolate H21’s descriptive-open / command-bias idea **without** the stronger brake that erased grab.
+  - Lever = one `SKILL_CRITERIA["tick_throw"]` rewrite: descriptive role + “Good at THROW…” band (like other skills’ “Good at MID or FAR”); keep H14 good/bad clauses.
+  - Locked: *“A close-range grab. Good at THROW against a grounded opponent when ahead or even. Bad when you are hurt, behind, or the opponent is jumping.”*
+- **Outcome:** WR 0.27→0.20; HP −9.6→−14.3. Mix ≈ H14 (grab 175 vs 168); **THROW still 100% tick_throw**; danger-context profile unchanged; seed 10 flipped win→loss. No `block` spillover (contrast H21).
+- **Why not promote:** Mechanism miss on mono-grab + slight scoreboard regress. Soft rename alone does not open THROW.
+- **Follow-up (do not lose):**
+  1. Descriptive / “Good at THROW” family looks **inert** under H14 good/bad — don’t burn more paraphrases. H21’s THROW open needed the stronger brake (and paid WR/HP).
+  2. Resume non-grab leftovers: order-only `hadouken` bump; `shoryu` attack literacy; optional mild middle-ground grab brake later (between H14 and H21) if revisiting THROW.
+  3. Do **not** change order in the same lock as a criteria edit.
+- **Caveats:** N=15; **do not freeze.**
+- **Refs:** `config_hash=f8a153056ebb`, eval `git_commit=4d618b5` (working-tree criteria; uncommitted at run). Run dump: `results/runs/h22_system_one_0_14`.
+
+### H23
+- **Promote:** n (reverted schema v3 / NL / POINTBLANK + synced tokens — working baseline stays H14 / compact_state v1).
+- **Background / design intent:**
+  - Hypothesis: v1 `key=value` lacks meaning for tiny models; `THROW` confounds with `tick_throw` especially in NL. Prefer explicit sentences + POINTBLANK + drop unused meter / redundant HP bands (score carries lead).
+  - Lever = **versioned compact_state presentation** (schema v3) + sync band tokens in instructions/criteria. Cutoffs unchanged. H14 grab bad-for meaning + H6 order kept.
+  - Locked style (abbrev): *“You are at {BAND} range…. Your health is [low enough to be in danger|not in the danger zone]. You are {ahead|behind|even} on health compared to your opponent. You are [on the ground|jumping]. Your opponent is …. {N} seconds left…. {W} round wins for you, {L} for your opponent.”*
+- **Outcome:** WR 0.27→**0.00**; HP −9.6→**−75.4**. **Closest band opened** (POINTBLANK: cr_lk 61 / block 23 / shoryu 18 / tick_throw 4) — first non-mono closest band on this path without H21’s grab erase package. `shoryu` finally non-zero (18 attempts, 0 successes). But measured-pressure identity died: retreat-led MID/FAR; walk_in 108→33; grab 168→6; all seeds losses. Latency not worse (~32 ms).
+- **Why not promote:** Catastrophic scoreboard; dual NL+POINTBLANK+field-drop muddy; do not keep as baseline.
+- **Follow-up (do not lose):**
+  1. NL+POINTBLANK **can** open closest band and wake defense/DP — but current sentence package over-triggers retreat/`cr_lk` under “behind/danger” language (retreat focus mostly YES+BEHIND). Don’t retry the full package.
+  2. Optional later isolates: NL **keeping THROW** (format only); or POINTBLANK **keeping v1 key=value** (H15 already negative on that alone); or shorter NL without repeating danger+behind.
+  3. Resume criteria/order leftovers on H14/v1: `hadouken` order bump; milder grab middle-ground — one lever.
+  4. Diagnose/trial parsers kept dual v1/v3 so H23 dumps remain readable after revert.
+- **Caveats:** N=15; dual presentation hyp. **Do not freeze.**
+- **Refs:** eval `config_hash=99f9572bd2c5` (schema v3 at run; reverted), `git_commit=4d618b5` (working-tree; uncommitted at run). Run dump: `results/runs/h23_system_one_0_14`.
+
+### H24
+- **Promote:** y (**scaffold** — keep NL v3 + POINTBLANK + demanding instructions as working baseline for later criteria hyps). **Not** an outcome keep; **not** US9 freeze. H14 remains last outcome bookmark if this path fails.
+- **Background / design intent:**
+  - Stay on H23 NL family; add **demanding instructions** to fix H23 retreat-when-behind collapse without reverting state format.
+  - Dual lock (operator): schema v3 NL+POINTBLANK re-applied + instructions rewrite. Criteria meaning/order frozen (H14 bad-for + H6); band tokens synced to POINTBLANK.
+  - Locked instructions: Job frame → Fighting Style (forward pressure; POINTBLANK as grab/low/defense/anti-air mix; do not spam retreat when behind) → Distance Bands → Game notes (damage on hit; jumping only hittable by anti-air).
+- **Outcome vs H23:** WR still 0; HP −75.4→**−50.7**. **Anti-retreat worked:** retreat 96→27; FAR **100% walk_in** (141) — including many `hp_danger=YES` BEHIND walks (instructions overrode NL “behind” backdash). Closest band still open (not grab mono) but **POINTBLANK block-led** 123/211 (danger/behind contexts). `shoryu` held (~16). Grab still rare (12). Latency up slightly (~35 ms).
+- **Why promote (scaffold):** Instructions are a real lever on NL state — restored forward FAR identity that H23 lost, without bringing back THROW grab mono. Useful substrate to criteria-edit POINTBLANK turtle / offense next. Attribution: demanding style text (esp. anti-retreat), not a criteria edit.
+- **Why not freeze:** WR 0; HP far below H14/heur; POINTBLANK block collapse; dual hyp.
+- **Follow-up (do not lose):**
+  1. Next preferred on this scaffold: criteria-only to open POINTBLANK offense (sparse `block` bad-for, or `cr_lk`/`st_mp` nudge) — one skill; watch retreat regression.
+  2. Optional: soften “jumping opponents can only be hit by an anti-air” if it over-narrows.
+  3. H14 outcome path still available via `git checkout` of promote bookmark / re-declare v1+H13 instructions.
+  4. Bookmark commit recommended (agent + compact_state + configs + hyp log); not freeze.
+- **Caveats:** N=15; dual field. **Do not freeze.**
+- **Refs:** `config_hash=99f9572bd2c5`, eval `git_commit=4d618b5` (working-tree; uncommitted at run). Run dump: `results/runs/h24_system_one_0_14`.
+
+### H25
+- **Promote:** n (reverted full-map criteria to H24 text — working baseline stays H24 scaffold: v3 NL + demanding instructions + pre-H25 criteria).
+- **Background / design intent:**
+  - Synergize `SKILL_CRITERIA` with NL compact_state vocabulary (`… range`, in danger, ahead/behind/even on health, on the ground / jumping) + light `hadouken` “can damage” cue.
+  - Lever = full-map criteria style (H12-family). Instructions/order/state frozen at H24.
+- **Outcome:** WR still 0. HP −50.7→**−37.6** but **games much shorter** (decisions 452→222; FAR n 141→28). Block turtle broken (142→9). Grab returned at POINTBLANK (43/74). `shoryu` 16→45 (almost all `opp_air=YES`, 0 successes). **`hadouken` still 0**. `st_mp` MID-heavy; retreat erased.
+- **Why not promote:** Unstable short-game offense mash; intended fireball still inert; loses H24’s long FAR approach sample. Do not keep as baseline.
+- **Follow-up (do not lose):**
+  1. Full-map NL-sync overshot — prefer **one-skill** NL-align next (e.g. `block` anti-spam only, or `tick_throw` health-phrase bad-for) on H24 criteria.
+  2. `hadouken` prose still inert under this scaffold — order-only bump more plausible than another mild damage paraphrase.
+  3. Positive: NL-aligned `shoryu` + “opponent is jumping” is readable; block “not only answer” cut turtle.
+  4. Do **not** change order in the same lock as a criteria edit.
+- **Caveats:** N=15; **do not freeze.**
+- **Refs:** `config_hash=99f9572bd2c5`, eval `git_commit=4d618b5` (working-tree criteria; uncommitted at run). Run dump: `results/runs/h25_system_one_0_14`.
+
+### H26
+- **Promote:** n (reverted `hadouken` order to H6/H24 — working baseline stays H24 scaffold).
+- **Background / design intent:**
+  - Goal: non-zero `hadouken` without drastic mix change. Prose exhausted (H10/H17/H25); try smallest order bump.
+  - Lever = order only: `… → block → hadouken → jump_in_jmk → shoryu → tick_throw`.
+- **Outcome:** **`hadouken` still 0**. WR/HP/mix ≈ H24 (slightly more MID retreat). Mechanism miss — post-block position not enough salience on this scaffold.
+- **Why not promote:** Intended skill stay-zero; nothing to keep.
+- **Follow-up (do not lose):**
+  1. Next hadouken try: **cand 2** (after `st_mk`, before `cr_lk`) — MID-neighbor slot; expect more fireballs and more collateral than H26.
+  2. Cand 3 (after movement) only if 2 fails and operator accepts FAR risk.
+  3. Do **not** bundle with criteria/instructions in the same lock.
+- **Caveats:** N=15; **do not freeze.**
+- **Refs:** `config_hash=99f9572bd2c5`, eval `git_commit=4d618b5` (working-tree order; uncommitted at run). Run dump: `results/runs/h26_system_one_0_14`.
+
+### H27
+- **Promote:** n (reverted MID-neighbor `hadouken` order — working baseline stays H24 scaffold / H6 order).
+- **Background / design intent:**
+  - After H26 post-block bump stayed 0, try cand 2: place `hadouken` with MID poke family (`after st_mk`, before `cr_lk`). Order only.
+- **Outcome:** **`hadouken` still 0**. HP slightly better (−41.3 vs H24 −50.7) but WR 0; mix shifted (more walk_in/grab/retreat; `shoryu` 16→2). MID remains retreat-led — fireball never competed there.
+- **Why not promote:** Mechanism miss on intended skill; collateral mix drift without payoff.
+- **Follow-up (do not lose):**
+  1. On H24 scaffold, mid/late order bumps look **exhausted** for waking `hadouken` (H26+H27). Remaining order try = **cand 3** (after movement / before pokes) with accepted FAR-spam risk — or stop chasing fireballs on this path.
+  2. Only prior non-zero was H5 (full offense-early, different criteria/instructions era) with just 4 hadouken — not a clean “gentle insert” precedent.
+  3. Do **not** bundle with criteria/instructions in the same lock.
+- **Caveats:** N=15; **do not freeze.**
+- **Refs:** `config_hash=99f9572bd2c5`, eval `git_commit=4d618b5` (working-tree order; uncommitted at run). Run dump: `results/runs/h27_system_one_0_14`.
+
+### H28
+- **Promote:** n (reverted post-movement `hadouken` order — working baseline stays H24 scaffold / H6 order).
+- **Background / design intent:**
+  - Last mid-list order try: `walk_in → retreat → hadouken → st_mp → …`. Order only; prose/instructions/state frozen.
+  - Confirmed emit order reached the model (`system_one_questions` key order matched lock).
+- **Outcome:** **`hadouken` still 0**. FAR still 100% walk_in; MID retreat-led; no fireball spillover. HP −41.1 / WR 0.
+- **Why not promote:** Mechanism miss despite early-after-movement salience.
+- **Follow-up (do not lose):**
+  1. On H24 scaffold, **all non-first order bumps failed** (H26–H28). Next: **`hadouken` first in entire `SKILL_CRITERIA` list** (before `walk_in`) — max presentation bias; expect FAR identity risk.
+  2. If still 0: instructions-only fireball line, or rename/criteria that avoid “projectile” (model may not map word→skill id).
+  3. H5’s tiny non-zero (4) was under different instructions/criteria era — not reproducible by gentle order on H24 alone.
+- **Caveats:** N=15; **do not freeze.**
+- **Refs:** `config_hash=99f9572bd2c5`, eval `git_commit=4d618b5` (working-tree order; uncommitted at run). Run dump: `results/runs/h28_system_one_0_14`.
+
+### H29
+- **Promote:** n (reverted MID long-range instructions clause — working baseline stays H24 scaffold).
+- **Background / design intent:**
+  - After H26–H28 order bumps left `hadouken` at 0, try soft instructions: Fighting Style had jobs for FAR/NEAR/POINTBLANK but **none for MID** (MID filled with retreat/st_mp/walk_in).
+  - Lever = instructions only. Locked insert: *at MID contest with long-range attacks that hit from a distance* (no skill name / no if-then routing). Criteria/order/state frozen at H24.
+- **Outcome:** **`hadouken` still 0**. WR 0; HP worse (−57.1 vs H24 −50.7). Spillover = `st_mp` surge (68→120) + tiny `jump_in_jmk` (2); `cr_lk` erased (36→0); MID still retreat-led; FAR walk_in held.
+- **Why not promote:** Mechanism miss on intended skill + scoreboard regress; “long-range” read as jab/jump-in, not fireball id.
+- **Follow-up (do not lose):**
+  1. Soft MID style without naming the skill looks **exhausted** for waking `hadouken` on H24 — next: **criteria cand 2** (MID-only attack literacy, drop projectile/FAR) or **order-first** (cand 3) with accepted FAR risk; or name the action more explicitly in instructions (“fireball / screen projectile”) knowing H1 dropped FG slang on purpose.
+  2. Do **not** retry another vague “long-range / distance” instructions paraphrase.
+  3. Do **not** bundle with criteria/order in the same lock.
+- **Caveats:** N=15; **do not freeze.**
+- **Refs:** `config_hash=99f9572bd2c5`, eval `git_commit=4d618b5` (working-tree instructions; uncommitted at run). Run dump: `results/runs/h29_system_one_0_14`.
+
+### H30
+- **Promote:** n (reverted `hadouken` criteria — working baseline stays H24 scaffold).
+- **Background / design intent:**
+  - After H29 soft MID instructions spilled to jab/jump-in without waking fireball id, try criteria cand 2 from prior cycle.
+  - Lever = one `SKILL_CRITERIA["hadouken"]` rewrite only. Locked: *“A long-range attack that hits from across the screen. Good as offense at MID.”* (drop projectile/space/FAR vs H10/H17; MID-only so FAR walk_in script is not fought).
+- **Outcome:** **`hadouken` still 0**. WR 0; HP worse (−60.4 vs H24 −50.7). Mix ≈ H24 with more MID retreat; no fireball spillover.
+- **Why not promote:** Mechanism miss; attack-literacy criteria family still inert on H24 (joins H10/H17/H25).
+- **Follow-up (do not lose):**
+  1. Soft `hadouken` prose on H24 looks **exhausted** — remaining leftover = **order-first** (`hadouken` before `walk_in`) with accepted FAR-identity risk, or instructions that **name** fireball/projectile explicitly (H29 avoided naming).
+  2. Don’t burn another MID/across-screen paraphrase.
+  3. Do **not** bundle with order/instructions in the same lock.
+- **Caveats:** N=15; **do not freeze.**
+- **Refs:** `config_hash=99f9572bd2c5`, eval `git_commit=4d618b5` (working-tree criteria; uncommitted at run). Run dump: `results/runs/h30_system_one_0_14`.
+
+### H31
+- **Promote:** y (**scaffold** — keep MID longer-range instructions + `hadouken` distance/MID criteria as working baseline). **Not** an outcome keep vs H14; **not** US9 freeze.
+- **Background / design intent:**
+  - Hadouken chase: criteria-alone (H10/H17/H30) and order-alone (H26–H28) and soft MID instructions-alone (H29) all stayed at 0. Operator allowed dual lock (≤3) with metric care.
+  - Locked package (2): **(A)** instructions MID style clause without skill names — *“at MID longer-range attacks can work”* (parallel to FAR/NEAR/POINTBLANK jobs; no fireball/`hadouken` in instructions). **(B2)** criteria *“A distance attack (hadouken). Good as offense at MID.”* Order/state/other criteria frozen at H24.
+  - Hypothesis: H29’s long-range MID style spilled to `st_mp` because criteria didn’t bind the skill id; pairing style + “distance attack (hadouken)” MID-only criteria should route the intent without FAR fight.
+- **Outcome:** **First clean non-zero `hadouken` on H24 path** — 37, **100% MID**, mostly `hp_danger=NO` EVEN/AHEAD. WR 0→0.07; HP −50.7→**−38.9**. FAR walk_in held 100%. POINTBLANK still mixed (block/cr_lk/st_mp/shoryu/grab). MID now hadouken/retreat split (37/37) instead of retreat+jab mush. Seed 2 win (+26) was hadouken-led. **0 recorded hadouken successes** (attempts only). Dual-field → cannot split A vs B2 credit.
+- **Why promote (scaffold):** Intended skill finally fires in the right band without destroying FAR identity or collapsing scoreboard (HP improved). Useful substrate for later single-lever refine (success rate / MID retreat share / order). Not an outcome keep vs H14 (WR/HP still far below).
+- **Why not freeze:** WR still ~0; HP << H14/heur; N=15; dual hyp; specials successes still 0.
+- **Follow-up (do not lose):**
+  1. Next single-lever on this baseline — e.g. mild `retreat` MID brake, hadouken criteria timing/safety, or order bump — **one** at a time unless operator re-opens multi.
+  2. Order-first leftover still available if this path stalls; less urgent now that count > 0.
+  3. Bookmark commit recommended (agent text + this log); revive with `git checkout <sha> -- src/agents/system_one.py`.
+- **Caveats:** N=15; dual lock. **Do not freeze.**
+- **Refs:** `config_hash=99f9572bd2c5`, eval `git_commit=4d618b5` (working-tree; uncommitted at run). Run dump: `results/runs/h31_system_one_0_14`.
+- **Mechanics lesson (why this woke hadouken):** See operator note after promote — dual **demand signal** (instructions create a MID job) + **menu binding** (criteria maps “distance/longer-range” → skill id `hadouken`). Either alone was insufficient on this model/scaffold.
+
+### H32
+- **Promote:** n (reverted Block D instructions + `walk_in`/`retreat` criteria — working baseline stays H31).
+- **Background / design intent:**
+  - Target: H31 wipeouts / short games / FAR walk-into-danger (instructions previously punished retreat-when-behind).
+  - Operator lock = Block D (≤3): **(1)** instructions append *“When your health is in the danger zone, do not walk straight in from FAR — make space or contest from MID instead.”* **(2)** `walk_in` *“…and you are not already in danger.”* **(3)** `retreat` *“Good at FAR when your health is in danger. Not for POINTBLANK or NEAR.”* Deliberately omitted H11’s “instead of walking in” contrast phrase. Hadouken/order/state frozen at H31.
+- **Outcome:** WR 0.07→0.13 (seed 1 flipped) but HP **−38.9→−76**. **Mechanism overshot (H11 family):** FAR walk_in 64→18 / retreat 0→64; retreat total 37→90 (all `hp_danger=YES`, mostly BEHIND). Hadouken MID count held (38). Collateral: POINTBLANK `walk_in` 37 (odd spill); NEAR block-led; `st_mp` 54→16. No ≥85% single-skill collapse, but FAR identity flipped.
+- **Why not promote:** Intended anti-wipeout became FAR retreat spam + worse HP; do not keep. Omitting “instead of walking in” was **not** enough to avoid H11-class FAR retreat sticky.
+- **Follow-up (do not lose):**
+  1. Soft FAR-danger `retreat` invite + danger-zone anti-walk instructions look **exhausted / dangerous** on this scaffold — don’t retry the same package. Prefer Blocks A/B/C/E leftovers (MID contest, hadouken quality, close pressure) that leave FAR walk_in alone.
+  2. If revisiting survival later: much narrower lever (e.g. `walk_in` danger brake **alone**, no `retreat` rewrite) — dual FAR walk+retreat in one lock muddies attribution and overshoots.
+  3. Hadouken MID open survived the collateral — keep treating H31 fireball substrate as intact.
+  4. Do **not** freeze.
+- **Caveats:** N=15; ≤3 dual-field → cannot split instructions vs `walk_in` vs `retreat` credit. **Do not freeze.**
+- **Refs:** `config_hash=99f9572bd2c5`, eval `git_commit=4d618b5` (working-tree; uncommitted at run). Run dump: `results/runs/h32_system_one_0_14`.
+
+### H33
+- **Promote:** y (outcome keep — **not** US9 freeze). Working baseline = Block E text on H31 order/state (hadouken “room” + retreat MID anti-default + MID contest instructions).
+- **Background / design intent:**
+  - After H32 FAR-retreat blow-up, pick safest non-FAR improvement: **Block E** (minimal MID tip). Leave `walk_in`/FAR alone; tip MID toward contest over backdash; keep hadouken id-bind with mild “when you have room.”
+  - Locked (≤3): **(1)** `hadouken` *“A distance attack (hadouken). Good as offense at MID when you have room.”* **(2)** `retreat` *“Step back to make space. Good when unsafe. Bad as the default answer at MID.”* **(3)** instructions insert *“Prefer contesting at MID over repeated backdashes.”* (H31 MID longer-range clause kept adjacent).
+- **Outcome:** WR 0.07→**0.27** (+7pp vs heur on this band); HP −38.9→**−23.9** (still behind H14 −9.6 / heur −17.2). FAR walk_in held 100% (H32 landmine avoided). Games longer (425 decisions). **Intended MID mechanism missed:** retreat 37→68 all at MID (now includes many `hp_danger=NO`); hadouken 37→14 (almost only AHEAD). Spillover = H14-ish pressure: tick_throw 18→101, block up, POINTBLANK mix collapsed toward grab/block; `cr_lk`/`shoryu` nearly erased. Wins on seeds 9–12.
+- **Why promote (outcome):** Clear WR/HP lift vs H31 and heur WR without H11/H32 FAR collapse. Keep as working baseline even though MID contest text did not land as designed — attribution is messy (≤3 dual) and likely “longer games + grab/block pressure,” not cleaner fireballs. Not freeze (HP still short of heur; mix regressions; N=15).
+- **Follow-up (do not lose):**
+  1. Next hyps on this baseline: soft **MID retreat brake that actually cuts safe backdashes** (H33 “bad as default at MID” failed / inverted); or restore light POINTBLANK variety (`cr_lk`/`shoryu`) without killing the WR lift; or mild hadouken volume restore without undoing scoreboard.
+  2. Don’t re-open FAR-danger retreat packages.
+  3. H14 remains HP bookmark if this path stalls (`git checkout` promote sha for agent text).
+  4. Bookmark commit recommended (agent text + this log); not freeze.
+- **Caveats:** N=15; ≤3 dual-field; mechanism miss on MID. **Do not freeze** (WR CI overlaps; HP < heur; toolkit thinner than H31).
+- **Refs:** `config_hash=99f9572bd2c5`, eval `git_commit=4d618b5` (working-tree; uncommitted at run). Run dump: `results/runs/h33_system_one_0_14`.
 
 ### Freeze / promotion record (US8b → US9)
 

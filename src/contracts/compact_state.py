@@ -1,4 +1,4 @@
-"""Agent-facing compact_state schema v1 (US3 freeze)."""
+"""Agent-facing compact_state schema v3 (US8b H23/H24 NL presentation)."""
 
 from __future__ import annotations
 
@@ -7,11 +7,11 @@ from typing import Any, Mapping
 
 from contracts.obs import derive_air_flags
 
-COMPACT_STATE_SCHEMA_VERSION: str = "v1"
+COMPACT_STATE_SCHEMA_VERSION: str = "v3"
 
 # Locked band *names*; distance cutoffs are per-env (ranges.proxy / ranges.mame).
-# H15 tested THROW→POINTBLANK (schema v2) and reverted — naming confound not causal.
-RANGE_BANDS: tuple[str, ...] = ("THROW", "NEAR", "MID", "FAR")
+# v3: closest band is POINTBLANK (not THROW) to reduce grab-name confound in NL.
+RANGE_BANDS: tuple[str, ...] = ("POINTBLANK", "NEAR", "MID", "FAR")
 HP_BANDS: tuple[str, ...] = ("LOW", "MID", "HIGH")
 SCORE_BANDS: tuple[str, ...] = ("AHEAD", "EVEN", "BEHIND")
 YES_NO: tuple[str, ...] = ("YES", "NO")
@@ -50,7 +50,7 @@ def _hp_band(hp: int, health: HealthScale) -> str:
 
 def _range_band(distance: int, *, throw: int, near: int, far: int) -> str:
     if distance <= throw:
-        return "THROW"
+        return "POINTBLANK"
     if distance <= near:
         return "NEAR"
     if distance <= far:
@@ -66,6 +66,38 @@ def _score_band(own_h: int, opp_h: int, health: HealthScale) -> str:
     return "EVEN"
 
 
+def _range_phrase(band: str) -> str:
+    if band == "POINTBLANK":
+        return "POINTBLANK range (closest)"
+    return f"{band} range"
+
+
+def _danger_phrase(*, in_danger: bool) -> str:
+    if in_danger:
+        return "Your health is low enough to be in danger."
+    return "Your health is not in the danger zone."
+
+
+def _score_phrase(band: str) -> str:
+    if band == "AHEAD":
+        return "You are ahead on health compared to your opponent."
+    if band == "BEHIND":
+        return "You are behind on health compared to your opponent."
+    return "You are even on health compared to your opponent."
+
+
+def _air_phrase(*, subject: str, airborne: bool) -> str:
+    # subject: "You are" | "Your opponent is"
+    if airborne:
+        return f"{subject} jumping."
+    return f"{subject} on the ground."
+
+
+def _wins_phrase(own: int, opp: int) -> str:
+    own_word = "win" if own == 1 else "wins"
+    return f"{own} round {own_word} for you, {opp} for your opponent."
+
+
 def format_compact_state(
     obs: Mapping[str, Any],
     *,
@@ -74,38 +106,38 @@ def format_compact_state(
     far: int = 140,
     health: HealthScale | None = None,
 ) -> str:
-    """Build the locked v1 compact_state string from raw obs + env range cutoffs."""
+    """Build the v3 natural-language compact_state from raw obs + range cutoffs.
+
+    Same underlying buckets as v1 (cutoffs unchanged). Presentation: plain
+    sentences; closest band POINTBLANK; omit meter and own/opp HP band labels.
+    """
     h = health or DEFAULT_HEALTH
     own_h = int(obs["own_health"])
     opp_h = int(obs["opp_health"])
     distance = int(obs["distance"])
-    own_count = int(obs.get("own_super_count", 0))
-    own_super = int(obs.get("own_super", 0))
-
-    if "meter_stock_ready" in obs:
-        meter_ready = "YES" if obs["meter_stock_ready"] else "NO"
-    else:
-        meter_ready = "YES" if (own_count > 0 or own_super >= 96) else "NO"
 
     if "own_air" in obs and "opp_air" in obs:
-        own_air = "YES" if obs["own_air"] else "NO"
-        opp_air = "YES" if obs["opp_air"] else "NO"
+        own_air = bool(obs["own_air"])
+        opp_air = bool(obs["opp_air"])
     else:
         own_y = int(obs.get("own_y", 0))
         opp_y = int(obs.get("opp_y", 0))
-        oa, pa = derive_air_flags(own_y, opp_y)
-        own_air = "YES" if oa else "NO"
-        opp_air = "YES" if pa else "NO"
+        own_air, opp_air = derive_air_flags(own_y, opp_y)
 
-    return (
-        f"range={_range_band(distance, throw=throw, near=near, far=far)}; "
-        f"own_hp={_hp_band(own_h, h)}; "
-        f"opp_hp={_hp_band(opp_h, h)}; "
-        f"meter_ready={meter_ready}; "
-        f"hp_danger={'YES' if own_h < h.low else 'NO'}; "
-        f"score={_score_band(own_h, opp_h, h)}; "
-        f"own_air={own_air}; "
-        f"opp_air={opp_air}; "
-        f"timer={int(obs.get('timer', 0))}; "
-        f"wins={int(obs.get('own_wins', 0))}-{int(obs.get('opp_wins', 0))}"
+    band = _range_band(distance, throw=throw, near=near, far=far)
+    score = _score_band(own_h, opp_h, h)
+    timer = int(obs.get("timer", 0))
+    own_wins = int(obs.get("own_wins", 0))
+    opp_wins = int(obs.get("opp_wins", 0))
+
+    return " ".join(
+        [
+            f"You are at {_range_phrase(band)}.",
+            _danger_phrase(in_danger=own_h < h.low),
+            _score_phrase(score),
+            _air_phrase(subject="You are", airborne=own_air),
+            _air_phrase(subject="Your opponent is", airborne=opp_air),
+            f"{timer} seconds left on the timer.",
+            _wins_phrase(own_wins, opp_wins),
+        ]
     )

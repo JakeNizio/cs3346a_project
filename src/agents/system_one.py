@@ -20,37 +20,54 @@ DEFAULT_URL = "http://localhost:11434/v1/systemone"
 # + H13 measured-pressure instructions + H14 ``tick_throw`` sparse "bad for".
 # H15 POINTBLANK label reverted (promote n). H16 ``block`` invite reverted (n).
 # H17 ``hadouken`` attack-literacy reverted (n — skill stayed 0).
+# H18 dmg/chip append + instructions legend reverted (n — turtle/retreat collapse).
+# H19 early-``block`` order reverted (n — NEAR turtle, THROW still grab mono).
+# H20 ``st_mp`` sparse bad-for reverted (n — WR/HP drop; NEAR still jab-led).
+# H21 stronger ``tick_throw`` brake + descriptive open reverted (n — grab erase).
+# H22 descriptive + ``Good at THROW`` (H14 good/bad) reverted (n — still mono-grab).
+# H23 NL+POINTBLANK schema v3. H24 demanding instructions (scaffold).
+# H25 full-map NL-sync criteria reverted (n — short games; grab back; hadouken 0).
+# H26–H28 ``hadouken`` order bumps reverted (n — skill stayed 0 on H24 scaffold).
+# H29 MID long-range instructions clause reverted (n — hadouken still 0; st_mp/jump spillover).
+# H30 ``hadouken`` MID-only attack literacy reverted (n — skill stayed 0).
+# H31: instructions MID longer-range style (no skill names) + ``hadouken``
+# criteria distance-attack / MID-only (B2).
+# H32 Block D anti-wipeout reverted (n — FAR retreat overshoot / HP crash).
+# H33 Block E promote y: hadouken room cue + retreat anti-default-at-MID
+# + instructions prefer contesting at MID (FAR / walk_in untouched).
 SKILL_CRITERIA: dict[str, str] = {
     "walk_in": (
         "Walk forward to close distance. Good at FAR when you need to get closer."
     ),
     "retreat": (
-        "Step back to make space. Good when you need distance or are unsafe "
-        "at longer range."
+        "Step back to make space. Good when unsafe. Bad as the default answer "
+        "at MID."
     ),
     "st_mp": (
         "Short standing punch for close pressure. Good as active offense at NEAR."
     ),
     "st_mk": "Longer standing kick. Good for poking at MID.",
     "cr_lk": (
-        "Low kick. Good at THROW or NEAR against a grounded opponent when you "
-        "are safe."
+        "Low kick. Good at POINTBLANK or NEAR against a grounded opponent when "
+        "you are safe."
     ),
     "block": (
-        "Defensive guard. Good at THROW or NEAR when you expect a hit or are "
-        "in danger."
+        "Defensive guard. Good at POINTBLANK or NEAR when you expect a hit or "
+        "are in danger."
     ),
     "jump_in_jmk": (
         "Jumping overhead kick. Good from MID or FAR for overhead pressure."
     ),
-    "hadouken": "Projectile for space control. Good at MID or FAR.",
+    "hadouken": (
+        "A distance attack (hadouken). Good as offense at MID when you have room."
+    ),
     "shoryu": (
         "Rising special that hits airborne foes. Good as anti-air at NEAR or "
-        "THROW when the opponent is jumping."
+        "POINTBLANK when the opponent is jumping."
     ),
     "tick_throw": (
-        "Grab at THROW range. Good against a grounded opponent when ahead or even. "
-        "Bad when you are hurt, behind, or the opponent is jumping."
+        "Grab at POINTBLANK range. Good against a grounded opponent when ahead "
+        "or even. Bad when you are hurt, behind, or the opponent is jumping."
     ),
 }
 
@@ -70,11 +87,18 @@ def system_one_questions(skills: tuple[str, ...]) -> dict[str, Any]:
         "skill": {
             "type": "choice",
             "instructions": (
-                "You are a patient but forward fighter in a 1v1 2D game. You "
-                "close space when far, contest when close, and guard when "
-                "truly threatened — you do not give ground as a habit. Range "
-                "bands: THROW (grab distance), NEAR, MID, FAR. Pick exactly "
-                "one skill that fits the situation."
+                "Your Job: You are a fighter in a 1 versus 1 fighting game. "
+                "Given the situation text and the action list, output exactly "
+                "one action. Obey the fighting style rules below; do not invent "
+                "a different fighting style. "
+                "Fighting Style: forward pressure — close from FAR, fight at "
+                "NEAR, at MID longer-range attacks can work. Prefer contesting "
+                "at MID over repeated backdashes. Treat POINTBLANK as a mix of "
+                "grab / low / defense / anti-air as the situation warrants. "
+                "Do not spam retreat when behind. "
+                "Distance Bands: POINTBLANK (closest), NEAR, MID, FAR. "
+                "Game notes: damage on hit; jumping opponents can only be hit "
+                "by an anti-air."
             ),
             "criteria": criteria,
         }

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import time
 from collections import Counter
 from pathlib import Path
@@ -17,14 +18,24 @@ from sfiii_agent_env import MatchConfig, SFIIIEnv
 
 AgentFactory = Callable[[DecisionLog], Any]
 
+_RANGE_NL_RE = re.compile(
+    r"You are at (POINTBLANK|THROW|NEAR|MID|FAR) range"
+)
+
 
 def _band(state_text: str | None, key: str) -> str:
     if not state_text:
         return "?"
+    # v1 key=value
     prefix = f"{key}="
     for part in state_text.split("; "):
         if part.startswith(prefix):
             return part[len(prefix) :] or "?"
+    # v3 NL: "You are at POINTBLANK range (closest)." / "You are at FAR range."
+    if key == "range":
+        m = _RANGE_NL_RE.search(state_text)
+        if m:
+            return m.group(1)
     return "?"
 
 
