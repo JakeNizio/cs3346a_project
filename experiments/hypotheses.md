@@ -917,6 +917,6 @@ Pooled from improve `0–14` + confirms `15–29` / `30–44` / `45–49` (paire
 
 - promote id: **H43**
 - config_hash: **99f9572bd2c5**
-- git_commit: *(filled after freeze commit)*
+- git_commit: **875cb42** (agent text ≡ `7b1e6f8`)
 - freeze announced (date): **2026-11-26**
 - notes: Track A soft text = H43 instructions jump→AA demand + H39/H38 criteria stack (`shoryu` stays Good; no Prefer). Agent bookmark `7b1e6f8`; working tree restored to that text at freeze. Dev evidence: confirm `15–49` + pooled `0–49` in section above. **No further Track A criteria/instructions edits.** RQ2 size ladder uses this same criteria. Hold-out only with `--hold-out` on `1000–1049`.
