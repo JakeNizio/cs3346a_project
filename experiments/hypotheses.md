@@ -34,6 +34,7 @@ One change per iteration. Log every row before the next edit.
 | H11 | criteria only (`retreat`): FAR + low-health vs walk_in; not THROW/NEAR (revised 2′ — no “use block”); H6 order + H9 `cr_lk` + other H1 prose kept | 15 | 0–14 | S1 WR **0.07** (1/15) vs H9 0.33 / heur 0.20; HP mean **−113.1** (was −29.5). Mix: **retreat 382**, block 259, tick_throw 51, st_mk 13, shoryu 11, st_mp 1; **walk_in 0**. Collapse: FAR retreat 155/155; MID retreat 194/210; NEAR block 135/135. Many retreats `hp_danger=NO`. run: `results/runs/h11_system_one_0_14` | n |
 | H12 | criteria style (full map): role + “good for” only; no cross-skill referrals; no sparse “bad for”; H6 order + H1 instructions kept | 15 | 0–14 | S1 WR **0.07** (1/15) vs H9 0.33 / heur 0.20; HP mean **−41.1** (was −29.5). Mix: retreat 238, tick_throw 170, st_mp 80, walk_in 21, block 1; **0 shoryu/hadouken/cr_lk**. Collapse: THROW tick_throw 170/171; NEAR st_mp 80/80; MID retreat 129/129; FAR retreat-led 109/130. run: `results/runs/h12_system_one_0_14` | y (scaffold) |
 | H13 | instructions only: measured-pressure personality (option A); H12 criteria map + H6 order kept | 15 | 0–14 | S1 WR **0.20** (3/15) vs H12 0.07 / H9 0.33 / heur 0.20; HP mean **−19.2** (H12 −41.1; H9 −29.5; heur −17.2). Mix: tick_throw 229, walk_in 114, retreat 81, st_mp 80; **block/shoryu/hadouken 0**. Retreat cut; FAR walk_in 85/85; THROW still 100% tick_throw; NEAR 100% st_mp; MID retreat-led. run: `results/runs/h13_system_one_0_14` | y |
+| H14 | criteria only (`tick_throw`): sparse “bad for” when hurt/behind/jumping; H12 map + H13 instructions + H6 order kept | 15 | 0–14 | S1 WR **0.27** (4/15) vs H13 0.20 / heur 0.20; HP mean **−9.6** (H13 −19.2; heur −17.2). Mix: tick_throw 168, walk_in 108, st_mp 101, retreat 53; **still 0 block/shoryu/hadouken**. THROW still 100% tick_throw (168/168) but grab volume 229→168; danger grabs cut (~109→49). Seed 14 grab-zombie flipped −7→+46. run: `results/runs/h14_system_one_0_14` | y |
 
 **Promote:** `y` = keep as working baseline for later hyps. That can be an **outcome** keep (WR/HP lift, e.g. H1) or a **scaffold** keep (mix/mechanism worth building on even if WR/HP regressed — mark `y (scaffold)` in the table and spell out why in notes). Fill freeze record below only when announcing Track A freeze for US9 (not for intermediate keeps).
 
@@ -264,6 +265,25 @@ git show <promote-sha>:src/agents/system_one.py
   5. Do **not** change order in the same lock as a criteria/instructions edit.
 - **Caveats:** N=15 noise; WR still below H9 (0.33); band collapses remain; **do not freeze** (not ≥+5pp vs heur; mix not healthy enough for hold-out claim). Paper path still needs defense/special literacy and a cleaner mix before US9.
 - **Refs:** `config_hash=f8a153056ebb`, eval `git_commit=1f17df9` (working-tree instructions; uncommitted at run). Run dump: `results/runs/h13_system_one_0_14`.
+
+### H14
+- **Promote:** y (working baseline — **not** US9 freeze). Keep H12 map + H13 instructions + H6 order + **H14 `tick_throw` sparse bad-for**.
+- **Background / design intent:**
+  - Target weakness: H13 THROW grab zombie (227/227 `tick_throw`; ~half under `hp_danger=YES`; also BEHIND / `opp_air`; seed 14 = 69 grabs).
+  - Lever = one `SKILL_CRITERIA["tick_throw"]` rewrite only (instructions / other criteria / order untouched).
+  - Locked wording = candidate 1 (good-for kept + sparse bad-for): *“Grab at THROW range. Good against a grounded opponent when ahead or even. Bad when you are hurt, behind, or the opponent is jumping.”*
+  - H9-length; expect over-suppress risk (H9 `cr_lk`, H11 `retreat`). Rejected for this lock: gentler good-for-only narrow (cand 2); `block` restore (cand 3 — better after grab softens).
+- **Outcome:** WR 0.20→0.27 (+7pp vs heur on this band); HP **−19.2→−9.6** (best S1 HP so far; beats heur −17.2). Grab count 229→168; among remaining grabs, `hp_danger=YES` contexts roughly halved. Seed 14 flipped loss→win; seeds 9/10 also flipped to wins (seed 3 win→loss). **THROW band still 100% `tick_throw`** when entered — no `block`/`shoryu`/`cr_lk` spillover. Defense/specials still zero. MID less retreat-heavy (53/98 vs H13 81/112).
+- **Why promote:** Clear HP lift + small WR edge vs H13/heuristic without H11-style erase. Sparse bad-for on grab is a real lever (volume + danger-context cut). Keep as baseline to layer defense / THROW mix open next. Mechanism is **partial** (fewer/safer grabs, not a healthy THROW split).
+- **Why not freeze:** N=15; THROW collapse intact; toolkit still empty; WR only +7pp vs heur with Wilson CI overlapping; mix not hold-out-ready. H9 still higher WR (0.33) with living defense — different character.
+- **Follow-up (do not lose):**
+  1. Next preferred: soft **`block`** restore (cand 3 family) or sparse bad-for / good-for nudge on defense/`shoryu` now that grab volume is down — one skill; watch whether THROW can open without grab erase.
+  2. If THROW stays mono-grab: stronger `tick_throw` brake or instructions-only “guard when threatened” amplify — **not** same lock as criteria.
+  3. Optional: MID `retreat` bad-for if approach stays healthy.
+  4. Bookmark commit (agent text + this log); not freeze.
+  5. Do **not** change order in the same lock as a criteria/instructions edit.
+- **Caveats:** N=15 noise; do **not** freeze. Confirms sparse bad-for on `tick_throw` can improve HP/WR without deleting grab — does **not** claim THROW mix is solved.
+- **Refs:** `config_hash=f8a153056ebb`, eval `git_commit=20c975c` (working-tree criteria; uncommitted at run). Run dump: `results/runs/h14_system_one_0_14`.
 
 ### Freeze / promotion record (US8b → US9)
 

@@ -16,9 +16,8 @@ DEFAULT_URL = "http://localhost:11434/v1/systemone"
 # Soft criteria seeded from the heuristic decision surface (plan §4).
 # Track A always exposes the full V (no agent-side filters).
 # Declaration order is the presentation order for ``system_one_questions``
-# (criteria-order lever). Working baseline = H12 scaffold criteria (role +
-# "good for"; H6 order) + H13 measured-pressure instructions. Sparse "bad
-# for" deferred.
+# (criteria-order lever). Working baseline = H12 role+good-for map (H6 order)
+# + H13 measured-pressure instructions + H14 ``tick_throw`` sparse "bad for".
 SKILL_CRITERIA: dict[str, str] = {
     "walk_in": (
         "Walk forward to close distance. Good at FAR when you need to get closer."
@@ -48,7 +47,8 @@ SKILL_CRITERIA: dict[str, str] = {
         "THROW when the opponent is jumping."
     ),
     "tick_throw": (
-        "Grab at THROW range. Good against a grounded opponent when ahead or even."
+        "Grab at THROW range. Good against a grounded opponent when ahead or even. "
+        "Bad when you are hurt, behind, or the opponent is jumping."
     ),
 }
 
