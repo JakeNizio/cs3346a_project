@@ -23,6 +23,7 @@ One change per iteration. Log every row before the next edit.
 | H0 | baseline (no criteria edit): heuristic vs tev1:0.8b on fixed band | 15 | 0–14 | heur WR 0.20 (3/15), HP mean −17.2; S1 WR 0.00 (0/15), HP mean −59.8; S1 mix: cr_lk 97, walk_in 80, tick_throw 64, block 29, shoryu 3 (no hadouken/st_mp/st_mk/retreat/jump_in). runs: `results/runs/h0_heuristic_0_14`, `h0_system_one_0_14` | n |
 | H1 | instructions only: 1v1 2D fighter framing + plain range-band glossary; drop Ken/SFIII/poke slang (criteria unchanged) | 15 | 0–14 | S1 WR 0.20 (3/15) vs H0 0.00 / heur 0.20; HP mean −29.9 (was −59.8). Mix shifted to block 289, walk_in 133, tick_throw 85, retreat 49, shoryu 42, cr_lk 9, st_mk 1 (still 0 hadouken). run: `results/runs/h1_system_one_0_14` | y |
 | H2 | criteria only (`st_mp`): plain NEAR pressure wording (prefer active offense over endless block; leave room for defense; avoid alone at THROW) — no if-then flags | 15 | 0–14 | S1 WR 0.33 (5/15) vs H1 0.20 / heur 0.20; HP mean −43.3 (was −29.9). Mix: block 281, walk_in 123, tick_throw 112, st_mk 35, shoryu 23, cr_lk 17, retreat 11; **still 0 st_mp / 0 hadouken**. NEAR still ~all block. run: `results/runs/h2_system_one_0_14` | n |
+| H3 | criteria only (`block`): situational defense (expect hit / pressure / behind) — not default just because close; leave room for attacks when unthreatened | 15 | 0–14 | S1 WR 0.07 (1/15) vs H1 0.20 / heur 0.20; HP mean −51.3 (was −29.9). Mix: block 231, retreat 96, shoryu 45, cr_lk 43, tick_throw 33, walk_in 15; **still 0 st_mp / 0 hadouken**. NEAR n collapsed (33; block 21 / shoryu 12); MID block 106/114; FAR retreat collapse 96/111. run: `results/runs/h3_system_one_0_14` | n |
 
 **Promote:** `y` = keep as working baseline for later hyps. Fill freeze record below only when announcing Track A freeze for US9 (not for intermediate keeps).
 
@@ -65,6 +66,23 @@ git show <promote-sha>:src/agents/system_one.py
 - **Follow-up (do not lose):** **Retry this exact `st_mp` string after a `block`-criteria-only hyp** that actually opens NEAR. Hypothesis: soft `st_mp` text is invisible under block monoculture but may help (and the WR lift may reappear more cleanly) once defense is less sticky. Sequence: H1 → block-alone → re-apply H2 `st_mp` as its own row.
 - **Caveats:** N=15 noise; do **not** freeze (mix still collapsed; HP not a clear lift).
 - **Refs:** `config_hash=f8a153056ebb`, eval `git_commit=2643c616` (working-tree criteria; uncommitted at run).
+
+### H3
+- **Promote:** n (reverted `block` to H1 text — working baseline stays H1).
+- **Background / design intent:**
+  - Target weakness: NEAR/MID block monoculture (H1: NEAR block 108/110; H2 showed `st_mp`-alone cannot open NEAR).
+  - Lever = one `SKILL_CRITERIA["block"]` rewrite only (instructions / other criteria untouched).
+  - Soft literacy: defense when expecting a hit / under pressure / behind — not the default just for being close; leave room for attacks when unthreatened. No if-then flags.
+  - Locked wording: *“Defensive hold when you expect to get hit — often at THROW or NEAR under pressure or when behind. Situational, not the default just because you are close; leave room for attacks when you are not threatened.”*
+- **Outcome:** WR/HP both worse vs H1. Block count fell (289→231) but **not** into `st_mp` (still 0). Spillover: more `cr_lk` at THROW, more `shoryu`, and a **FAR retreat collapse** (walk_in 133→15; retreat 49→96) — approach broke, so NEAR sample shrank (110→33) instead of becoming poke-rich. MID still ~all block (106/114). Many blocks still under `hp_danger=NO`.
+- **Why not promote:** Mechanism miss on intended NEAR open + collateral FAR retreat spam + worse WR/HP. Do not keep as baseline.
+- **Next run (H4 plan):** criteria-order only — keep H1 wording; reorder `SKILL_CRITERIA` so `st_mp` / `st_mk` / `cr_lk` (and preferably other offense) appear **before** `block`. No prose edits. Goal: test presentation-order bias on `tev1:0.8b` without re-triggering H3’s FAR-retreat spillover.
+- **Follow-up (do not lose):**
+  1. That reorder hyp (above) — first thing on next `/us8b-improve` lock.
+  2. Prior H2 note still stands: retry exact H2 `st_mp` string only after a hyp that actually opens NEAR (order trial may or may not count).
+  3. If rewriting `block` again: avoid “when behind” as a broad invite — H3 blocked heavily on `score=BEHIND` even with `hp_danger=NO`; also watch FAR/`retreat` coupling when defense text softens.
+- **Caveats:** N=15 noise; do **not** freeze.
+- **Refs:** `config_hash=f8a153056ebb`, eval `git_commit=4859e5ec` (working-tree criteria; uncommitted at run).
 
 ### Freeze / promotion record (US8b → US9)
 
