@@ -55,4 +55,4 @@ else:                                           # NEAR
 
 ## Freeze rule
 
-Do not edit this table after Track A freeze (US8→US9). Tune only on **dev seeds** `0–49` before freeze.
+Do not edit this table after Track A freeze (US8b→US9). Tune only on **dev seeds** `0–49` before freeze.

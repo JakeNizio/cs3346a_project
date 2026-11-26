@@ -7,12 +7,13 @@ Eval CLI: `uv run python scripts/run_eval.py --track A --env proxy --config conf
 1. **Unit/smoke:** proxy reset/step deterministic; heuristic one stage; System One one stage with Ollama  
 2. **Sanity N=5** proxy: heuristic + tev1:0.8b (dev seeds) — plumbing only  
 3. **Proxy fight-shaped recalibration** — **Done 2026-11-22** (after US6): ~40% hit/chip; heuristic WR 0.420 on `0–49`; ~11.5 decisions/round. Docs: `PROXY_PHYSICS.md` + `notes/proxy_us4_dev_check.md`. No further physics edits after Track A freeze.  
-4. **Dev ladder** (seeds 0–49, N≤15): iterate plain System One per scientific loop  
-5. **Freeze** Track A configs (`configs/track_a.toml` + commit) — **no further proxy physics edits**  
-6. **Hold-out Track A proxy** N≥50 seeds `1000–1049`: heuristic → tev1:0.8b → tev1 → nimble (unload between models)  
-7. **MAME mirror** same configs; target N≥20 per key challenger (document if less)  
-8. **Replay fixtures** from one frozen proxy heuristic (or decisions) run for TAs  
-9. **Track B** vs Track A S1 on same `V` — separate table + Wilson CIs  
-10. **Figures** from `results/` only after hold-out  
+4. **US8a — Repo prep:** `experiments/hypotheses.md` template + hold-out seed guard in improve mode  
+5. **US8b — Dev ladder** (seeds 0–49, N≤15): iterate plain System One per scientific loop  
+6. **Freeze** Track A configs (`configs/track_a.toml` + commit) — **no further proxy physics edits**  
+7. **Hold-out Track A proxy** N≥50 seeds `1000–1049`: heuristic → tev1:0.8b → tev1 → nimble (unload between models)  
+8. **MAME mirror** same configs; target N≥20 per key challenger (document if less)  
+9. **Replay fixtures** from one frozen proxy heuristic (or decisions) run for TAs  
+10. **Track B** vs Track A S1 on same `V` — separate table + Wilson CIs  
+11. **Figures** from `results/` only after hold-out  
 
-Hypotheses log (US8): `experiments/hypotheses.md` (create when improve loop starts).
+Hypotheses log (US8a creates; US8b fills): `experiments/hypotheses.md`.

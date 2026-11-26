@@ -16,9 +16,9 @@ Instructor sign-off: proxy is the graded path; MAME OK for author/video; DIAMBRA
 
 - Do **not** resurrect craft agents (`atomic_macro`, `macro_micro`, `memory`) into graded runtime. Lessons → [`PRIOR_LEARNINGS.md`](PRIOR_LEARNINGS.md) text only.
 - Do **not** commit `roms/`, `*.zip`, or Capcom ROM into images.
-- Do **not** edit hold-out seeds / frozen configs after freeze (US8→US9).
+- Do **not** edit hold-out seeds / frozen configs after freeze (US8b→US9).
 - Shared `V` for all scored P1s — no secret extras for Track B.
-- One hypothesis change per improve iteration (US8).
+- One hypothesis change per improve iteration (US8b).
 - Prefer highest-priority story whose deps are **Done**.
 
 ## Doc map (read what you need)
@@ -42,8 +42,8 @@ Instructor sign-off: proxy is the graded path; MAME OK for author/video; DIAMBRA
 
 1. Meet every AC checkbox in `PROJECT_MANAGEMENT.md`.
 2. Mark the story **Done**, check boxes, add a one-line note + date.
-3. Do not start scored hold-out (US9) before US8 freeze.
+3. Do not start scored hold-out (US9) before US8b freeze.
 
 ## First slice order (from plan)
 
-US1 → US3 → US2 → US4 → US5 → US6 → US7 (done 2026-11-22); fight-shaped proxy recal done same day. Next: US8. US4b can run in parallel anytime after US1.
+US1 → US3 → US2 → US4 → US5 → US6 → US7 (done 2026-11-22); fight-shaped proxy recal done same day. Next: US8a (repo prep) → US8b (hands-on improve). US4b can run in parallel anytime after US1.

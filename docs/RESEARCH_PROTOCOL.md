@@ -1,14 +1,15 @@
 # Research protocol
 
-**Status:** US6 eval harness live (2026-11-22); improve loop / freeze in US8.  
-Full rules: [`RESEARCH_PLAN.md`](RESEARCH_PLAN.md) §4–§5. CLI: `scripts/run_eval.py`.
+**Status:** US6 eval harness live (2026-11-22); US8a = repo prep; US8b = hands-on improve / freeze.  
+Full rules: [`RESEARCH_PLAN.md`](RESEARCH_PLAN.md) §4–§5. CLI: `scripts/run_eval.py`. Stories: [`../PROJECT_MANAGEMENT.md`](../PROJECT_MANAGEMENT.md).
 
 ## Loop
 
 ```text
 US6 eval harness
   → proxy fight-shaped physics recalibration (done 2026-11-22)
-  → seed v0 from heuristic bands → dev seeds 0–49 (N≤15)
+  → US8a: hypotheses.md + hold-out seed guard + protocol pointers
+  → US8b: seed v0 from heuristic bands → dev seeds 0–49 (N≤15)
   → one hypothesis change → gate vs heuristic
   → freeze (config hash + commit) → hold-out 1000–1049 (N≥50)
   → write table once

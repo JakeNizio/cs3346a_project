@@ -4,7 +4,7 @@
 **Plan copy:** [`docs/RESEARCH_PLAN.md`](docs/RESEARCH_PLAN.md)  
 **Agent briefing:** [`docs/AGENT_CONTEXT.md`](docs/AGENT_CONTEXT.md)  
 **Deadline:** Dec 7 (firm Dec 9)  
-**Last updated:** 2026-11-22 (US7 replay fixtures)
+**Last updated:** 2026-11-26 (US8 → US8a prep / US8b improve)
 
 Agents: pick the highest-priority story whose dependencies are **Done**. Update this file when a story’s status or AC checkboxes change.
 
@@ -33,13 +33,14 @@ Agents: pick the highest-priority story whose dependencies are **Done**. Update 
 | US5 | Locked shared `V` + Track A agents | P1 | **Done** | US3, US4 |
 | US6 | Eval harness, metrics, test sequence CLI | P1 | **Done** | US4, US5 |
 | US7 | Replay + TA fixtures | P1 | **Done** | US6 |
-| US8 | Scientific improve loop (dev only) | P2 | Todo | US6 |
-| US9 | Scored Track A hold-out | P2 | Todo | US6, US7, US8 |
+| US8a | Improve-loop repo prep | P2 | Todo | US6 |
+| US8b | Hands-on System One improve (dev only) | P2 | Todo | US8a |
+| US9 | Scored Track A hold-out | P2 | Todo | US6, US7, US8b |
 | US10 | Track B staged-skills ablation | P2 | Todo | US6 (prefer after US9) |
 | US11 | IEEE report | P3 | Todo | US9 (+ US10 if claiming ablation) |
 | US12 | Video + submit package | P3 | Todo | US11 |
 
-**Next up:** US8 (scientific improve loop) — deps US6 Done; US7 fixtures ready. US4b bib can still run in parallel.
+**Next up:** US8a (repo prep) — deps US6 Done; then US8b hands-on improve. US4b bib can still run in parallel.
 
 **Cut order if behind:** Track C → shorter Track B N → MAME N reduction (keep proxy ≥50 Track A) → never cut US4–US7 or Track A hold-out.
 
@@ -124,7 +125,7 @@ Agents: pick the highest-priority story whose dependencies are **Done**. Update 
 
 ### US4b — Related work starter → bibliography
 
-**Priority:** P1 (parallel with US4–US8) · **Deps:** US1 · **Status:** Todo
+**Priority:** P1 (parallel with US4–US8b) · **Deps:** US1 · **Status:** Todo
 
 **Story:** As a student, I have a citation base so Background is not written last.
 
@@ -170,7 +171,7 @@ Agents: pick the highest-priority story whose dependencies are **Done**. Update 
 
 **Notes:** `scripts/run_eval.py` + `eval.proxy_trial` / §5 aggregate (Wilson, HP margin CI, latency median/IQR, specials, intent_counts, config_hash, git_commit); refuses missing seeds/n, track↔config mismatch, craft agents, Track B execute until US10; `--dry-run` plan only (2026-11-22).
 
-**After US6 (before US8):** operator-scheduled **proxy fight-shaped recalibration** — **Done 2026-11-22** (~40% hit/chip; heuristic WR 0.420 on `0–49`; ~11.5 decisions/round). See `docs/PROXY_PHYSICS.md` and `notes/proxy_us4_dev_check.md`.
+**After US6 (before US8a/b):** operator-scheduled **proxy fight-shaped recalibration** — **Done 2026-11-22** (~40% hit/chip; heuristic WR 0.420 on `0–49`; ~11.5 decisions/round). See `docs/PROXY_PHYSICS.md` and `notes/proxy_us4_dev_check.md`.
 
 ---
 
@@ -193,24 +194,44 @@ Agents: pick the highest-priority story whose dependencies are **Done**. Update 
 
 ## P2 — Improve then score
 
-### US8 — Scientific improve loop (dev only)
+### US8a — Improve-loop repo prep
 
 **Priority:** P2 · **Deps:** US6 · **Status:** Todo
+
+**Story:** As a researcher, the repo is ready for a scientific improve loop before I touch System One criteria.
+
+**Acceptance criteria:**
+
+- [ ] `experiments/hypotheses.md` template (id, change, N, seeds, result, promote y/n) + allowed-change note (soft criteria / order / versioned compact_state labels only — not `V`, physics, heuristic, Track B menus)
+- [ ] Dev seeds fixed `0–49`; `run_eval.py` warns or refuses when hold-out seeds (`1000–1049`) are used in improve/dev mode unless an explicit hold-out flag is set
+- [ ] `experiments/PROTOCOL.md` + `docs/RESEARCH_PROTOCOL.md` point at the hyp log and US8a→US8b split
+- [ ] Stale setup note: `notes/system_one_local_setup.md` points at live `src/agents/system_one.py` / locked `V` (old intent-menu example marked non-graded)
+
+**Notes:** Prep only — no criteria promotion, no freeze.
+
+---
+
+### US8b — Hands-on System One improve (dev only)
+
+**Priority:** P2 · **Deps:** US8a · **Status:** Todo
 
 **Story:** As a researcher, I improve plain System One with hypotheses and small N, without contaminating hold-out.
 
 **Acceptance criteria:**
 
-- [ ] `experiments/hypotheses.md` template (id, change, N, seeds, result)
-- [ ] Dev seeds fixed `0–49`; scripts default warn if hold-out seeds used in improve mode
-- [ ] Promotion recorded with config hash before any hold-out
-- [ ] No staged-skills / menu edits credited as Track A improve
+- [ ] Baseline logged (heuristic + `tev1:0.8b` plumbing / small-N on seeds `0–49`) in `experiments/hypotheses.md`
+- [ ] Each improve iteration = one allowed Track A change; N≤15 on `0–49`; row recorded (result + promote y/n)
+- [ ] Promotion recorded with config hash (+ git commit) before any hold-out
+- [ ] No staged-skills / menu / physics / heuristic edits credited as Track A improve
+- [ ] Freeze announced when promoting to US9 (no further Track A criteria edits after freeze)
+
+**Notes:** Soft criteria in `SKILL_CRITERIA` / question instructions are the primary lever. Size ladder uses the same frozen criteria.
 
 ---
 
 ### US9 — Scored Track A hold-out
 
-**Priority:** P2 · **Deps:** US6, US7, US8 (freeze done) · **Status:** Todo
+**Priority:** P2 · **Deps:** US6, US7, US8b (freeze done) · **Status:** Todo
 
 **Story:** As a researcher, I obtain the paper’s main table under locked settings.
 
@@ -280,7 +301,8 @@ Agents: pick the highest-priority story whose dependencies are **Done**. Update 
 | --- | --- |
 | Nov 19–21 | US1–US3 |
 | Nov 22–25 | US4–US7 (+ US4b bib in parallel) |
-| Nov 26–28 | US8 |
+| Nov 26 | US8a |
+| Nov 26–28 | US8b |
 | Nov 28–Dec 1 | US9 |
 | Dec 1–3 | US10 |
 | Dec 4–6 | US11 |

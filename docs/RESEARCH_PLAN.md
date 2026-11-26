@@ -26,8 +26,11 @@ todos:
   - id: US7
     content: "US7: Decision-log replay + TA fixtures"
     status: pending
-  - id: US8
-    content: "US8: Scientific improve loop (dev seeds only)"
+  - id: US8a
+    content: "US8a: Improve-loop repo prep (hypotheses.md + hold-out guard)"
+    status: pending
+  - id: US8b
+    content: "US8b: Hands-on System One improve (dev seeds only) + freeze"
     status: pending
   - id: US9
     content: "US9: Scored Track A hold-out (≥50) proxy + MAME mirror"
@@ -659,7 +662,7 @@ Dependencies flow downward. Agents should pick the highest priority story whose 
 - [ ] Same seed → same trajectory hash for heuristic P1
 
 #### US4b — Related work starter → bibliography
-**Priority:** P1 (parallel with US4–US8)  
+**Priority:** P1 (parallel with US4–US8b)  
 **Deps:** US1  
 **Story:** As a student, I have a citation base so Background is not written last.  
 **AC:**
@@ -702,19 +705,29 @@ Dependencies flow downward. Agents should pick the highest priority story whose 
 
 ### P2 — Improve then score
 
-#### US8 — Scientific improve loop (dev only)
+#### US8a — Improve-loop repo prep
 **Priority:** P2  
 **Deps:** US6  
+**Story:** As a researcher, the repo is ready for a scientific improve loop before I touch System One criteria.  
+**AC:**
+- [ ] `experiments/hypotheses.md` template (id, change, N, seeds, result, promote y/n) + allowed-change note
+- [ ] Dev seeds fixed `0–49`; scripts warn/refuse hold-out seeds in improve mode unless explicit hold-out flag
+- [ ] PROTOCOL docs point at hyp log and US8a→US8b split
+- [ ] Stale setup note points at live `system_one.py` / locked `V`
+
+#### US8b — Hands-on System One improve (dev only)
+**Priority:** P2  
+**Deps:** US8a  
 **Story:** As a researcher, I improve plain System One with hypotheses and small N, without contaminating hold-out.  
 **AC:**
-- [ ] `experiments/hypotheses.md` template (id, change, N, seeds, result)
-- [ ] Dev seeds fixed `0–49`; scripts default warn if hold-out seeds used in improve mode
-- [ ] Promotion recorded with config hash before any hold-out
-- [ ] No staged-skills / menu edits credited as Track A improve
+- [ ] Baseline logged; each iteration = one allowed Track A change; N≤15 on `0–49`
+- [ ] Promotion recorded with config hash (+ commit) before any hold-out
+- [ ] No staged-skills / menu / physics / heuristic edits credited as Track A improve
+- [ ] Freeze announced when promoting to US9
 
 #### US9 — Scored Track A hold-out
 **Priority:** P2  
-**Deps:** US6, US7, US8 (freeze done)  
+**Deps:** US6, US7, US8b (freeze done)  
 **Story:** As a researcher, I obtain the paper’s main table under locked settings.  
 **AC:**
 - [ ] ≥50 stages per challenger on proxy hold-out seeds `1000–1049`
@@ -794,7 +807,8 @@ Also cite: proposal-era Gymnasium/ALE-style “locked eval” norms briefly; Foo
 | --- | --- |
 | Nov 19–21 | US1–US3 |
 | Nov 22–25 | US4–US7 (+ US4b bib in parallel) |
-| Nov 26–28 | US8 |
+| Nov 26 | US8a |
+| Nov 26–28 | US8b |
 | Nov 28–Dec 1 | US9 |
 | Dec 1–3 | US10 |
 | Dec 4–6 | US11 |
@@ -811,4 +825,4 @@ Also cite: proposal-era Gymnasium/ALE-style “locked eval” norms briefly; Foo
 3. US2 compose profiles  
 4. US4 ProxyEnv + P2  
 
-No scored claims and no Tuning loops until US8 freeze → US9.
+No scored claims and no Tuning loops until US8b freeze → US9.

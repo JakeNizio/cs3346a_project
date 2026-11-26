@@ -17,13 +17,13 @@ alwaysApply: true
 - No Capcom ROM in git or image layers (`roms/`, `*.zip` stay local).
 - Shared skill vocab `V` for all scored P1s — Track B is interface-only.
 - Proxy is the graded env; MAME is author/video; DIAMBRA is not required.
-- After Track A freeze: no hold-out edits; one hypothesis change per US8 iteration.
+- After Track A freeze: no hold-out edits; one hypothesis change per US8b iteration.
 
 ## When finishing a story
 
 - Meet every AC in `PROJECT_MANAGEMENT.md`.
 - Mark status **Done**, check boxes, add a one-line note + date.
-- Do not start US9 hold-out before US8 freeze.
+- Do not start US9 hold-out before US8b freeze.
 
 ## Prefer
 

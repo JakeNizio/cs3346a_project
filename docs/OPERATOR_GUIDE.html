@@ -485,12 +485,13 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
           <tr class="done"><td>US5</td><td>Done</td><td>Heuristic + System One emit skills ∈ <code>V</code>; decision JSONL; hold-gated calls</td></tr>
           <tr><td>US6</td><td>Done</td><td>Eval harness + metrics CLI (2026-11-22)</td></tr>
           <tr class="done"><td>US7</td><td>Done</td><td>Replay fixtures Path B (2026-11-22)</td></tr>
-          <tr class="next"><td>US8</td><td>Next</td><td>Scientific improve loop (dev seeds only)</td></tr>
+          <tr class="next"><td>US8a</td><td>Next</td><td>Improve-loop repo prep (hypotheses.md + hold-out guard)</td></tr>
+          <tr><td>US8b</td><td>Todo</td><td>Hands-on System One improve (dev seeds) + freeze</td></tr>
           <tr><td>US4b</td><td>Parallel</td><td>Read 2–3 seeds in <code>report/references/starter.md</code>; keep adding IEEE refs</td></tr>
         </tbody>
       </table>
       <div class="callout ok">
-        <p class="label">US7 closed — next US8</p>
+        <p class="label">US7 closed — next US8a then US8b</p>
         <p>
           Path B: <code>scripts/replay_decisions.py</code> + <code>experiments/fixtures/proxy_heuristic_seeds_0_1</code> (no Ollama).
           Outcome metrics exact; latency ignored — see <code>docs/REPRODUCIBILITY.md</code>.
@@ -540,13 +541,13 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
             <li class="done">Read <code>docs/P2_POLICY.md</code> / <code>PROXY_PHYSICS.md</code> — freeze numbers only on <em>dev</em> seeds</li>
             <li class="done">After US5: watch one System One stage; confirm decision JSONL exists</li>
             <li class="done">After US6: run <code>--dry-run</code>, then a tiny N=2 plumbing eval</li>
-            <li class="done">After US6: <strong>fight-shaped proxy recal</strong> (softer damage / more decisions per round; re-check heuristic WR on dev seeds) — before US8</li>
+            <li class="done">After US6: <strong>fight-shaped proxy recal</strong> (softer damage / more decisions per round; re-check heuristic WR on dev seeds) — before US8a</li>
             <li class="done">After US7: run replay path on a weak-machine mental model (no Ollama)</li>
             <li>Keep adding IEEE refs until ≥8 real ones</li>
           </ul>
           <div class="callout stop">
             <p class="label">Hard stop</p>
-            <p>No “improve until Ken looks good.” Physics recal already done once after US6; prompt improve only starts at US8 with hypotheses.md. No further physics edits after Track A freeze.</p>
+            <p>No “improve until Ken looks good.” Physics recal already done once after US6; prompt improve only starts at US8b after US8a prep. No further physics edits after Track A freeze.</p>
           </div>
         </div>
       </div>
@@ -554,12 +555,13 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
       <div class="phase">
         <header>
           <h3>Phase C — Improve then freeze</h3>
-          <span class="when">Nov 26–28 · US8</span>
+          <span class="when">Nov 26–28 · US8a → US8b</span>
         </header>
         <div class="body">
           <h4>You do</h4>
           <ul class="checks">
-            <li>For each candidate: one hypothesis only; N≤15; seeds 0–49</li>
+            <li>US8a first: hypotheses template + hold-out seed guard — no criteria edits yet</li>
+            <li>US8b: for each candidate, one hypothesis only; N≤15; seeds 0–49</li>
             <li>You record promote/no-promote — Cursor must not silently promote</li>
             <li>When promoting: note config hash + git commit; say the word <strong>freeze</strong> in chat and in PM</li>
             <li>Larger models get the <em>same</em> criteria (RQ2 fairness)</li>
@@ -759,7 +761,19 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
       </div>
 
       <div class="phase">
-        <header><h3>US8 — Scientific improve</h3><span class="when">Nov 26–28</span></header>
+        <header><h3>US8a — Repo prep</h3><span class="when">Nov 26</span></header>
+        <div class="body">
+          <h4>Operator protocol</h4>
+          <ul class="checks">
+            <li>Create <code>experiments/hypotheses.md</code> template (allowed changes only)</li>
+            <li>Confirm improve mode warns/refuses hold-out seeds <code>1000–1049</code></li>
+            <li>Do not edit System One criteria in this story</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="phase">
+        <header><h3>US8b — Hands-on improve</h3><span class="when">Nov 26–28</span></header>
         <div class="body">
           <h4>Operator protocol</h4>
           <ul class="checks">
