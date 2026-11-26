@@ -30,6 +30,10 @@ One change per iteration. Log every row before the next edit.
 | H7 | criteria only (`st_mp`): soft close-pressure / anti-spam wording (original B — less if-then); H6 order + other H1 prose kept | 15 | 0–14 | S1 WR 0.00 (0/15) vs H6 0.00 / H1 0.20; HP −67.3 (was −60.8). Mix: cr_lk 109, block 53, tick_throw 35, st_mp 31, walk_in 25, shoryu 11. **st_mp NEAR 22→0; MID-only 31/31.** NEAR became block 21 / cr_lk 16. run: `results/runs/h7_system_one_0_14` | n |
 | H8 | criteria only (`st_mp`): H2 NEAR re-anchor wording; H6 order + other H1 prose kept | 15 | 0–14 | S1 WR 0.00 (0/15) vs H6 0.00 / H1 0.20; HP −61.9 (≈ H6 −60.8). Mix: block 271, st_mp 85, tick_throw 47, cr_lk 41, shoryu 24, walk_in 20. **NEAR st_mp held 21** (vs H7 erase) but MID still 56; NEAR block-heavy 61/82; FAR approach thinned (walk_in 20, retreat 0). run: `results/runs/h8_system_one_0_14` | n |
 | H9 | criteria only (`cr_lk`): plain soft “on the ground / safe; not jumping / need defend” (option C); H6 order + other H1 prose kept | 15 | 0–14 | S1 WR **0.33** (5/15) vs H6 0.00 / H1 0.20 / heur 0.20; HP mean **−29.5** (was H6 −60.8; ≈ H1 −29.9). Mix: block 162, walk_in 80, st_mp 72, shoryu 58, tick_throw 44, retreat 18; **cr_lk 41→0**. THROW gained block 46 (was 0); FAR walk_in-led 80/18; NEAR st_mp thinned 22→10. No ≥85% collapse. run: `results/runs/h9_system_one_0_14` | y |
+| H10 | criteria only (`hadouken`): plain H9-style MID/FAR space + not THROW/NEAR (option A); H6 order + H9 `cr_lk` + other H1 prose kept | 15 | 0–14 | S1 WR 0.40 (6/15) vs H9 0.33 / heur 0.20; HP mean −26.5 (was −29.5). Mix: block 204, walk_in 100, st_mp 79, shoryu 64, tick_throw 39, retreat 11; **still 0 hadouken**. NEAR block collapse 46/54 (85%); FAR walk_in 100/111 (90%). run: `results/runs/h10_system_one_0_14` | n |
+| H11 | criteria only (`retreat`): FAR + low-health vs walk_in; not THROW/NEAR (revised 2′ — no “use block”); H6 order + H9 `cr_lk` + other H1 prose kept | 15 | 0–14 | S1 WR **0.07** (1/15) vs H9 0.33 / heur 0.20; HP mean **−113.1** (was −29.5). Mix: **retreat 382**, block 259, tick_throw 51, st_mk 13, shoryu 11, st_mp 1; **walk_in 0**. Collapse: FAR retreat 155/155; MID retreat 194/210; NEAR block 135/135. Many retreats `hp_danger=NO`. run: `results/runs/h11_system_one_0_14` | n |
+| H12 | criteria style (full map): role + “good for” only; no cross-skill referrals; no sparse “bad for”; H6 order + H1 instructions kept | 15 | 0–14 | S1 WR **0.07** (1/15) vs H9 0.33 / heur 0.20; HP mean **−41.1** (was −29.5). Mix: retreat 238, tick_throw 170, st_mp 80, walk_in 21, block 1; **0 shoryu/hadouken/cr_lk**. Collapse: THROW tick_throw 170/171; NEAR st_mp 80/80; MID retreat 129/129; FAR retreat-led 109/130. run: `results/runs/h12_system_one_0_14` | y (scaffold) |
+| H13 | instructions only: measured-pressure personality (option A); H12 criteria map + H6 order kept | 15 | 0–14 | S1 WR **0.20** (3/15) vs H12 0.07 / H9 0.33 / heur 0.20; HP mean **−19.2** (H12 −41.1; H9 −29.5; heur −17.2). Mix: tick_throw 229, walk_in 114, retreat 81, st_mp 80; **block/shoryu/hadouken 0**. Retreat cut; FAR walk_in 85/85; THROW still 100% tick_throw; NEAR 100% st_mp; MID retreat-led. run: `results/runs/h13_system_one_0_14` | y |
 
 **Promote:** `y` = keep as working baseline for later hyps. That can be an **outcome** keep (WR/HP lift, e.g. H1) or a **scaffold** keep (mix/mechanism worth building on even if WR/HP regressed — mark `y (scaffold)` in the table and spell out why in notes). Fill freeze record below only when announcing Track A freeze for US9 (not for intermediate keeps).
 
@@ -188,6 +192,78 @@ git show <promote-sha>:src/agents/system_one.py
   4. Bookmark commit recommended (agent text + this log); not freeze.
 - **Caveats:** N=15 noise; do **not** freeze. Confirms plain soft `cr_lk` constraints can move WR on this scaffold — attribution is “less bad low-poke,” not “correct low-poke.”
 - **Refs:** `config_hash=f8a153056ebb`, eval `git_commit=3d90e50d` (working-tree criteria; uncommitted at run).
+
+### H10
+- **Promote:** n (reverted `hadouken` to H1 text — working baseline stays H9).
+- **Background / design intent:**
+  - Target weakness: watched `hadouken` zero on H9 (and every prior S1 row) vs heur 49; no MID space control.
+  - Lever = one `SKILL_CRITERIA["hadouken"]` rewrite only (H6 order / H9 `cr_lk` / other criteria / instructions untouched).
+  - Locked wording = option A (H9-style plain bands): *“Safe projectile at MID or FAR for space control. Not for THROW or NEAR.”*
+  - Rejected for this lock: B (prefer over walk_in), C (long-range poke blur), D (ultra-short).
+- **Outcome:** WR/HP slightly up vs H9 (0.40 / −26.5) but **intended skill never fired** (`hadouken` still 0). Spillover = more `block` (162→204) and `walk_in` (80→100); **NEAR ≥85% block collapse**; FAR walk_in 90%. MID still no fireball (`st_mp`/`block` only).
+- **Why not promote:** Mechanism miss on the targeted skill (H2 lesson: WR bump alone is not enough while count stays 0) + new collapse bands. Do not keep as baseline.
+- **Follow-up (do not lose):**
+  1. Soft `hadouken` A-family looks inert on this scaffold — next hyps prefer other skills: **`block`** without BEHIND invite (NEAR turtle), or short **`st_mp`** (NEAR/MID), or `shoryu` anti-spam. Don’t burn B/C/`hadouken` length until a different open appears (e.g. criteria-order bump of `hadouken` earlier — separate order-only hyp).
+  2. Optional later: order-only move `hadouken` earlier in `SKILL_CRITERIA` (after MID poke / before `block` or after `block`) — presentation bias may matter more than prose for a never-picked skill.
+  3. Do **not** change order in the same lock as a criteria edit.
+- **Caveats:** N=15 noise; do **not** freeze. Confirms plain MID/FAR `hadouken` literacy alone does not create fireballs on `tev1:0.8b` under H9 baseline.
+- **Refs:** `config_hash=f8a153056ebb`, eval `git_commit=1f17df9` (working-tree criteria; uncommitted at run).
+
+### H11
+- **Promote:** n (reverted `retreat` to H1 text — working baseline stays H9).
+- **Background / design intent:**
+  - Target weakness: H9 under-retreat vs heur (18 vs 123); current `retreat` criteria contradicted behavior (said MID-only / never FAR; actual = all FAR, often `hp_danger=NO`); many `walk_in` under `hp_danger=YES`.
+  - Lever = one `SKILL_CRITERIA["retreat"]` rewrite only (H6 order / H9 `cr_lk` / other criteria / instructions untouched).
+  - Locked wording = revised 2′ (no cross-skill “use block there”): *“Back away at FAR when low on health instead of walking in. Not for THROW or NEAR.”*
+  - Operator constraint: criteria must not prescribe another skill; cross-skill routing belongs in a later **instructions-only** hyp if at all.
+- **Outcome:** Mechanism overshot hard — `retreat` 18→382; `walk_in` erased; FAR/MID retreat monoculture; WR/HP collapsed. Contrast phrase “instead of walking in” + soft FAR invite looks sticky on `tev1:0.8b` (same family as H3 FAR-retreat spillover).
+- **Why not promote:** Wrong-direction mechanism + worse WR/HP + new collapses. Do not keep as baseline.
+- **Follow-up (do not lose):**
+  1. Soft `retreat` “vs walk_in / FAR danger” family looks dangerous on this scaffold — prefer other skills next (`block` without BEHIND, short `st_mp`, etc.) unless a much rarer/`MID`-grounded draft is tried carefully.
+  2. **Instructions-only (later hyp):** cross-skill framing as **general behaviour styles** that bias toward combinations of choices — e.g. “when hurt at long range, prefer making space over closing in” — **not** if-then skill routing (“if FAR and hp_danger then retreat else block”). Keep soft style literacy; let the model pick among `V`. Do **not** bundle with a criteria edit in the same lock.
+  3. Do **not** change order in the same lock as a criteria edit.
+- **Caveats:** N=15 noise; do **not** freeze. Confirms inviting FAR retreat via soft contrast to `walk_in` can erase approach on this model.
+- **Refs:** `config_hash=f8a153056ebb`, eval `git_commit=1f17df9` (working-tree criteria; uncommitted at run).
+
+### H12
+- **Promote:** y (**scaffold** — keep role+good-for `SKILL_CRITERIA` map as working baseline; H6 order + H1 instructions until next lock). **Not** an outcome keep; **not** US9 freeze.
+- **Background / design intent:**
+  - Rut-breaker: single-skill soft edits (H10–H11) weren’t moving the needle cleanly; many criteria still mixed anti-policy / cross-skill cues.
+  - Lever = **criteria wording style across the full `SKILL_CRITERIA` map** (one design lock): each line = what the action **does** + what it is **good for**. No naming/recommending other skills; no sparse **“bad for”** in this hyp. H6 declaration order + H1 instructions unchanged.
+  - Locked map (abbrev): walk_in/retreat/st_mp/st_mk/cr_lk/block/jump_in_jmk/hadouken/shoryu/tick_throw as role+good-for sentences (see `src/agents/system_one.py` at eval).
+- **Outcome:** WR/HP worse than H9. Model overfit “good for” into band monocultures: THROW≈grab, NEAR≈st_mp, MID/FAR≈retreat; defense/`shoryu` nearly gone. Not a silent no-op — style is readable, brakes missing.
+- **Why promote (scaffold) despite WR drop:** Operator decision — keep the literacy map as substrate. Next planned lever is **instructions-only personality / behaviour style** (not sparse “bad for” yet). H9 remains last outcome bookmark if this path fails.
+- **Follow-up (do not lose):**
+  1. Instructions-only personality → **done as H13** (measured-pressure A; promote y).
+  2. Sparse **“bad for”** on one sticky skill — still later; after H13 the hot target is `tick_throw` (THROW mono), then defense restore / `retreat` MID if needed; one skill per lock; over-suppress risk (H9/H11).
+  3. Do **not** change order in the same lock as a criteria/instructions edit.
+  4. Bookmark commit with H13 keep (agent text + this log); not freeze.
+- **Caveats:** N=15; do **not** freeze. Confirms good-for-only criteria without bad-for can open skills and also collapse bands.
+- **Refs:** `config_hash=f8a153056ebb`, eval `git_commit=1f17df9` (working-tree criteria; uncommitted at run).
+
+### H13
+- **Promote:** y (working baseline — **not** US9 freeze). Keep H12 role+good-for criteria map + H6 order + **measured-pressure instructions (A)**.
+- **Background / design intent:**
+  - After H12 scaffold (good-for-only criteria → retreat/grab monocultures, WR 0.07 / HP −41), operator deferred sparse “bad for” and tried **instructions-only personality** first (H11/H12 follow-up).
+  - Goal of personality lever: bias toward **behaviour styles** that imply combinations of choices (forward when far, contest when close, guard when threatened, don’t habitually give ground) — **not** if-then skill routing (“if FAR then walk_in else …” / “use block there”).
+  - Lever = `instructions` field only; criteria map frozen at H12; order frozen at H6.
+  - Locked text = option A (measured pressure): *“You are a patient but forward fighter in a 1v1 2D game. You close space when far, contest when close, and guard when truly threatened — you do not give ground as a habit. Range bands: THROW (grab distance), NEAR, MID, FAR. Pick exactly one skill that fits the situation.”*
+  - Rejected for this lock: B (composed duelist / defense-leaning), C (aggressive closer). Range glossary kept; old H1 “prefer attacks/grabs near; walk_in when far” mini-routing removed.
+- **Behaviour read (what it looks like on seeds 0–14):**
+  - **Doing well — approach & pressure identity:** At FAR the bot almost always walks in (85/85) — H12’s “backdash forever” habit is gone. At NEAR it consistently contests with short standing poke (`st_mp` 80/80) instead of turtling. Retreat count crashed (238→81) and no longer defines the whole agent; MID still sees some retreat, but FAR is forward. Net: a readable **jab-and-walk-in** forward game that stops melting on HP.
+  - **Doing well — scoreboard vs scaffold / heur HP:** WR 0.20 matches heuristic on this band (3/15); HP mean **−19.2** is near heur −17.2 and clearly better than H12 −41.1 and H9 −29.5. Wins on seeds 3/8/12 with healthy margins; many losses are small-margin rather than −160 wipeouts.
+  - **Doing badly — grab zombie at THROW:** THROW is **100%** `tick_throw` (227/227; 229 total incl. 2 MID). Grabs fire under `hp_danger=YES`, BEHIND, and even some `opp_air=YES` — criteria say grab is “good when ahead or even” vs grounded, but without brakes the model treats THROW≈grab always. No block / DP / low at grab range.
+  - **Doing badly — one-note close & empty toolkit:** NEAR is 100% `st_mp` (no defense, anti-air, or mix). **Zero** `block`, `shoryu`, `hadouken`, `cr_lk`, `st_mk`, `jump_in_jmk` — “guard when truly threatened” in instructions did **not** appear in the intent mix. MID is mushy (retreat-led + some walk_in). Play reads predictable: walk in → jab → mash throw.
+- **Outcome (numbers):** vs H12: WR 0.07→0.20, HP −41.1→−19.2, retreat 238→81, walk_in 21→114, tick_throw 170→229 (grab share worse), st_mp flat 80, block 1→0. Collapses: THROW tick_throw 100%; NEAR st_mp 100%; FAR walk_in 100%; MID retreat-led (81/112) not ≥85% single-skill on MID alone but retreat still dominates there.
+- **Why promote:** Operator keep. Instructions personality is a real lever on this scaffold — fixed the retreat/approach failure mode and recovered HP to heuristic territory without touching criteria/`V`/order. Attribution: **measured-pressure framing**, not a criteria edit. Still a **partial** character (forward offense without defense); keep as baseline to layer sparse “bad for” / later defense work. Not an H9-WR reclaim; not freeze.
+- **Follow-up (do not lose):**
+  1. **Next criteria hyp (preferred):** sparse **“bad for”** on `tick_throw` only (THROW mono / grab-while-hurt-or-air) — one skill; H9-length; expect over-suppress risk (H9 `cr_lk`, H11 `retreat`).
+  2. After grab softens: sparse bad-for or soft good-for nudge on defense/`shoryu` if still zero; or personality B (composed) as instructions-only if criteria path stalls — **never** bundle instructions + criteria in one lock.
+  3. Optional later: MID `retreat` bad-for if approach stays healthy but MID backdash returns as the new sticky.
+  4. Bookmark commit (this promote): `system_one.py` + hyp log; revive with `git checkout <sha> -- src/agents/system_one.py` if needed.
+  5. Do **not** change order in the same lock as a criteria/instructions edit.
+- **Caveats:** N=15 noise; WR still below H9 (0.33); band collapses remain; **do not freeze** (not ≥+5pp vs heur; mix not healthy enough for hold-out claim). Paper path still needs defense/special literacy and a cleaner mix before US9.
+- **Refs:** `config_hash=f8a153056ebb`, eval `git_commit=1f17df9` (working-tree instructions; uncommitted at run). Run dump: `results/runs/h13_system_one_0_14`.
 
 ### Freeze / promotion record (US8b → US9)
 

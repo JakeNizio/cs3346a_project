@@ -16,28 +16,39 @@ DEFAULT_URL = "http://localhost:11434/v1/systemone"
 # Soft criteria seeded from the heuristic decision surface (plan §4).
 # Track A always exposes the full V (no agent-side filters).
 # Declaration order is the presentation order for ``system_one_questions``
-# (criteria-order lever). Working baseline = H6 scaffold order + H1 prose
-# except H9 ``cr_lk`` (outcome promote). Prefer H9-length soft criteria
-# for later Track A wording hyps (not if-then flags / FG slang).
+# (criteria-order lever). Working baseline = H12 scaffold criteria (role +
+# "good for"; H6 order) + H13 measured-pressure instructions. Sparse "bad
+# for" deferred.
 SKILL_CRITERIA: dict[str, str] = {
-    "walk_in": "ONLY when range is FAR. Walk forward to close distance.",
-    "retreat": "Rare. Only hp_danger at MID — never at FAR.",
-    "st_mp": "NEAR poke / default standing confirm. Avoid as the only tool at THROW.",
-    "st_mk": "Longer standing kick into MID poke range.",
+    "walk_in": (
+        "Walk forward to close distance. Good at FAR when you need to get closer."
+    ),
+    "retreat": (
+        "Step back to make space. Good when you need distance or are unsafe "
+        "at longer range."
+    ),
+    "st_mp": (
+        "Short standing punch for close pressure. Good as active offense at NEAR."
+    ),
+    "st_mk": "Longer standing kick. Good for poking at MID.",
     "cr_lk": (
-        "Low attack at THROW or NEAR only when the opponent is on the ground "
-        "and you are safe. Not for jumping opponents or when you need to defend."
+        "Low kick. Good at THROW or NEAR against a grounded opponent when you "
+        "are safe."
     ),
-    "block": "range is NEAR or THROW when hp_danger/BEHIND or you expect a hit.",
-    "jump_in_jmk": "Jump-in from MID/FAR when you want overhead pressure.",
-    "hadouken": (
-        "Fireball for MID space control (or FAR). Prefer when you need a safe poke; "
-        "do not mash every beat."
+    "block": (
+        "Defensive guard. Good at THROW or NEAR when you expect a hit or are "
+        "in danger."
     ),
-    "shoryu": "Anti-air when opp_air=YES at NEAR/THROW; close DP otherwise.",
+    "jump_in_jmk": (
+        "Jumping overhead kick. Good from MID or FAR for overhead pressure."
+    ),
+    "hadouken": "Projectile for space control. Good at MID or FAR.",
+    "shoryu": (
+        "Rising special that hits airborne foes. Good as anti-air at NEAR or "
+        "THROW when the opponent is jumping."
+    ),
     "tick_throw": (
-        "range=THROW, grounded opponent, score AHEAD/EVEN — situational grab, "
-        "not every THROW beat. Whiffs vs air."
+        "Grab at THROW range. Good against a grounded opponent when ahead or even."
     ),
 }
 
@@ -57,13 +68,11 @@ def system_one_questions(skills: tuple[str, ...]) -> dict[str, Any]:
         "skill": {
             "type": "choice",
             "instructions": (
-                "You are a fighter in a 1v1 2D fighting game. You choose the "
-                "next high-level fighting action. The state uses range bands "
-                "THROW (grab distance), NEAR, MID, FAR (farther = more space). "
-                "Pick exactly one skill from the options. Match the skill to "
-                "the situation. Prefer quick safe attacks, grabs, or specials "
-                "when the opponent is near; use walk_in mainly to close space "
-                "when the opponent is far. Do not ignore air or low-health danger."
+                "You are a patient but forward fighter in a 1v1 2D game. You "
+                "close space when far, contest when close, and guard when "
+                "truly threatened — you do not give ground as a habit. Range "
+                "bands: THROW (grab distance), NEAR, MID, FAR. Pick exactly "
+                "one skill that fits the situation."
             ),
             "criteria": criteria,
         }
