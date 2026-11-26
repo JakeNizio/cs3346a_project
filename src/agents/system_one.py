@@ -38,6 +38,9 @@ DEFAULT_URL = "http://localhost:11434/v1/systemone"
 # H34 retreat safe-MID bad-for reverted (n — WR crash; POINTBLANK block surge).
 # H35 promote y (≤3): H34 retreat safe-MID brake + ``block`` anti-spam (H25-style)
 # + drop hadouken ``when you have room`` so MID has a destination (H34 follow-up).
+# H36 tick_throw+st_mp POINTBLANK package reverted (n — WR 0; jab mono; hadouken die).
+# H37 tick_throw ``not in danger`` good-for alone reverted (n — WR 0; hadouken crash).
+# H38 ≤2: instructions POINTBLANK lows amplify + ``cr_lk`` (cr_lk) menu bind (H31-style).
 SKILL_CRITERIA: dict[str, str] = {
     "walk_in": (
         "Walk forward to close distance. Good at FAR when you need to get closer."
@@ -51,8 +54,9 @@ SKILL_CRITERIA: dict[str, str] = {
     ),
     "st_mk": "Longer standing kick. Good for poking at MID.",
     "cr_lk": (
-        "Low kick. Good at POINTBLANK or NEAR against a grounded opponent when "
-        "you are safe."
+        "Low kick (cr_lk). Good as a low option at POINTBLANK or NEAR against a "
+        "grounded opponent when you are safe. Not when they are jumping or you "
+        "need to defend."
     ),
     "block": (
         "Defensive guard. Good at POINTBLANK or NEAR when you expect a hit or "
@@ -95,7 +99,9 @@ def system_one_questions(skills: tuple[str, ...]) -> dict[str, Any]:
                 "Fighting Style: forward pressure — close from FAR, fight at "
                 "NEAR, at MID longer-range attacks can work. Prefer contesting "
                 "at MID over repeated backdashes. Treat POINTBLANK as a mix of "
-                "grab / low / defense / anti-air as the situation warrants. "
+                "grab / low / defense / anti-air as the situation warrants — "
+                "when the opponent is grounded and you are safe, lows are part "
+                "of that mix. "
                 "Do not spam retreat when behind. "
                 "Distance Bands: POINTBLANK (closest), NEAR, MID, FAR. "
                 "Game notes: damage on hit; jumping opponents can only be hit "

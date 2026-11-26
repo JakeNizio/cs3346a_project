@@ -14,7 +14,40 @@
 | Model name for size ladder (same frozen criteria) | Track B menus / staged-skills credited as Track A |
 | | Craft agents, gates, post-choice rewrites |
 
-One change per iteration. Log every row before the next edit.
+**Per lock:** prefer constrained **≤3** when multi-change gates pass (cross-band or cross-field complementary roles; after known solo failure **or** dead-skill/inert-solo story — H34→H35, H31/H38 demand+bind). Single-lever is the fallback. Still one hyp row per lock; mark dual-field in notes. See `/us8b-improve` **Multi-change first** + **Model dynamics** below. Log every row before the next edit.
+
+## Model dynamics (how soft teaching actually behaves)
+
+Lessons from the improve path (esp. H34→H35 / H31 / H38 package success vs H36–H37 wipe). Apply these on **every** later hyp — they are about tiny flat-choice models + soft criteria in general, not one bugfix. **Multi-change (≤3) that passes the gates is preferred** — coordinated pull often beats lonely paraphrases.
+
+### What the model is doing
+- Soft criteria / instructions are **not** local if-then patches. They change **relative pull** among options in a coupled menu.
+- The agent settles into **band attractors** (range scripts), e.g. FAR≈walk_in, MID≈hadouken/retreat, POINTBLANK≈grab+block — not a careful multi-factor policy.
+- A strong baseline is a **fragile equilibrium**: the mix that pays WR/HP is an economy. Editing a visible failure mode can destroy the hidden thing that was winning.
+- **Good-for**, **bad-for**, **anti-spam**, **order**, and **instructions** are different levers with different failure shapes. Do not collapse them into “prompt wording.”
+
+### What worked (work *with* the attractor)
+- **Cross-band complementary roles** (H35): MID retreat safe-brake + MID hadouken destination + POINTBLANK block anti-spam. Different jobs in different bands; destinations where the freed beats should go.
+- **Demand + menu bind** (H31 hadouken; H38 lows/`cr_lk`): instructions amplify a job + criteria bind the skill id — wakes dead options (or useful spillover) without same-band rivalry. H38: `cr_lk` stayed 0 but HP→H14 with block/shoryu spill while MID fireball held.
+- **Sparse bad-for** on a sticky skill can cut bad contexts without deleting the skill (H14 grab) — when it lands.
+- **Pair a known solo failure with a keep** only after you already saw the solo miss (H34 retreat-alone → turtle; H35 added block anti-spam + fireball destination).
+
+### What failed (working *against* the model)
+- **Same-band brake + destination** (H36): grab tighten + invite `st_mp` into POINTBLANK. Same-band rivals fight over the attractor → jab mono, fireball collateral death, WR 0.
+- **Narrowing good-for ≠ softer bad-for** (H37): adding “and you are not in danger” to grab good-for scrambled salience (more grab, wrong bands, WR 0). Treat good-for narrowing as its own high-risk family.
+- **Analogizing a success pattern across geometry**: H35’s “brake + destination” is not a universal law — it worked because roles were **band-separated**.
+- **Chasing residual HP by editing the win-condition skill** on a baseline that already beats heur WR: high blast radius; gap may be noise or not soft-text-fixable.
+- **Under-using multi** when gates clearly fit — solo lines often miss the complementary keep the attractor needs.
+
+### Operating rules for later hyps
+1. Protect the attractor currently paying WR; prefer package lines **off** that skill.
+2. Same-band destination invites are guilty until proven (esp. generalists like `st_mp`).
+3. Don’t port packages across band geometry without a new reason.
+4. Prefer gated ≤3 packages; use one lever when gates fail or when the only edit would touch the win skill alone.
+5. Unrelated skill collapse (e.g. hadouken→0 after a POINTBLANK edit) = global identity shift — stop narrating it as local.
+6. On a strong baseline, packages still off-attractor when possible; scoreboard first.
+
+Concrete notes (H36–H38): leave H14-meaning `tick_throw` alone; do not invite `st_mp` at POINTBLANK; H38 baseline kept (dual-field lows amplify + `cr_lk` bind) — `cr_lk` id still dead, close mix is block/shoryu-heavy; next probes prefer gated packages off grab+jab, not lonely win-skill rewrites.
 
 ## Log
 
@@ -56,6 +89,9 @@ One change per iteration. Log every row before the next edit.
 | H33 | Block E (≤3): criteria `hadouken` “…when you have room” + `retreat` “Good when unsafe; Bad as the default answer at MID” + instructions “Prefer contesting at MID over repeated backdashes”; FAR/`walk_in` untouched; H31 order/state kept | 15 | 0–14 | S1 WR **0.27** (4/15) vs H31 0.07 / heur 0.20; HP **−23.9** (H31 −38.9; H14 −9.6; heur −17.2). Mix: walk_in 117, tick_throw 101, block 73, retreat 68, st_mp 50; **hadouken 37→14**. FAR 100% walk_in held. MID **retreat-led** 68/14 (intended contest miss). POINTBLANK grab/block heavy (93/70); cr_lk/shoryu nearly gone. Games longer (425 vs ~300 dec). run: `results/runs/h33_system_one_0_14` | y |
 | H34 | criteria only (`retreat`): sparse bad-for safe MID — “Good when unsafe. Bad at MID when you are not in danger.”; H33 other text/order/state kept | 15 | 0–14 | S1 WR **0.07** (1/15) vs H33 0.27; HP −28.7 (was −23.9). Retreat 68→38 (safe NO mostly cut); hadouken 14→41 MID. Collateral: **block 73→138** (POINTBLANK 126); tick_throw 101→85; lost H33 wins 9/10/11. Seed 11 walk_in/block marathon. run: `results/runs/h34_system_one_0_14` | n |
 | H35 | ≤3 criteria: re-apply H34 `retreat` safe-MID bad-for + `block` “Not your only answer every close beat” + `hadouken` drop “when you have room” (H31 MID line); H33 instructions/order/state kept | 15 | 0–14 | S1 WR **0.33** (5/15) vs H33 0.27 / H34 0.07 / heur 0.20; HP **−15.9** (H33 −23.9; heur −17.2; H14 −9.6). Mix: tick_throw 96, walk_in 82, **hadouken 58**, block 48, retreat **29** (all danger-YES). MID hadouken-led 58/29; POINTBLANK block 70→35; FAR 100% walk_in. run: `results/runs/h35_system_one_0_14` | y |
+| H36 | ≤2 criteria: `tick_throw` good-for adds “and you are not in danger” (short of H21) + `st_mp` “NEAR or POINTBLANK when safe”; H35 other text kept | 15 | 0–14 | S1 WR **0.00** (0/15) vs H35 0.33; HP **−56.9** (was −15.9). Mix: st_mp 88, walk_in 81, block 67, tick_throw 62; **hadouken 58→2**. POINTBLANK jab-led 73/131; grab 92→18; MID tick_throw spill 37. run: `results/runs/h36_system_one_0_14` | n |
+| H37 | criteria only (`tick_throw`): isolate H36 grab half — good-for adds “and you are not in danger”; `st_mp`/other H35 text kept | 15 | 0–14 | S1 WR **0.00** (0/15) vs H35 0.33; HP **−52.9**. Grab **96→124**; POINTBLANK ≥85% tick_throw; MID grab spill 33; hadouken 58→15. Danger grabs not cleaned. run: `results/runs/h37_system_one_0_14` | n |
+| H38 | ≤2 (H31-style demand+bind): instructions POINTBLANK lows amplify + criteria `cr_lk` “(cr_lk)… low option… Not when jumping/need defend”; H35 other text/order/state kept | 15 | 0–14 | S1 WR **0.33** (5/15) = H35 / vs heur 0.20; HP **−9.5** (H35 −15.9; H14 −9.6; heur −17.2). Mix: walk_in 128, block 94, hadouken **60**, tick_throw 60, shoryu **37**, st_mp 37, retreat 25; **`cr_lk` still 0**. MID hadouken-led held; FAR walk_in held; POINTBLANK block-led 87/173 (grab 56, shoryu 30). Seeds 8↑ 11↓. run: `results/runs/h38_system_one_0_14` | y |
 
 **Promote:** `y` = keep as working baseline for later hyps. That can be an **outcome** keep (WR/HP lift, e.g. H1) or a **scaffold** keep (mix/mechanism worth building on even if WR/HP regressed — mark `y (scaffold)` in the table and spell out why in notes). Fill freeze record below only when announcing Track A freeze for US9 (not for intermediate keeps).
 
@@ -615,11 +651,58 @@ git show <promote-sha>:src/agents/system_one.py
 - **Outcome:** WR 0.27→**0.33** (+13pp vs heur); HP −23.9→**−15.9** (≈ heur −17.2; still short of H14 −9.6). **Mechanism matched the package:** retreat 68→29 and **100% danger-YES** (safe MID backdashes gone); hadouken 14→58 all MID; block 73→48 (POINTBLANK 70→35) still danger-context; FAR walk_in held; grab pressure roughly kept (96 vs 101). Wins on seeds 2/4/9/11/12.
 - **Why promote:** First clear H33→better outcome with intended MID+defense balance (unlike H33’s MID-mechanism miss). Beats heur WR by ~+13pp and closes most of the HP gap to heur without H32 FAR collapse or H34 turtle. Dual ≤3 → cannot split credit across the three criteria. Not freeze (N=15; HP < H14; 0 hadouken successes; Wilson CI still wide).
 - **Follow-up (do not lose):**
-  1. Next single-lever on this baseline if possible: mild grab danger tighten, or `st_mp`/low at POINTBLANK, or hadouken success/timing literacy — watch WR.
-  2. Optional isolate later: which of the three H35 lines was necessary (retreat vs block vs hadouken) — only if attribution matters for the paper.
-  3. Bookmark commit recommended; not freeze.
+  1. H36–H37 showed grab “not in danger” good-for and `st_mp`@POINTBLANK destroy this baseline — **do not** retry; see **Model dynamics** above.
+  2. Next HP probes off the grab attractor: soft `cr_lk` POINTBLANK presence; mild hadouken grounded/space; instructions mix amplify.
+  3. Optional isolate later: which of the three H35 lines was necessary — only if attribution matters for the paper.
+  4. Bookmark commit done: `392e05f`; not freeze.
 - **Caveats:** N=15; ≤3 dual-field. **Do not freeze** yet — close to heur HP but hold-out needs freeze discipline; mix still grab-heavy at POINTBLANK.
-- **Refs:** `config_hash=99f9572bd2c5`, eval `git_commit=1ea1800` (working-tree; uncommitted at run). Run dump: `results/runs/h35_system_one_0_14`.
+- **Refs:** `config_hash=99f9572bd2c5`, eval `git_commit=1ea1800` (working-tree; uncommitted at run). Run dump: `results/runs/h35_system_one_0_14`. Bookmark commit: `392e05f`.
+
+### H36
+- **Promote:** n (reverted `tick_throw` + `st_mp` — working baseline stays H35).
+- **Background / design intent:**
+  - Target: H35 HP gap vs H14; ~30+ grabs still in hurt/air/behind despite bad-for; POINTBLANK ≈ grab/block only (`cr_lk`/`st_mp` at PB = 0).
+  - Locked ≤2: **(1)** `tick_throw` good-for adds *“and you are not in danger”* (short of H21 “only ahead / bad when even”). **(2)** `st_mp` *“Good … at NEAR or POINTBLANK when safe”* so grab brake has a destination (H34/H35 pairing lesson).
+- **Outcome:** WR 0.33→**0.00**; HP −15.9→**−56.9**. **st_mp overshot** (POINTBLANK jab 73/131); hadouken nearly erased (58→2); grab thinned at PB (92→18) but **spilled to MID** (37). FAR held. All seeds losses.
+- **Why not promote:** Catastrophic scoreboard; package destroyed MID fireball identity and H35 WR. Do not keep.
+- **Follow-up (do not lose):**
+  1. **Do not** invite `st_mp` at POINTBLANK on this scaffold — jab eats close and collateral-kills hadouken.
+  2. Isolate later if needed: `tick_throw` “not in danger” good-for **alone** (no st_mp) — H36 dual cannot blame grab vs jab.
+  3. Prefer other HP levers: soft `cr_lk` POINTBLANK presence; mild hadouken grounded/space cue; leave grab H14 text alone for now.
+  4. Do **not** freeze.
+- **Caveats:** N=15; ≤2 dual. **Do not freeze.**
+- **Refs:** `config_hash=99f9572bd2c5`, eval `git_commit=392e05f` (working-tree; uncommitted at run). Run dump: `results/runs/h36_system_one_0_14`.
+
+### H37
+- **Promote:** n (reverted `tick_throw` to H35 — working baseline stays H35).
+- **Background / design intent:**
+  - Isolate H36’s grab half after jab invite proved catastrophic. Lever = one `tick_throw` rewrite: good-for *“…ahead or even and you are not in danger”*; bad-for unchanged; `st_mp` untouched.
+- **Outcome:** WR still **0.00**; HP −52.9. **Not a soft brake:** grab volume *rose* (96→124); POINTBLANK collapsed ≥85% tick_throw; MID grab spill 33; hadouken 58→15. Danger/air grabs persisted. Confirms H36 wipe was not only the jab invite — this good-for clause alone destabilizes H35.
+- **Why not promote:** Scoreboard + mechanism wrong-way on intended skill. Do not keep.
+- **Follow-up (do not lose):**
+  1. H14-style grab text on H35 looks **fragile to “not in danger” good-for tweaks** — don’t retry; H21 stronger brake already known-bad.
+  2. Leave `tick_throw` frozen at H35/H14 meaning for now.
+  3. Next HP levers: soft **`cr_lk`** POINTBLANK presence; mild **hadouken** grounded/space (not grab); instructions POINTBLANK mix amplify — avoid grab+jab family.
+  4. Do **not** freeze.
+- **Caveats:** N=15. **Do not freeze.**
+- **Refs:** `config_hash=99f9572bd2c5`, eval `git_commit=392e05f` (working-tree; uncommitted at run). Run dump: `results/runs/h37_system_one_0_14`.
+
+### H38
+- **Promote:** y (outcome keep — **not** US9 freeze). Working baseline = H38 instructions lows amplify + `cr_lk` bind on H35 criteria/order/state. **Dual-field** — cannot split instructions vs `cr_lk` credit.
+- **Background / design intent:**
+  - H35 HP gap vs H14; POINTBLANK ≈ grab+block (`cr_lk` 0). After H36/H37 banned grab+jab, try H31-style **demand + menu bind** for lows: instructions sticky “lows part of POINTBLANK mix when grounded/safe” + criteria `cr_lk` “(cr_lk)… low option… Not when jumping/need defend.”
+  - Cross-field complementary (not same-band grab brake + destination). Grab / hadouken / FAR / `st_mp` untouched.
+- **Outcome:** WR flat **0.33**. HP **−15.9→−9.5** (ties H14; beats heur −17.2). **Intended `cr_lk` still 0.** Spillover: grab 96→60; block 48→94 (POINTBLANK block-led 87/173); **shoryu 7→37** (PB 30); MID hadouken **held** 58→60; FAR walk_in held. Seed 8 flipped loss→win; seed 11 win→loss (long walk_in/block); seed 14 −52→−20.
+- **Why promote:** Scoreboard HP reclaim to best prior bookmark without killing MID fireball or WR — works *with* H35 attractors. Mechanism miss on `cr_lk` id (spill reads as closer mix → defense/DP, not low kick) but net healthy. Dual-field attribution muddy by design.
+- **Why not freeze:** N=15; `cr_lk` still zero; POINTBLANK block-heavy; seed-11 turtle risk; Wilson WR CI overlaps.
+- **Follow-up (do not lose):**
+  1. `cr_lk` id-bind alone under H38 still dead — don’t burn another mild “(cr_lk)” paraphrase; next either accept shoryu/block as the close-mix story or try a different low bind (order bump / different verb) as its own hyp.
+  2. Optional: soft `block` anti-spam tighten if POINTBLANK turtle grows; keep off grab text.
+  3. Hadouken hygiene leftover still open but edits MID win attractor — prefer only after scoreboard stalls.
+  4. Bookmark commit recommended (agent text + this log); not freeze.
+  5. Do **not** re-open grab “not in danger” / `st_mp`@POINTBLANK.
+- **Caveats:** N=15; ≤2 dual-field. **Do not freeze.**
+- **Refs:** `config_hash=99f9572bd2c5`, eval `git_commit=392e05f` (working-tree; uncommitted at run). Run dump: `results/runs/h38_system_one_0_14`.
 
 ### Freeze / promotion record (US8b → US9)
 

@@ -32,7 +32,7 @@ US5 review: US4 damage/`K` yielded ~2–3 decisions per round — too toy vs SFI
 ## Rules (locked)
 
 1. Seed v0 from heuristic decision surface — not craft atomic gates.
-2. One change per iteration (prompt **or** criteria order **or** single threshold). Physics recalibration is a **separate** pre-improve pass — do not mix with prompt edits.
+2. Prefer constrained **≤3** soft-text packages when multi-change gates pass in [`experiments/hypotheses.md`](../experiments/hypotheses.md) / `.cursor/skills/us8b-improve` (named weaknesses; cross-band or cross-field complementary roles; after known solo failure **or** dead-skill/inert-solo story; dual-field in notes). Single-lever is the fallback. Physics recalibration is a **separate** pre-improve pass — do not mix with prompt edits.
 3. Dev budget ≤15 stages on seeds `0–49`. Log every iteration in [`experiments/hypotheses.md`](../experiments/hypotheses.md).
 4. Promotion (working baseline): keep a hyp when it clearly helps on the fixed dev band (≥5pp vs heuristic **or** clear HP-margin lift + non-collapsed skill mix). Log **why** in [`experiments/hypotheses.md`](../experiments/hypotheses.md). Intermediate promote ≠ freeze.
 5. Hold-out only on frozen configs (`run_eval.py --hold-out`); **no edits** after freeze (includes proxy damage rows).
