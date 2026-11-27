@@ -728,16 +728,18 @@ Dependencies flow downward. Agents should pick the highest priority story whose 
 - [x] Freeze announced when promoting to US9
 
 #### US9 — Scored Track A hold-out
-**Priority:** P2  
+**Priority:** P2 · **Status:** Done (2026-11-26)  
 **Deps:** US6, US7, US8b (freeze done)  
 **Story:** As a researcher, I obtain the paper’s main table under locked settings.  
 **AC:**
-- [ ] ≥50 stages per challenger on proxy hold-out seeds `1000–1049`
-- [ ] Challengers: heuristic, tev1:0.8b, tev1, nimble (unload between loads)
-- [ ] Per-agent: win rate + Wilson 95% CI; HP margin mean + 95% CI; latency median [IQR]
-- [ ] Paired Δ (`tev1:0.8b` − heuristic) with bootstrap 95% CI; +10pp pass/fail on **0.8b only**
-- [ ] MAME mirror ≥20 per key agent or documented shortfall
-- [ ] Config hashes match freeze record
+- [x] ≥50 stages per challenger on proxy hold-out seeds `1000–1049`
+- [x] Challengers: heuristic, tev1:0.8b, tev1, nimble (unload between loads)
+- [x] Per-agent: win rate + Wilson 95% CI; HP margin mean + 95% CI; latency median [IQR]
+- [x] Paired Δ (`tev1:0.8b` − heuristic) with bootstrap 95% CI; +10pp pass/fail on **0.8b only**
+- [x] MAME mirror ≥20 per key agent or documented shortfall
+- [x] Config hashes match freeze record
+
+**Notes:** Table `results/us9_track_a_holdout.md`. RQ1: `tev1:0.8b` − heuristic **+28pp** (CI [+14, +42]) — **PASS**. MAME shortfall documented.
 
 #### US10 — Track B staged-skills ablation
 **Priority:** P2  

@@ -1,9 +1,10 @@
-"""Plan §5 metric helpers: Wilson CI, mean CI, median/IQR."""
+"""Plan §5 metric helpers: Wilson CI, mean CI, median/IQR, paired bootstrap."""
 
 from __future__ import annotations
 
 import math
-from typing import Any
+import random
+from typing import Any, Sequence
 
 
 def wilson_ci(wins: int, n: int, z: float = 1.96) -> dict[str, float | None]:
@@ -79,3 +80,64 @@ def specials_from_intent_counts(intent_counts: dict[str, Any]) -> dict[str, Any]
     """Count specials (hadouken/shoryu) from skill/intent histograms."""
     by_skill = {s: int(intent_counts.get(s, 0)) for s in sorted(SPECIAL_SKILLS)}
     return {"total": sum(by_skill.values()), "by_skill": by_skill}
+
+
+def paired_delta_bootstrap(
+    treatment_wins: Sequence[bool],
+    control_wins: Sequence[bool],
+    *,
+    n_boot: int = 10_000,
+    seed: int = 0,
+    alpha: float = 0.05,
+) -> dict[str, float | int | None]:
+    """Paired Δ win rate (pp) with percentile bootstrap 95% CI (plan §5).
+
+    ``treatment_wins[i]`` / ``control_wins[i]`` are same-seed outcomes.
+    Returns Δ in percentage points (treatment − control) × 100.
+    """
+    n = len(treatment_wins)
+    if n == 0 or n != len(control_wins):
+        return {
+            "n": n,
+            "delta_pp": None,
+            "low_pp": None,
+            "high_pp": None,
+            "n_boot": n_boot,
+        }
+    t = [1.0 if w else 0.0 for w in treatment_wins]
+    c = [1.0 if w else 0.0 for w in control_wins]
+    deltas = [ti - ci for ti, ci in zip(t, c, strict=True)]
+    point = 100.0 * (sum(deltas) / n)
+    rng = random.Random(seed)
+    boots: list[float] = []
+    for _ in range(n_boot):
+        s = 0.0
+        for _j in range(n):
+            s += deltas[rng.randrange(n)]
+        boots.append(100.0 * (s / n))
+    boots.sort()
+    lo_i = int(math.floor((alpha / 2.0) * n_boot))
+    hi_i = int(math.ceil((1.0 - alpha / 2.0) * n_boot)) - 1
+    lo_i = max(0, min(n_boot - 1, lo_i))
+    hi_i = max(0, min(n_boot - 1, hi_i))
+    return {
+        "n": n,
+        "delta_pp": float(point),
+        "low_pp": float(boots[lo_i]),
+        "high_pp": float(boots[hi_i]),
+        "n_boot": n_boot,
+    }
+
+
+def paired_mean_delta_ci(
+    treatment: Sequence[float],
+    control: Sequence[float],
+    *,
+    z: float = 1.96,
+) -> dict[str, float | int | None]:
+    """Paired mean difference + normal approx 95% CI (e.g. HP margin Δ)."""
+    n = len(treatment)
+    if n == 0 or n != len(control):
+        return {"n": n, "mean": None, "low": None, "high": None, "std": None}
+    diffs = [float(t) - float(c) for t, c in zip(treatment, control, strict=True)]
+    return {**mean_ci(diffs, z=z), "n": n}

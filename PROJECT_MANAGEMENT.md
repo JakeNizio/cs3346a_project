@@ -4,7 +4,7 @@
 **Plan copy:** [`docs/RESEARCH_PLAN.md`](docs/RESEARCH_PLAN.md)  
 **Agent briefing:** [`docs/AGENT_CONTEXT.md`](docs/AGENT_CONTEXT.md)  
 **Deadline:** Dec 7 (firm Dec 9)  
-**Last updated:** 2026-11-26 (US8a Done — improve-loop repo prep)
+**Last updated:** 2026-11-26 (US9 Done — Track A hold-out)
 
 Agents: pick the highest-priority story whose dependencies are **Done**. Update this file when a story’s status or AC checkboxes change.
 
@@ -35,12 +35,12 @@ Agents: pick the highest-priority story whose dependencies are **Done**. Update 
 | US7 | Replay + TA fixtures | P1 | **Done** | US6 |
 | US8a | Improve-loop repo prep | P2 | **Done** | US6 |
 | US8b | Hands-on System One improve (dev only) | P2 | **Done** | US8a |
-| US9 | Scored Track A hold-out | P2 | Todo | US6, US7, US8b |
+| US9 | Scored Track A hold-out | P2 | **Done** | US6, US7, US8b |
 | US10 | Track B staged-skills ablation | P2 | Todo | US6 (prefer after US9) |
 | US11 | IEEE report | P3 | Todo | US9 (+ US10 if claiming ablation) |
 | US12 | Video + submit package | P3 | Todo | US11 |
 
-**Next up:** US9 (Track A hold-out) — US8b frozen on H43 (2026-11-26). US4b bib can still run in parallel.
+**Next up:** US10 (Track B) if time, else US11 report / US4b bib. US9 proxy hold-out Done (2026-11-26); RQ1 +10pp **PASS** on `tev1:0.8b`.
 
 **Cut order if behind:** Track C → shorter Track B N → MAME N reduction (keep proxy ≥50 Track A) → never cut US4–US7 or Track A hold-out.
 
@@ -231,18 +231,20 @@ Agents: pick the highest-priority story whose dependencies are **Done**. Update 
 
 ### US9 — Scored Track A hold-out
 
-**Priority:** P2 · **Deps:** US6, US7, US8b (freeze done) · **Status:** Todo
+**Priority:** P2 · **Deps:** US6, US7, US8b (freeze done) · **Status:** **Done** (2026-11-26)
 
 **Story:** As a researcher, I obtain the paper’s main table under locked settings.
 
 **Acceptance criteria:**
 
-- [ ] ≥50 stages per challenger on proxy hold-out seeds `1000–1049`
-- [ ] Challengers: heuristic, tev1:0.8b, tev1, nimble (unload between loads)
-- [ ] Per-agent: win rate + Wilson 95% CI; HP margin mean + 95% CI; latency median [IQR]
-- [ ] Paired Δ (`tev1:0.8b` − heuristic) with bootstrap 95% CI; +10pp pass/fail on **0.8b only**
-- [ ] MAME mirror ≥20 per key agent or documented shortfall
-- [ ] Config hashes match freeze record
+- [x] ≥50 stages per challenger on proxy hold-out seeds `1000–1049`
+- [x] Challengers: heuristic, tev1:0.8b, tev1, nimble (unload between loads)
+- [x] Per-agent: win rate + Wilson 95% CI; HP margin mean + 95% CI; latency median [IQR]
+- [x] Paired Δ (`tev1:0.8b` − heuristic) with bootstrap 95% CI; +10pp pass/fail on **0.8b only**
+- [x] MAME mirror ≥20 per key agent or documented shortfall
+- [x] Config hashes match freeze record
+
+**Notes:** Proxy table in `results/us9_track_a_holdout.md` + `results/us9_paired.json`. Primary: `tev1:0.8b` WR 0.62 vs heuristic 0.34 → **+28pp** (bootstrap CI [+14, +42]) — **PASS**. Ladder: tev1 0.36, nimble 0.74. MAME shortfall documented (proxy graded). Paired helper: `scripts/paired_holdout.py`.
 
 ---
 

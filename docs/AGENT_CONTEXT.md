@@ -42,8 +42,8 @@ Instructor sign-off: proxy is the graded path; MAME OK for author/video; DIAMBRA
 
 1. Meet every AC checkbox in `PROJECT_MANAGEMENT.md`.
 2. Mark the story **Done**, check boxes, add a one-line note + date.
-3. Do not start scored hold-out (US9) before US8b freeze. **US8b freeze Done 2026-11-26 (H43)** — US9 is next. No further Track A criteria/instructions edits.
+3. **US9 Done 2026-11-26** (H43 hold-out; `results/us9_track_a_holdout.md`). No further Track A criteria/instructions edits. Next: US10 if time, else US11.
 
 ## First slice order (from plan)
 
-US1 → US3 → US2 → US4 → US5 → US6 → US7 → US8a → US8b (**frozen H43**, 2026-11-26). Next: **US9 hold-out**. US4b can run in parallel anytime after US1.
+US1 → US3 → US2 → US4 → US5 → US6 → US7 → US8a → US8b (**frozen H43**) → US9 (**hold-out Done**, 2026-11-26). Next: **US10** (optional) / **US11**. US4b can run in parallel anytime after US1.

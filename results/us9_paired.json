@@ -1,0 +1,101 @@
+{
+  "story": "US9",
+  "date": "2026-11-26",
+  "config_hash": "99f9572bd2c5",
+  "freeze_commit": "875cb42",
+  "seeds": "1000-1049",
+  "n": 50,
+  "primary_pass_plus10pp": true,
+  "paired": [
+    {
+      "label": "tev1:0.8b \u2212 heuristic",
+      "n_paired_seeds": 50,
+      "seeds_first_last": [
+        1000,
+        1049
+      ],
+      "treatment_wins": 31,
+      "control_wins": 17,
+      "treatment_win_rate": 0.62,
+      "control_win_rate": 0.34,
+      "delta_win_rate_pp": {
+        "n": 50,
+        "delta_pp": 28.000000000000004,
+        "low_pp": 14.000000000000002,
+        "high_pp": 42.0,
+        "n_boot": 10000
+      },
+      "delta_hp_margin": {
+        "mean": 13.9,
+        "low": 5.309839116756894,
+        "high": 22.490160883243107,
+        "std": 30.990617408288898,
+        "n": 50
+      },
+      "threshold_pp": 10.0,
+      "pass_plus10pp": true,
+      "treatment_dir": "results/runs/us9_tev1_0.8b_1000_1049",
+      "control_dir": "results/runs/us9_heuristic_1000_1049"
+    },
+    {
+      "label": "tev1 \u2212 heuristic",
+      "n_paired_seeds": 50,
+      "seeds_first_last": [
+        1000,
+        1049
+      ],
+      "treatment_wins": 18,
+      "control_wins": 17,
+      "treatment_win_rate": 0.36,
+      "control_win_rate": 0.34,
+      "delta_win_rate_pp": {
+        "n": 50,
+        "delta_pp": 2.0,
+        "low_pp": -20.0,
+        "high_pp": 24.0,
+        "n_boot": 10000
+      },
+      "delta_hp_margin": {
+        "mean": 2.64,
+        "low": -10.385479621111847,
+        "high": 15.665479621111848,
+        "std": 46.99186208313964,
+        "n": 50
+      },
+      "threshold_pp": 10.0,
+      "pass_plus10pp": false,
+      "treatment_dir": "results/runs/us9_tev1_1000_1049",
+      "control_dir": "results/runs/us9_heuristic_1000_1049"
+    },
+    {
+      "label": "nimble \u2212 heuristic",
+      "n_paired_seeds": 50,
+      "seeds_first_last": [
+        1000,
+        1049
+      ],
+      "treatment_wins": 37,
+      "control_wins": 17,
+      "treatment_win_rate": 0.74,
+      "control_win_rate": 0.34,
+      "delta_win_rate_pp": {
+        "n": 50,
+        "delta_pp": 40.0,
+        "low_pp": 26.0,
+        "high_pp": 54.0,
+        "n_boot": 10000
+      },
+      "delta_hp_margin": {
+        "mean": 13.3,
+        "low": 6.012411647190823,
+        "high": 20.587588352809178,
+        "std": 26.291342565140162,
+        "n": 50
+      },
+      "threshold_pp": 10.0,
+      "pass_plus10pp": true,
+      "treatment_dir": "results/runs/us9_nimble_1000_1049",
+      "control_dir": "results/runs/us9_heuristic_1000_1049"
+    }
+  ]
+}

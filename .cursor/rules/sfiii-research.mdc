@@ -24,7 +24,7 @@ alwaysApply: true
 
 - Meet every AC in `PROJECT_MANAGEMENT.md`.
 - Mark status **Done**, check boxes, add a one-line note + date.
-- US8b freeze Done — **US9 hold-out is next** (`1000–1049`, `--hold-out`).
+- US9 hold-out Done (2026-11-26) — table in `results/us9_track_a_holdout.md`; next US10/US11.
 
 ## Prefer
 
