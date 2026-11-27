@@ -29,10 +29,45 @@ ATTACK_ACTIONS: dict[int, list[Actions]] = {
     9: [Actions.P1_FPUNCH, Actions.P1_RKICK],
 }
 
+# Same MultiDiscrete layout for P2 ports (2P versus / scripted wall).
+MOVE_ACTIONS_P2: dict[int, list[Actions]] = {
+    0: [],
+    1: [Actions.P2_LEFT],
+    2: [Actions.P2_LEFT, Actions.P2_UP],
+    3: [Actions.P2_UP],
+    4: [Actions.P2_UP, Actions.P2_RIGHT],
+    5: [Actions.P2_RIGHT],
+    6: [Actions.P2_RIGHT, Actions.P2_DOWN],
+    7: [Actions.P2_DOWN],
+    8: [Actions.P2_DOWN, Actions.P2_LEFT],
+}
+
+ATTACK_ACTIONS_P2: dict[int, list[Actions]] = {
+    0: [],
+    1: [Actions.P2_JPUNCH],
+    2: [Actions.P2_SPUNCH],
+    3: [Actions.P2_FPUNCH],
+    4: [Actions.P2_SKICK],
+    5: [Actions.P2_FKICK],
+    6: [Actions.P2_RKICK],
+    7: [Actions.P2_JPUNCH, Actions.P2_SKICK],
+    8: [Actions.P2_SPUNCH, Actions.P2_FKICK],
+    9: [Actions.P2_FPUNCH, Actions.P2_RKICK],
+}
+
 
 def decode_multidiscrete(action: np.ndarray | list[int] | tuple[int, int]) -> list[Actions]:
     move, attack = int(action[0]), int(action[1])
     return list(MOVE_ACTIONS.get(move, [])) + list(ATTACK_ACTIONS.get(attack, []))
+
+
+def decode_multidiscrete_p2(
+    action: np.ndarray | list[int] | tuple[int, int],
+) -> list[Actions]:
+    move, attack = int(action[0]), int(action[1])
+    return list(MOVE_ACTIONS_P2.get(move, [])) + list(
+        ATTACK_ACTIONS_P2.get(attack, [])
+    )
 
 
 def dirs(side: int) -> tuple[int, int, int, int, int]:

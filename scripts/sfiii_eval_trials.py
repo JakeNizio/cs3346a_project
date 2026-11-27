@@ -10,9 +10,11 @@ Lean graded agents only: heuristic | system_one.
 Examples:
   uv run python scripts/sfiii_eval_trials.py -n 5 --agent system_one --seed 0
   uv run python scripts/sfiii_eval_trials.py -n 3 --agent heuristic --difficulty 3
+  uv run python scripts/sfiii_eval_trials.py -n 1 --agent heuristic --seed 1000 --p2 wall --throttle
 
 Do not resize or click the MAME window.
 Default is uncapped emu speed; pass --throttle to watch at ~real-time.
+Default P2 is arcade CPU; --p2 wall = 2P versus + frozen proxy wall on P2 ports.
 """
 
 from __future__ import annotations
@@ -56,6 +58,15 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     )
     p.add_argument("--seed", type=int, default=0, help="Base seed (trial i uses seed+i)")
     p.add_argument("--difficulty", type=int, default=3)
+    p.add_argument(
+        "--p2",
+        choices=("cpu", "wall"),
+        default=os.environ.get("SFIII_P2_MODE", "cpu"),
+        help=(
+            "P2 opponent: arcade CPU (default) or frozen proxy wall in 2P versus "
+            "(same p2_decide / V; real SFIII physics)"
+        ),
+    )
     p.add_argument(
         "--roms",
         default=os.environ.get("SFIII_ROMS", os.path.expanduser("~/roms")),
@@ -142,6 +153,7 @@ def main(argv: list[str] | None = None) -> int:
         throttle=args.throttle,
         seed=args.seed,
         env_id=f"eval_{args.agent}",
+        p2_mode=args.p2,
     )
 
     meta = {
@@ -152,6 +164,7 @@ def main(argv: list[str] | None = None) -> int:
         "n_trials": args.trials,
         "seed0": args.seed,
         "difficulty": args.difficulty,
+        "p2_mode": args.p2,
         "throttle": args.throttle,
         "config_hash": cfg.config_hash(),
         "out_dir": str(out_dir),
@@ -161,7 +174,7 @@ def main(argv: list[str] | None = None) -> int:
     }
     print(
         f"eval start agent={args.agent} model={model} n={args.trials} "
-        f"seed0={args.seed} difficulty={args.difficulty} "
+        f"seed0={args.seed} difficulty={args.difficulty} p2={args.p2} "
         f"throttle={args.throttle} out={out_dir}",
         flush=True,
     )

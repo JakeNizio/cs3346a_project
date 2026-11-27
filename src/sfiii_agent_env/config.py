@@ -25,6 +25,9 @@ class MatchConfig:
     throttle: bool = False
     seed: int | None = 0
     env_id: str = "sfiii1"
+    # cpu = arcade AI (default author mirror). wall = 2P versus + proxy P2 policy
+    # driving P2 ports (same V / p2_decide; real SFIII physics, not proxy).
+    p2_mode: str = "cpu"
 
     def config_hash(self) -> str:
         payload = json.dumps(asdict(self), sort_keys=True)

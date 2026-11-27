@@ -96,3 +96,61 @@ def new_game(frame_ratio: int, character: str = "Ken") -> list[Step]:
     ]
     steps.extend(_ken_select_steps(frame_ratio))
     return steps
+
+
+def _tap(frame_ratio: int, actions: list[Actions], settle: int = 50) -> list[Step]:
+    """Short press then settle — SFIII select needs a release gap between nudges."""
+    press = max(1, int(12 / frame_ratio))
+    gap = max(1, int(settle / frame_ratio))
+    return [
+        {"wait": press, "actions": actions},
+        {"wait": gap, "actions": []},
+    ]
+
+
+def _ken_versus_select_steps(frame_ratio: int) -> list[Step]:
+    """Dual Ken: P1 Alex→LEFT; P2 Ryu→RIGHT×4 (DIAMBRA order), then confirms/SA."""
+    steps: list[Step] = [{"wait": int(120 / frame_ratio), "actions": []}]
+    # P1: Alex → Ken
+    steps.extend(_tap(frame_ratio, [Actions.P1_LEFT]))
+    # P2: Ryu → Gouki → Yun → Yang → Ken
+    for _ in range(4):
+        steps.extend(_tap(frame_ratio, [Actions.P2_RIGHT]))
+    # Character confirm + Super Art confirms (both ports)
+    for wait in (120, 60, 60):
+        steps.extend(
+            _tap(
+                frame_ratio,
+                [Actions.P1_JPUNCH, Actions.P2_JPUNCH],
+                settle=wait,
+            )
+        )
+    return steps
+
+
+def new_versus_game(frame_ratio: int, character: str = "Ken") -> list[Step]:
+    """2P human-vs-human start so scripted wall can drive P2 ports (no CPU).
+
+    Attract → credits → P1 start → join with P2 start on char select (not
+    simultaneous starts — that stays 1P arcade).
+    """
+    if character not in CHAR_NAME_TO_ID:
+        raise ValueError(f"unsupported character: {character}")
+    if character != "Ken":
+        raise NotImplementedError("only Ken select path is implemented")
+
+    steps: list[Step] = [
+        {"wait": 0, "actions": [Actions.SERVICE]},
+        {"wait": int(30 / frame_ratio), "actions": [Actions.P1_UP]},
+        {"wait": int(30 / frame_ratio), "actions": [Actions.P1_JPUNCH]},
+        {"wait": int(300 / frame_ratio), "actions": [Actions.COIN_P1]},
+        {"wait": int(10 / frame_ratio), "actions": [Actions.COIN_P1]},
+        {"wait": int(10 / frame_ratio), "actions": [Actions.COIN_P2]},
+        {"wait": int(10 / frame_ratio), "actions": [Actions.COIN_P2]},
+        {"wait": int(60 / frame_ratio), "actions": [Actions.P1_START]},
+        {"wait": int(180 / frame_ratio), "actions": []},
+        {"wait": int(30 / frame_ratio), "actions": [Actions.P2_START]},
+        {"wait": int(120 / frame_ratio), "actions": []},
+    ]
+    steps.extend(_ken_versus_select_steps(frame_ratio))
+    return steps

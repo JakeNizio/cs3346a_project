@@ -23,10 +23,10 @@ from contracts.obs import (
 )
 from sfiii_agent_env.mame_buttons import Actions
 
-from sfiii_agent_env.actions import decode_multidiscrete
+from sfiii_agent_env.actions import decode_multidiscrete, decode_multidiscrete_p2
 from sfiii_agent_env.characters import CHAR_NAME_TO_ID, char_name
 from sfiii_agent_env.config import MatchConfig
-from sfiii_agent_env.menus import Step, game_settings, new_game
+from sfiii_agent_env.menus import Step, game_settings, new_game, new_versus_game
 from sfiii_agent_env.ram import ROM_FILENAME, ROM_SHA256, memory_addresses
 
 logger = logging.getLogger(__name__)
@@ -121,6 +121,19 @@ class SFIIIEnv(Env):
         self.special_successes = 0
         self._started = False
 
+        self._p2_wall = str(config.p2_mode).lower() == "wall"
+        self._p2_executor = None
+        self._p2_factors = None
+        self._p2_decision_tick = 0
+        self.last_p2_skill: str | None = None
+        if self._p2_wall:
+            # Lazy: keep mametoolkit import path free of proxy until wall mode.
+            from contracts.config import RangeBands
+            from executor.skills import SkillExecutor
+
+            self._p2_ranges = RangeBands()  # track_a ranges.mame defaults
+            self._p2_executor = SkillExecutor(hold_k=6)
+
         self._boot()
 
     def _boot(self) -> None:
@@ -143,10 +156,10 @@ class SFIIIEnv(Env):
 
         if self._started:
             self._wait_for_continue()
-        self._run_steps(
-            new_game(self.config.frame_ratio, character=self.config.character)
-        )
+        menu = new_versus_game if self._p2_wall else new_game
+        self._run_steps(menu(self.config.frame_ratio, character=self.config.character))
         self.expected_health = {"P1": 0, "P2": 0}
+        self._reset_p2_wall(seed if seed is not None else self.config.seed)
         self._wait_for_fight_start()
         self._assert_character()
         return self._get_obs(), self._info()
@@ -155,6 +168,8 @@ class SFIIIEnv(Env):
         self, action: np.ndarray | list[int]
     ) -> tuple[dict[str, Any], float, bool, bool, dict[str, Any]]:
         buttons = decode_multidiscrete(action)
+        if self._p2_wall:
+            buttons = buttons + self._p2_buttons_for_step()
         self._sub_step(buttons)
         self._check_done()
 
@@ -213,13 +228,75 @@ class SFIIIEnv(Env):
                 f"character select failed: wanted {self.config.character} "
                 f"(id {expected}), got {char_name(got)} (id {got})"
             )
+        if self._p2_wall:
+            got_p2 = int(self._data["characterP2"])
+            if got_p2 != expected:
+                raise RuntimeError(
+                    f"P2 character select failed: wanted {self.config.character} "
+                    f"(id {expected}), got {char_name(got_p2)} (id {got_p2})"
+                )
         logger.info(
-            "locked P1=%s P2=%s difficulty=%s config=%s",
+            "locked P1=%s P2=%s p2_mode=%s difficulty=%s config=%s",
             self.config.character,
             char_name(int(self._data["characterP2"])),
+            self.config.p2_mode,
             self.config.difficulty,
             self.config.config_hash(),
         )
+
+    def _reset_p2_wall(self, seed: int | None) -> None:
+        if not self._p2_wall or self._p2_executor is None:
+            return
+        from proxy_env.seeds import derive_seed_factors
+
+        factors = derive_seed_factors(int(seed or 0))
+        self._p2_factors = factors
+        self._p2_executor = type(self._p2_executor)(hold_k=int(factors.k_p2))
+        self._p2_decision_tick = 0
+        self.last_p2_skill = None
+
+    def _clear_p2_wall_queue(self) -> None:
+        if self._p2_executor is not None:
+            self._p2_executor.clear()
+            self.last_p2_skill = None
+
+    def _p2_buttons_for_step(self) -> list[Actions]:
+        """Drive P2 ports with frozen proxy wall policy (skills ∈ V)."""
+        assert self._p2_executor is not None
+        from proxy_env import p2 as p2_policy
+
+        own_h = int(self._data.get("healthP1", -1))
+        opp_h = int(self._data.get("healthP2", -1))
+        live = own_h >= 0 and opp_h >= 0
+        if not live:
+            self._clear_p2_wall_queue()
+            return []
+
+        if self._p2_executor.empty():
+            obs = self._get_obs()
+            factors = self._p2_factors
+            if factors is None:
+                from proxy_env.seeds import derive_seed_factors
+
+                factors = derive_seed_factors(int(self.config.seed or 0))
+                self._p2_factors = factors
+            skill = p2_policy.p2_decide(
+                own_health=int(obs["opp_health"]),
+                opp_health=int(obs["own_health"]),
+                distance=int(obs["distance"]),
+                opp_air=bool(obs["own_air"]),
+                own_super=0,
+                round_active=bool(obs["round_active"]),
+                decision_tick=self._p2_decision_tick,
+                factors=factors,
+                ranges=self._p2_ranges,
+            )
+            self.last_p2_skill = skill
+            self._p2_decision_tick += 1
+            self._p2_executor.enqueue(skill, int(obs["opp_side"]))
+
+        pair = self._p2_executor.pop()
+        return decode_multidiscrete_p2(pair)
 
     def _get_obs(self) -> dict[str, Any]:
         own_h = int(self._data["healthP1"])
@@ -278,6 +355,8 @@ class SFIIIEnv(Env):
             "special_successes": self.special_successes,
             "config_hash": self.config.config_hash(),
             "opp_character": char_name(int(self._data.get("characterP2", 0))),
+            "p2_mode": self.config.p2_mode,
+            "p2_skill": self.last_p2_skill,
         }
 
     def _run_steps(self, steps: list[Step]) -> None:
@@ -308,6 +387,7 @@ class SFIIIEnv(Env):
     def _next_round(self) -> None:
         self.round_done = False
         self.expected_health = {"P1": 0, "P2": 0}
+        self._clear_p2_wall_queue()
         self._wait_for_fight_start()
 
     def _run_till_victor(self, data: dict[str, Any]) -> dict[str, Any]:

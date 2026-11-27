@@ -64,7 +64,12 @@ scripts/docker_sfiii.sh --gpu record -- -n 1 --agent system_one --model tev1:0.8
 
 # Live window on host DISPLAY (do not click/resize MAME)
 scripts/docker_sfiii.sh live -- -n 1 --agent heuristic --seed 1000
+
+# Optional: P1 vs frozen proxy wall on MAME (2P versus; not graded)
+scripts/docker_sfiii.sh live -- -n 1 --agent heuristic --seed 1000 --p2 wall --throttle
 ```
+
+Default MAME P2 is arcade **CPU**. `--p2 wall` starts 2P versus and drives P2 ports with the same `p2_decide` / `V` as proxy (real SFIII physics — author/demo only; graded Track A stays proxy).
 
 Clips land under `video/` (gitignored). Scored N≥20 mirror can omit `--throttle` for speed; use `--throttle` when capturing demo footage. Default Compose Ollama is **CPU** (TA-safe). `--gpu` loads `docker-compose.gpu.yml` so tev1 stays ~40 ms/decision instead of ~2 s.
 
