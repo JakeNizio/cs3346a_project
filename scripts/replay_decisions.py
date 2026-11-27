@@ -1,13 +1,20 @@
 #!/usr/bin/env python3
 """Replay frozen decision JSONL through ProxyEnv (US7 Path B — no Ollama).
 
-Consumes a committed fixture under ``experiments/fixtures/`` plus a MatchConfig
-toml. Replays logged skills into the deterministic proxy and compares the
+Consumes a committed fixture under ``experiments/fixtures/`` **or** a live
+``run_eval`` dump (``trial_*/decisions.jsonl``) plus a MatchConfig toml.
+Replays logged skills into the deterministic proxy and compares the
 aggregate to the frozen ``summary.json`` within documented tolerance.
+
+Pack a live run into a commit-ready fixture with ``scripts/pack_replay_fixture.py``.
 
 Examples:
   uv run python scripts/replay_decisions.py \\
       --fixture experiments/fixtures/proxy_heuristic_seeds_0_1 \\
+      --config configs/track_a.toml
+
+  uv run python scripts/replay_decisions.py \\
+      --fixture results/runs/us9_heuristic_1000_1049 \\
       --config configs/track_a.toml
 """
 
@@ -64,7 +71,7 @@ def main(argv: list[str] | None = None) -> int:
     from eval.replay import (
         ReplayAgent,
         compare_aggregates,
-        load_fixture_jsonl,
+        load_decisions_for_replay,
         load_frozen_summary,
         resolve_fixture_paths,
         skills_by_seed,
@@ -78,7 +85,11 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     cfg = load_match_config(config_path)
-    rows = load_fixture_jsonl(decisions_path)
+    try:
+        rows = load_decisions_for_replay(decisions_path)
+    except (FileNotFoundError, ValueError) as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
     by_seed = skills_by_seed(rows)
     seeds = list(by_seed.keys())
 

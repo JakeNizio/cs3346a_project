@@ -133,7 +133,7 @@ MAME runtime still uses `sfiii_agent_env.config.MatchConfig` for ROM/emulator kn
 - Decorrelated seed factors: `proxy_env.seeds.derive_seed_factors`.
 - Episode CLI: `scripts/run_episode.py --env proxy --agent {heuristic,system_one}` (skills ∈ `V`; decide only when `p1_needs_decision`; JSONL under `results/runs/`).
 - Eval CLI: `scripts/run_eval.py --track A --env proxy --config configs/track_a.toml --agent … --seeds/--n` (trial + aggregate JSON; `--dry-run` prints plan).
-- Replay CLI (US7 Path B): `scripts/replay_decisions.py --fixture experiments/fixtures/… --config configs/track_a.toml` — no Ollama; outcome metrics must match frozen summary exactly (latency ignored).
+- Replay CLI (US7 Path B): `scripts/replay_decisions.py --fixture experiments/fixtures/…` **or** a live `results/runs/…` dump — no Ollama; outcome metrics must match frozen summary exactly (latency ignored). Pack live → fixture: `scripts/pack_replay_fixture.py --run … --out experiments/fixtures/…`.
 - Proxy damage table: **fight-shaped recal done 2026-11-22** (~40% of US4 hit/chip; `docs/PROXY_PHYSICS.md`). Freeze before US9 — no further physics edits after Track A freeze.
 
 ## Contract test

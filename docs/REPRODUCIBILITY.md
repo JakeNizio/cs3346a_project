@@ -68,6 +68,41 @@ Fixture layout:
 | `decisions.jsonl` | Frozen `run_start` + `decision` events (skills + seeds) |
 | `summary.json` | Frozen `{meta, summary, trials}` from the live capture |
 
+Live `run_eval` dumps use `trial_XXX/decisions.jsonl` instead of one concatenated
+file. Path B accepts either layout:
+
+```bash
+# Classic committed fixture
+uv run python scripts/replay_decisions.py \
+  --fixture experiments/fixtures/proxy_heuristic_seeds_0_1 \
+  --config configs/track_a.toml
+
+# Live multi-trial run dir (audit without packing)
+uv run python scripts/replay_decisions.py \
+  --fixture results/runs/us9_heuristic_1000_1049 \
+  --config configs/track_a.toml
+```
+
+### Pack a live run → commit-ready fixture
+
+After US9 (or any scored run), reshape a dump into Path B layout:
+
+```bash
+# Full run → fixture dir
+uv run python scripts/pack_replay_fixture.py \
+  --run results/runs/us9_heuristic_1000_1049 \
+  --out experiments/fixtures/us9_heuristic_1000_1049 \
+  --overwrite --verify
+
+# Small TA slice from the same run
+uv run python scripts/pack_replay_fixture.py \
+  --run results/runs/us9_heuristic_1000_1049 \
+  --out experiments/fixtures/us9_heuristic_1000_1001 \
+  --seeds 1000-1001 --overwrite --verify
+```
+
+`--verify` runs `replay_decisions.py` on the packed fixture (outcome exact match).
+
 ### Tolerance
 
 Proxy is deterministic for a fixed seed + skill sequence.

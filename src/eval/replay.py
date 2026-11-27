@@ -159,15 +159,28 @@ def resolve_fixture_paths(
 ) -> tuple[Path, Path | None]:
     """Resolve ``--fixture`` to (decisions.jsonl, optional summary.json).
 
-    Accepts a JSONL file or a directory containing ``decisions.jsonl``.
+    Accepts:
+    - a classic fixture dir with ``decisions.jsonl`` (+ optional ``summary.json``)
+    - a live eval run dir with ``trial_*/decisions.jsonl`` (+ ``summary.json``)
+      — for run dirs, returns ``(run_dir, summary.json)``; callers must use
+      ``load_decisions_for_replay`` to materialize concatenated rows
+    - a bare ``decisions.jsonl`` file path
     """
+    from eval.fixture_pack import is_eval_run_dir, is_fixture_dir
+
     fixture = fixture.resolve()
     if fixture.is_dir():
-        decisions = fixture / "decisions.jsonl"
-        summary = fixture / "summary.json"
-        if not decisions.is_file():
-            raise FileNotFoundError(f"no decisions.jsonl in fixture dir {fixture}")
-        return decisions, summary if summary.is_file() else None
+        if is_fixture_dir(fixture):
+            decisions = fixture / "decisions.jsonl"
+            summary = fixture / "summary.json"
+            return decisions, summary if summary.is_file() else None
+        if is_eval_run_dir(fixture):
+            summary = fixture / "summary.json"
+            return fixture, summary if summary.is_file() else None
+        raise FileNotFoundError(
+            f"not a fixture or eval run dir (need decisions.jsonl or "
+            f"trial_*/decisions.jsonl): {fixture}"
+        )
     if fixture.is_file():
         summary = fixture.with_name("summary.json")
         if not summary.is_file():
@@ -175,3 +188,26 @@ def resolve_fixture_paths(
             summary = fixture.parent / "summary.json"
         return fixture, summary if summary.is_file() else None
     raise FileNotFoundError(f"fixture not found: {fixture}")
+
+
+def load_decisions_for_replay(
+    resolved_decisions: Path,
+) -> list[dict[str, Any]]:
+    """Load decision rows from a JSONL file or a live multi-trial run dir."""
+    from eval.fixture_pack import (
+        concat_decision_rows,
+        is_eval_run_dir,
+        list_trial_decision_logs,
+        select_trial_logs,
+    )
+
+    path = resolved_decisions.resolve()
+    if path.is_file():
+        return load_fixture_jsonl(path)
+    if is_eval_run_dir(path):
+        selected = select_trial_logs(list_trial_decision_logs(path))
+        return concat_decision_rows(selected)
+    raise FileNotFoundError(
+        f"cannot load decisions from {path} "
+        "(expected decisions.jsonl or eval run dir)"
+    )

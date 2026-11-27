@@ -26,7 +26,7 @@ Improve/dev mode (default): `run_eval.py` **refuses** seeds in `1000–1049` unl
 6. **Freeze** Track A soft text + configs — **Done (H43, 2026-11-26)**; **no further** criteria/instructions or proxy physics edits  
 7. **Hold-out Track A proxy** N≥50 seeds `1000–1049` (`--hold-out`): heuristic → tev1:0.8b → tev1 → nimble (unload between models) — **Next**  
 8. **MAME mirror** same configs; target N≥20 per key challenger (document if less)  
-9. **Replay fixtures** from one frozen proxy heuristic (or decisions) run for TAs  
+9. **Replay fixtures** from one frozen proxy heuristic (or decisions) run for TAs — pack with `scripts/pack_replay_fixture.py --run results/runs/… --out experiments/fixtures/… --verify` (replay also accepts live run dirs directly)  
 10. **Track B** vs Track A S1 on same `V` — separate table + Wilson CIs  
 11. **Figures** from `results/` only after hold-out  
 
