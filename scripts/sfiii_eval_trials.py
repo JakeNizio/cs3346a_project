@@ -71,6 +71,16 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="Watch at real-time speed (default: uncapped for eval)",
     )
     p.add_argument(
+        "--post-hold-s",
+        type=float,
+        default=float(os.environ.get("SFIII_POST_HOLD_S", "0")),
+        help=(
+            "After the last trial, keep stepping neutral for N seconds before "
+            "env.close() so KO / win-pose frames stay on screen for recordings "
+            "(default 0; docker record wrapper uses ~5)"
+        ),
+    )
+    p.add_argument(
         "--no-exchange-dump",
         action="store_true",
         help="Omit full exchange event lists from trials.jsonl payloads",
@@ -193,6 +203,18 @@ def main(argv: list[str] | None = None) -> int:
                 f"override_rate={result['override_rate']}",
                 flush=True,
             )
+        hold_s = float(args.post_hold_s or 0.0)
+        if hold_s > 0:
+            # Stage ends as soon as wins hit 2 (often the KO flash frame).
+            # Do NOT step further — that races into continue/VS. Sleep with the
+            # window still open so ffmpeg keeps capturing the frozen KO/win pose.
+            import time
+
+            print(
+                f"post-hold {hold_s:.1f}s (freeze last frame for recording tail)",
+                flush=True,
+            )
+            time.sleep(hold_s)
     finally:
         env.close()
 

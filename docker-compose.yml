@@ -3,10 +3,13 @@
 services:
   ollama:
     profiles: ["ollama", "proxy", "sfiii"]
-    image: ollama/ollama
+    # Pin latest so tev1 / nimble System One models can pull (older tags 412).
+    image: ollama/ollama:latest
     volumes:
       - ollama_data:/root/.ollama
     # No host ports — agents reach this only via Compose DNS (ollama:11434).
+    # GPU is opt-in: scripts/docker_sfiii.sh --gpu … → docker-compose.gpu.yml
+    # (keeps TA / no-NVIDIA `compose --profile proxy` from failing on gpus: all).
 
   proxy-agent:
     profiles: ["proxy"]
@@ -17,6 +20,7 @@ services:
       - ollama
     environment:
       - OLLAMA_HOST=http://ollama:11434
+      - SFIII_SYSTEMONE_URL=http://ollama:11434/v1/systemone
       - PYTHONUNBUFFERED=1
     volumes:
       - .:/app
@@ -32,6 +36,7 @@ services:
       - ollama
     environment:
       - OLLAMA_HOST=http://ollama:11434
+      - SFIII_SYSTEMONE_URL=http://ollama:11434/v1/systemone
       - SFIII_ROMS=/roms
       - DISPLAY=${DISPLAY:-}
       - PYTHONUNBUFFERED=1
@@ -39,8 +44,11 @@ services:
       - .:/app
       - ./roms:/roms:ro
       - ./results:/app/results
+      - ./video:/app/video
       - /tmp/.X11-unix:/tmp/.X11-unix
     working_dir: /app
+    # Live watch: host DISPLAY + /tmp/.X11-unix (scripts/docker_sfiii.sh live).
+    # Record without a window: scripts/docker_sfiii.sh record (Xvfb+ffmpeg → video/).
 
 volumes:
   ollama_data:

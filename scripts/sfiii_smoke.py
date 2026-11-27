@@ -58,6 +58,13 @@ def main() -> int:
         f"margins={info['round_margins']} opp={info['opp_character']}",
         flush=True,
     )
+    hold_s = float(os.environ.get("SFIII_POST_HOLD_S", "0") or 0.0)
+    if hold_s > 0:
+        import time
+
+        # Freeze on the last drawn frame (KO / win) — further steps leave it.
+        print(f"post-hold {hold_s:.1f}s (freeze last frame)", flush=True)
+        time.sleep(hold_s)
     env.close()
     return 0
 

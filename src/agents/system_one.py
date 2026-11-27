@@ -138,7 +138,16 @@ class SystemOneAgent:
         health: HealthScale | None = None,
     ) -> None:
         self.model = model or os.environ.get("SFIII_MODEL", DEFAULT_MODEL)
-        self.url = url or os.environ.get("SFIII_SYSTEMONE_URL", DEFAULT_URL)
+        if url:
+            self.url = url
+        elif os.environ.get("SFIII_SYSTEMONE_URL"):
+            self.url = os.environ["SFIII_SYSTEMONE_URL"]
+        elif os.environ.get("OLLAMA_HOST"):
+            # Compose sets OLLAMA_HOST=http://ollama:11434 — map to System One API.
+            host = os.environ["OLLAMA_HOST"].rstrip("/")
+            self.url = f"{host}/v1/systemone"
+        else:
+            self.url = DEFAULT_URL
         self.timeout_s = timeout_s
         self.fallback = fallback
         self.skills = skills

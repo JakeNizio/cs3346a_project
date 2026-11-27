@@ -1,0 +1,9 @@
+# Optional GPU overlay for Compose Ollama (author machines with NVIDIA).
+# Used by: scripts/docker_sfiii.sh --gpu …
+# Default docker-compose.yml stays CPU-safe for TA laptops.
+services:
+  ollama:
+    gpus: all
+    environment:
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility

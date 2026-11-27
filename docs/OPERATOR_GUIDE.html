@@ -595,12 +595,16 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
             <li>Capture a short MAME clip path for the video while the machine is set up</li>
           </ul>
           <div class="callout warn">
-            <p class="label">MAME commands</p>
+            <p class="label">MAME commands (Docker validation + record)</p>
             <p>
-              <code>uv sync --extra mame</code> · <code>export SFIII_ROMS="$(pwd)/roms"</code> · smoke
-              <code>uv run python scripts/sfiii_smoke.py</code> · mirror e.g.
-              <code>uv run python scripts/sfiii_eval_trials.py -n 20 --agent heuristic --seed 1000 --roms "$(pwd)/roms"</code>
-              then same with <code>--agent system_one --model tev1:0.8b</code>. Do not resize/click the MAME window.
+              Preferred author check: <code>docker compose --profile sfiii build sfiii-agent</code> then
+              <code>scripts/docker_sfiii.sh record-smoke</code> (mp4 under <code>video/</code>) or
+              <code>scripts/docker_sfiii.sh record -- -n 1 --agent heuristic --seed 1000 --throttle</code>.
+              System One: <code>scripts/docker_sfiii.sh --gpu record -- -n 1 --agent system_one --model tev1:0.8b --seed 1000 --throttle</code>
+              (<code>--gpu</code> opts into <code>docker-compose.gpu.yml</code>; default Compose is CPU/TA-safe).
+              Live window: <code>scripts/docker_sfiii.sh live -- -n 1 --agent heuristic --seed 1000</code>
+              (do not click/resize). Host-only alt: <code>uv sync --extra mame</code> +
+              <code>sfiii_eval_trials.py --roms "$(pwd)/roms"</code>. N≥20 mirror can drop <code>--throttle</code>.
             </p>
           </div>
         </div>
@@ -831,16 +835,17 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
         <div class="body">
           <h4>You verify</h4>
           <ul class="checks">
-            <li><code>uv sync --extra mame</code>; ROM SHA matches; <code>sfiii_smoke.py</code> green</li>
-            <li>N≥20 heuristic + <code>tev1:0.8b</code> via <code>scripts/sfiii_eval_trials.py --seed 1000 -n 20</code></li>
+            <li>Docker path: <code>scripts/docker_sfiii.sh record-smoke</code> writes <code>video/*.mp4</code></li>
+            <li>N≥20 heuristic + <code>tev1:0.8b</code> (Compose or host <code>sfiii_eval_trials.py --seed 1000 -n 20</code>)</li>
             <li>Update <code>results/us9_track_a_holdout.md</code> MAME section (or keep shortfall)</li>
-            <li>Optional: short clip path for video while emu is warm</li>
+            <li>Keep a short throttled clip path under <code>video/</code> for US12</li>
           </ul>
           <div class="callout warn">
             <p class="label">Do not</p>
             <p>
               Retune Track A criteria from MAME outcomes. Proxy remains graded.
-              <code>run_eval.py --env mame</code> is not wired — use <code>sfiii_eval_trials.py</code>.
+              <code>run_eval.py --env mame</code> is not wired — use <code>docker_sfiii.sh</code> /
+              <code>sfiii_eval_trials.py</code>. Clicking/resizing the live MAME window kills pipes.
             </p>
           </div>
         </div>

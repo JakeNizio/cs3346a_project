@@ -16,6 +16,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libfontconfig1 \
     libfreetype6 \
     xvfb \
+    x11-xserver-utils \
+    ffmpeg \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
@@ -26,7 +28,7 @@ COPY configs ./configs
 
 RUN pip install --no-cache-dir -U pip \
     && pip install --no-cache-dir ".[mame]" \
-    && chmod +x scripts/check_rom.sh
+    && chmod +x scripts/check_rom.sh scripts/with_xvfb_record.sh scripts/docker_sfiii.sh
 
 ENV SFIII_ROMS=/roms
 ENV PYTHONUNBUFFERED=1

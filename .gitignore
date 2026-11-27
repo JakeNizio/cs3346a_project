@@ -5,6 +5,8 @@ roms/*
 sfiii3n.zip
 
 # Local / large assets
+video/*
+!video/.gitkeep
 Context/
 .venv/
 __pycache__/

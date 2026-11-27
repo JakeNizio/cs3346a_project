@@ -43,6 +43,31 @@ docker compose --profile sfiii run --rm sfiii-agent \
   python scripts/sfiii_smoke.py
 ```
 
+#### MAME record / live (author validation)
+
+Compose profile `sfiii` can **record** via Xvfb+ffmpeg inside the image (no need to stare at a container; open the mp4 after), or **live**-forward the MAME window to your desktop.
+
+```bash
+# Build once after Dockerfile changes (ffmpeg + xvfb)
+docker compose --profile sfiii build sfiii-agent
+
+# Record smoke → video/smoke_*.mp4 (gitignored)
+scripts/docker_sfiii.sh record-smoke
+
+# Record one throttled heuristic stage (watchable clip)
+scripts/docker_sfiii.sh record -- -n 1 --agent heuristic --seed 1000 --throttle \
+  --out results/runs/mame_heur_seed1000_n1
+
+# System One needs NVIDIA for live-speed decisions — pass --gpu
+scripts/docker_sfiii.sh --gpu record -- -n 1 --agent system_one --model tev1:0.8b \
+  --seed 1000 --throttle
+
+# Live window on host DISPLAY (do not click/resize MAME)
+scripts/docker_sfiii.sh live -- -n 1 --agent heuristic --seed 1000
+```
+
+Clips land under `video/` (gitignored). Scored N≥20 mirror can omit `--throttle` for speed; use `--throttle` when capturing demo footage. Default Compose Ollama is **CPU** (TA-safe). `--gpu` loads `docker-compose.gpu.yml` so tev1 stays ~40 ms/decision instead of ~2 s.
+
 ROM policy: bind-mount only; never bake into image layers; never commit.
 
 Expected SHA256 for `sfiii3n.zip`:
@@ -125,7 +150,7 @@ Committed fixture: `experiments/fixtures/proxy_heuristic_seeds_0_1` (proxy heuri
 | `sfiii` | Full Dockerfile + X11; mounts `./roms:ro`; ROM checksum gate |
 | `ollama` | Shared model volume (also pulled in by proxy/sfiii profiles) |
 
-Compose Ollama is self-contained (`ollama_data` volume) and not published on the host, so a local `ollama serve` on `11434` can stay up. Agents reach it only as `http://ollama:11434` on the Compose network. Debug with `docker compose --profile proxy exec ollama …`.
+Compose Ollama is self-contained (`ollama_data` volume) and not published on the host, so a local `ollama serve` on `11434` can stay up. Agents reach it only as `http://ollama:11434` on the Compose network (`SFIII_SYSTEMONE_URL`). GPU is **opt-in** via `scripts/docker_sfiii.sh --gpu` → `docker-compose.gpu.yml` (default compose stays CPU-safe for machines without NVIDIA). Debug with `docker compose --profile proxy exec ollama ollama ps` (`100% GPU` only after `--gpu`).
 
 ## Teardown / wipe
 
