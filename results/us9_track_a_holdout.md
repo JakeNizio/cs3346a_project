@@ -48,7 +48,7 @@ Same frozen H43 criteria/instructions for all System One rungs.
 
 ## MAME mirror
 
-**Shortfall documented:** no MAME N≥20 this pass. Graded path is proxy; MAME remains author/video optional. Revisit only if submit package needs live SFIII footage.
+**Done 2026-12-01 (US9b):** N=20 seeds `1000–1019`, `--p2 wall`, uncapped. Table: [`us9b_mame_mirror.md`](us9b_mame_mirror.md). Heuristic WR 0.15 · `tev1:0.8b` WR 0.20 · paired Δ **+5pp** CI [−10, +20] (not RQ1). Graded path remains proxy.
 
 ## Artifacts
 
@@ -60,3 +60,6 @@ Same frozen H43 criteria/instructions for all System One rungs.
 | `results/runs/us9_nimble_1000_1049/` | size ladder large |
 | `results/us9_paired.json` | paired Δ JSON |
 | `scripts/paired_holdout.py` | paired bootstrap CLI |
+| `results/us9b_mame_mirror.md` | US9b MAME mirror table |
+| `results/us9b_mame_paired.json` | MAME paired Δ JSON |
+| `video/us12_mame_heuristic_seed1000_wall.mp4` | US12 MAME clip (gitignored) |

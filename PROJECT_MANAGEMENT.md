@@ -4,7 +4,7 @@
 **Plan copy:** [`docs/RESEARCH_PLAN.md`](docs/RESEARCH_PLAN.md)  
 **Agent briefing:** [`docs/AGENT_CONTEXT.md`](docs/AGENT_CONTEXT.md)  
 **Deadline:** Dec 7 (firm Dec 9)  
-**Last updated:** 2026-11-26 (US9 Done — Track A hold-out)
+**Last updated:** 2026-12-01 (US9b MAME mirror Done)
 
 Agents: pick the highest-priority story whose dependencies are **Done**. Update this file when a story’s status or AC checkboxes change.
 
@@ -36,11 +36,12 @@ Agents: pick the highest-priority story whose dependencies are **Done**. Update 
 | US8a | Improve-loop repo prep | P2 | **Done** | US6 |
 | US8b | Hands-on System One improve (dev only) | P2 | **Done** | US8a |
 | US9 | Scored Track A hold-out | P2 | **Done** | US6, US7, US8b |
+| US9b | MAME mirror (author / video) | P2 | **Done** | US9 |
 | US10 | Track B staged-skills ablation | P2 | Todo | US6 (prefer after US9) |
 | US11 | IEEE report | P3 | Todo | US9 (+ US10 if claiming ablation) |
 | US12 | Video + submit package | P3 | Todo | US11 |
 
-**Next up:** US10 (Track B) if time, else US11 report / US4b bib. US9 proxy hold-out Done (2026-11-26); RQ1 +10pp **PASS** on `tev1:0.8b`.
+**Next up:** US10 (Track B) if time, else US11 report / US4b bib. US9 proxy Done; US9b MAME mirror Done (2026-12-01). RQ1 still proxy-only **PASS**.
 
 **Cut order if behind:** Track C → shorter Track B N → MAME N reduction (keep proxy ≥50 Track A) → never cut US4–US7 or Track A hold-out.
 
@@ -241,10 +242,28 @@ Agents: pick the highest-priority story whose dependencies are **Done**. Update 
 - [x] Challengers: heuristic, tev1:0.8b, tev1, nimble (unload between loads)
 - [x] Per-agent: win rate + Wilson 95% CI; HP margin mean + 95% CI; latency median [IQR]
 - [x] Paired Δ (`tev1:0.8b` − heuristic) with bootstrap 95% CI; +10pp pass/fail on **0.8b only**
-- [x] MAME mirror ≥20 per key agent or documented shortfall
+- [x] MAME mirror ≥20 per key agent or documented shortfall → **split to US9b** (shortfall then closed)
 - [x] Config hashes match freeze record
 
-**Notes:** Proxy table in `results/us9_track_a_holdout.md` + `results/us9_paired.json`. Primary: `tev1:0.8b` WR 0.62 vs heuristic 0.34 → **+28pp** (bootstrap CI [+14, +42]) — **PASS**. Ladder: tev1 0.36, nimble 0.74. MAME shortfall documented (proxy graded). Paired helper: `scripts/paired_holdout.py`.
+**Notes:** Proxy table in `results/us9_track_a_holdout.md` + `results/us9_paired.json`. Primary: `tev1:0.8b` WR 0.62 vs heuristic 0.34 → **+28pp** (bootstrap CI [+14, +42]) — **PASS**. Ladder: tev1 0.36, nimble 0.74. Paired helper: `scripts/paired_holdout.py`. MAME details → **US9b**.
+
+---
+
+### US9b — MAME mirror (author / video)
+
+**Priority:** P2 · **Deps:** US9 · **Status:** **Done** (2026-12-01)
+
+**Story:** As a researcher, I have a real-SFIII sanity/video mirror of the frozen Track A challengers without treating it as the graded RQ1 table.
+
+**Acceptance criteria:**
+
+- [x] Docker path: `scripts/docker_sfiii.sh record-smoke` writes `video/*.mp4`
+- [x] N≥20 heuristic + `tev1:0.8b` on seeds `1000–1019` (`sfiii_eval_trials.py`, `--p2 wall`, uncapped)
+- [x] Table + paired Δ documented (`results/us9b_mame_mirror.md`, `results/us9b_mame_paired.json`); `results/us9_track_a_holdout.md` MAME section updated
+- [x] Short throttled clip path for US12: `video/us12_mame_heuristic_seed1000_wall.mp4`
+- [x] No Track A criteria/physics retune from MAME outcomes (proxy remains graded)
+
+**Notes:** Heuristic WR 0.15 · `tev1:0.8b` WR 0.20 · paired Δ **+5pp** CI [−10, +20] (not RQ1). Raw dumps gitignored under `results/runs/us9b_mame_*_1000_1019/`. Smoke clip: `video/smoke_20261202T031118Z.mp4`.
 
 ---
 
@@ -306,6 +325,7 @@ Agents: pick the highest-priority story whose dependencies are **Done**. Update 
 | Nov 26 | US8a |
 | Nov 26–28 | US8b |
 | Nov 28–Dec 1 | US9 |
+| Dec 1 | US9b (MAME mirror) |
 | Dec 1–3 | US10 |
 | Dec 4–6 | US11 |
 | Dec 7 | US12 |

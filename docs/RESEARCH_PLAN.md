@@ -33,8 +33,11 @@ todos:
     content: "US8b: Hands-on System One improve (dev seeds only) + freeze"
     status: completed
   - id: US9
-    content: "US9: Scored Track A hold-out (≥50) proxy + MAME mirror"
-    status: pending
+    content: "US9: Scored Track A hold-out (≥50) proxy"
+    status: completed
+  - id: US9b
+    content: "US9b: MAME mirror N≥20 (author/video; not RQ1)"
+    status: completed
   - id: US10
     content: "US10: Track B staged-skills agent + ablation (frozen)"
     status: pending
@@ -736,10 +739,23 @@ Dependencies flow downward. Agents should pick the highest priority story whose 
 - [x] Challengers: heuristic, tev1:0.8b, tev1, nimble (unload between loads)
 - [x] Per-agent: win rate + Wilson 95% CI; HP margin mean + 95% CI; latency median [IQR]
 - [x] Paired Δ (`tev1:0.8b` − heuristic) with bootstrap 95% CI; +10pp pass/fail on **0.8b only**
-- [x] MAME mirror ≥20 per key agent or documented shortfall
+- [x] MAME mirror ≥20 per key agent or documented shortfall → **US9b**
 - [x] Config hashes match freeze record
 
-**Notes:** Table `results/us9_track_a_holdout.md`. RQ1: `tev1:0.8b` − heuristic **+28pp** (CI [+14, +42]) — **PASS**. MAME shortfall documented.
+**Notes:** Table `results/us9_track_a_holdout.md`. RQ1: `tev1:0.8b` − heuristic **+28pp** (CI [+14, +42]) — **PASS**. MAME → **US9b**.
+
+#### US9b — MAME mirror (author / video)
+**Priority:** P2 · **Status:** Done (2026-12-01)  
+**Deps:** US9  
+**Story:** As a researcher, I have a real-SFIII sanity/video mirror without treating it as graded RQ1.  
+**AC:**
+- [x] Docker `record-smoke` writes `video/*.mp4`
+- [x] N≥20 heuristic + `tev1:0.8b` seeds `1000–1019` (`--p2 wall`)
+- [x] Table + paired Δ: `results/us9b_mame_mirror.md` / `results/us9b_mame_paired.json`; holdout MAME section updated
+- [x] Short throttled US12 clip path under `video/`
+- [x] No Track A criteria/physics retune from MAME (proxy remains graded)
+
+**Notes:** Heuristic WR 0.15 · `tev1:0.8b` 0.20 · paired +5pp CI [−10, +20] (not RQ1).
 
 #### US10 — Track B staged-skills ablation
 **Priority:** P2  
@@ -814,6 +830,7 @@ Also cite: proposal-era Gymnasium/ALE-style “locked eval” norms briefly; Foo
 | Nov 26 | US8a |
 | Nov 26–28 | US8b |
 | Nov 28–Dec 1 | US9 |
+| Dec 1 | US9b (MAME mirror) |
 | Dec 1–3 | US10 |
 | Dec 4–6 | US11 |
 | Dec 7 | US12 |
@@ -829,4 +846,4 @@ Also cite: proposal-era Gymnasium/ALE-style “locked eval” norms briefly; Foo
 3. US2 compose profiles  
 4. US4 ProxyEnv + P2  
 
-US8b freeze Done (H43, 2026-11-26). Next scored work = US9 hold-out; no Tuning-style retune after freeze.
+US8b freeze Done (H43, 2026-11-26). US9 proxy hold-out Done; US9b MAME mirror Done (2026-12-01). Next = US10 / US11; no Tuning-style retune after freeze.

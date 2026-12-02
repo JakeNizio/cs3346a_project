@@ -488,16 +488,17 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
           <tr class="done"><td>US8a</td><td>Done</td><td>Improve-loop repo prep (hypotheses.md + <code>--hold-out</code> guard) (2026-11-26)</td></tr>
           <tr class="done"><td>US8b</td><td>Done</td><td>Track A frozen on <strong>H43</strong> (2026-11-26) — <code>config_hash=99f9572bd2c5</code>, freeze commit <code>875cb42</code></td></tr>
           <tr class="done"><td>US9</td><td>Done</td><td>Proxy hold-out scored — table <code>results/us9_track_a_holdout.md</code>; RQ1 +10pp <strong>PASS</strong> (+28pp)</td></tr>
-          <tr class="next"><td>MAME</td><td>Next</td><td>US9 mirror N≥20 via <code>sfiii_eval_trials.py</code> (or keep shortfall note); then US10 / US11</td></tr>
+          <tr class="done"><td>US9b</td><td>Done</td><td>MAME mirror N=20 — <code>results/us9b_mame_mirror.md</code>; clip <code>video/us12_mame_heuristic_seed1000_wall.mp4</code></td></tr>
+          <tr class="next"><td>US10 / US11</td><td>Next</td><td>Track B if time, else IEEE report + US4b bib</td></tr>
           <tr><td>US4b</td><td>Parallel</td><td>Read 2–3 seeds in <code>report/references/starter.md</code>; keep adding IEEE refs</td></tr>
         </tbody>
       </table>
       <div class="callout ok">
-        <p class="label">US9 proxy Done — next MAME mirror (optional) / US10 / report</p>
+        <p class="label">US9 + US9b Done — next US10 (optional) / US11 report</p>
         <p>
           Soft text still locked on H43. Proxy ladder: heuristic 0.34 · <code>tev1:0.8b</code> 0.62 · <code>tev1</code> 0.36 · <code>nimble</code> 0.74.
           Primary paired Δ (<code>tev1:0.8b</code> − heuristic) <strong>+28pp</strong> bootstrap CI [+14, +42] — <strong>PASS</strong>.
-          Sit with <code>results/us9_track_a_holdout.md</code> before drafting Results. MAME: <code>uv sync --extra mame</code> + <code>scripts/sfiii_eval_trials.py</code> ( <code>run_eval.py --env mame</code> not wired).
+          MAME mirror (2026-12-01): heuristic 0.15 · <code>tev1:0.8b</code> 0.20 · paired +5pp CI [−10, +20] — not RQ1; see <code>results/us9b_mame_mirror.md</code>.
         </p>
       </div>
     </section>
@@ -582,7 +583,7 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
       <div class="phase">
         <header>
           <h3>Phase D — Scored tables</h3>
-          <span class="when">Nov 26–Dec 3 · US9 Done · MAME / US10 · <strong>Next</strong></span>
+          <span class="when">Nov 26–Dec 3 · US9 / US9b Done · US10 if time</span>
         </header>
         <div class="body">
           <h4>You do</h4>
@@ -590,9 +591,9 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
             <li class="done">Proxy hold-out N=50 seeds 1000–1049; <code>--hold-out</code>; hash <code>99f9572bd2c5</code> (2026-11-26)</li>
             <li class="done">Unload between tev1:0.8b → tev1 → nimble; same H43 criteria</li>
             <li class="done">Primary +10pp on <strong>0.8b only</strong>: <strong>PASS</strong> (+28pp); table in <code>results/us9_track_a_holdout.md</code></li>
-            <li>MAME mirror ≥20 (heuristic + <code>tev1:0.8b</code> key) — <strong>next</strong>; else keep shortfall note</li>
+            <li class="done">MAME mirror ≥20 (heuristic + <code>tev1:0.8b</code>) — <code>results/us9b_mame_mirror.md</code> (2026-12-01)</li>
             <li>US10 only if calendar allows; shorten N before cutting Track A quality</li>
-            <li>Capture a short MAME clip path for the video while the machine is set up</li>
+            <li class="done">Short MAME clip for US12: <code>video/us12_mame_heuristic_seed1000_wall.mp4</code> (+ <code>video/smoke_*.mp4</code>)</li>
           </ul>
           <div class="callout warn">
             <p class="label">MAME commands (Docker validation + record)</p>
@@ -816,29 +817,29 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
             <li class="done">N≥50 seeds 1000–1049; config hashes match freeze (<code>99f9572bd2c5</code>)</li>
             <li class="done">Tables: win rate + Wilson CI; HP CI; latency median [IQR]; paired Δ for 0.8b</li>
             <li class="done">Pass/fail of +10pp recorded honestly — <strong>PASS</strong> (+28pp CI [+14, +42])</li>
-            <li>MAME mirror ≥20 or keep documented shortfall — <strong>next operator task</strong></li>
+            <li class="done">MAME mirror ≥20 — Done US9b (2026-12-01); see <code>results/us9b_mame_mirror.md</code></li>
           </ul>
           <div class="callout stop">
             <p class="label">Stop &amp; study (~60–90 min) — still do this</p>
             <p>
               Sit with <code>results/us9_track_a_holdout.md</code>. Draft Results bullets yourself before Cursor writes prose.
               Note: mid-size <code>tev1</code> did <em>not</em> beat heuristic on proxy; <code>nimble</code> did but slower.
-              List limitations (model stochasticity, proxy≠frame data, MAME N).
+              List limitations (model stochasticity, proxy≠frame data, MAME N=20 noisy).
               This session is most of the Results 20 points.
             </p>
           </div>
         </div>
       </div>
 
-      <div class="phase">
-        <header><h3>US9b — MAME mirror</h3><span class="when">Author machine · <strong>Next</strong></span></header>
+      <div class="phase done">
+        <header><h3>US9b — MAME mirror</h3><span class="when">Author machine · Done 2026-12-01</span></header>
         <div class="body">
           <h4>You verify</h4>
           <ul class="checks">
-            <li>Docker path: <code>scripts/docker_sfiii.sh record-smoke</code> writes <code>video/*.mp4</code></li>
-            <li>N≥20 heuristic + <code>tev1:0.8b</code> (Compose or host <code>sfiii_eval_trials.py --seed 1000 -n 20</code>)</li>
-            <li>Update <code>results/us9_track_a_holdout.md</code> MAME section (or keep shortfall)</li>
-            <li>Keep a short throttled clip path under <code>video/</code> for US12</li>
+            <li class="done">Docker path: <code>scripts/docker_sfiii.sh record-smoke</code> → <code>video/smoke_20261202T031118Z.mp4</code></li>
+            <li class="done">N≥20 heuristic + <code>tev1:0.8b</code> (host <code>sfiii_eval_trials.py --seed 1000 -n 20 --p2 wall</code>)</li>
+            <li class="done">Updated <code>results/us9_track_a_holdout.md</code> + table <code>results/us9b_mame_mirror.md</code> / <code>results/us9b_mame_paired.json</code></li>
+            <li class="done">US12 clip: <code>video/us12_mame_heuristic_seed1000_wall.mp4</code> (throttled; gitignored)</li>
           </ul>
           <div class="callout warn">
             <p class="label">Do not</p>
