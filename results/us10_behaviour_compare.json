@@ -1,0 +1,361 @@
+{
+  "note": "Job labels derived retrospectively for both agents with Track B category rules. Staged job-menu compliance is 1.0 by construction (can only pick from menu); flat compliance is the informative contrast.",
+  "flat": {
+    "label": "track_a_flat",
+    "n_trials": 50,
+    "wins": 31,
+    "win_rate": 0.62,
+    "hp_margin_mean": 8.34,
+    "n_decisions": 884,
+    "decisions_per_stage": 17.68,
+    "skill_counts": {
+      "hadouken": 187,
+      "shoryu": 168,
+      "walk_in": 172,
+      "st_mp": 176,
+      "block": 109,
+      "tick_throw": 57,
+      "retreat": 15
+    },
+    "skill_share": {
+      "hadouken": 0.21153846153846154,
+      "shoryu": 0.19004524886877827,
+      "walk_in": 0.19457013574660634,
+      "st_mp": 0.19909502262443438,
+      "block": 0.12330316742081449,
+      "tick_throw": 0.06447963800904978,
+      "retreat": 0.016968325791855202
+    },
+    "category_counts": {
+      "mid": 155,
+      "anti_air": 152,
+      "far": 61,
+      "close": 221,
+      "defense": 295
+    },
+    "job_menu_compliance_overall": 0.8065610859728507,
+    "job_menu_compliance_by_category": {
+      "anti_air": {
+        "rate": 1.0,
+        "hits": 152,
+        "n": 152
+      },
+      "close": {
+        "rate": 1.0,
+        "hits": 221,
+        "n": 221
+      },
+      "defense": {
+        "rate": 0.42033898305084744,
+        "hits": 124,
+        "n": 295
+      },
+      "far": {
+        "rate": 1.0,
+        "hits": 61,
+        "n": 61
+      },
+      "mid": {
+        "rate": 1.0,
+        "hits": 155,
+        "n": 155
+      }
+    },
+    "skills_by_derived_category": {
+      "anti_air": {
+        "shoryu": 152
+      },
+      "close": {
+        "st_mp": 152,
+        "tick_throw": 57,
+        "shoryu": 12
+      },
+      "defense": {
+        "block": 109,
+        "walk_in": 111,
+        "st_mp": 24,
+        "hadouken": 32,
+        "retreat": 15,
+        "shoryu": 4
+      },
+      "far": {
+        "walk_in": 61
+      },
+      "mid": {
+        "hadouken": 155
+      }
+    },
+    "probes": {
+      "opp_air_shoryu": {
+        "n": 152,
+        "hit_rate": 1.0,
+        "top_skills": [
+          [
+            "shoryu",
+            152
+          ]
+        ]
+      },
+      "opp_air_aa_menu": {
+        "n": 152,
+        "hit_rate": 1.0,
+        "top_skills": [
+          [
+            "shoryu",
+            152
+          ]
+        ]
+      },
+      "low_hp_defense_menu": {
+        "n": 295,
+        "hit_rate": 0.42033898305084744,
+        "top_skills": [
+          [
+            "walk_in",
+            111
+          ],
+          [
+            "block",
+            109
+          ],
+          [
+            "hadouken",
+            32
+          ],
+          [
+            "st_mp",
+            24
+          ],
+          [
+            "retreat",
+            15
+          ],
+          [
+            "shoryu",
+            4
+          ]
+        ]
+      },
+      "far_menu": {
+        "n": 61,
+        "hit_rate": 1.0,
+        "top_skills": [
+          [
+            "walk_in",
+            61
+          ]
+        ]
+      },
+      "mid_menu": {
+        "n": 155,
+        "hit_rate": 1.0,
+        "top_skills": [
+          [
+            "hadouken",
+            155
+          ]
+        ]
+      },
+      "close_menu": {
+        "n": 221,
+        "hit_rate": 1.0,
+        "top_skills": [
+          [
+            "st_mp",
+            152
+          ],
+          [
+            "tick_throw",
+            57
+          ],
+          [
+            "shoryu",
+            12
+          ]
+        ]
+      }
+    }
+  },
+  "staged": {
+    "label": "track_b_staged",
+    "n_trials": 50,
+    "wins": 31,
+    "win_rate": 0.62,
+    "hp_margin_mean": 14.42,
+    "n_decisions": 836,
+    "decisions_per_stage": 16.72,
+    "skill_counts": {
+      "hadouken": 221,
+      "shoryu": 210,
+      "walk_in": 48,
+      "tick_throw": 109,
+      "retreat": 6,
+      "st_mp": 67,
+      "block": 175
+    },
+    "skill_share": {
+      "hadouken": 0.26435406698564595,
+      "shoryu": 0.2511961722488038,
+      "walk_in": 0.05741626794258373,
+      "tick_throw": 0.1303827751196172,
+      "retreat": 0.007177033492822967,
+      "st_mp": 0.08014354066985646,
+      "block": 0.20933014354066987
+    },
+    "category_counts": {
+      "mid": 193,
+      "anti_air": 210,
+      "far": 76,
+      "close": 176,
+      "defense": 181
+    },
+    "job_menu_compliance_overall": 1.0,
+    "job_menu_compliance_by_category": {
+      "anti_air": {
+        "rate": 1.0,
+        "hits": 210,
+        "n": 210
+      },
+      "close": {
+        "rate": 1.0,
+        "hits": 176,
+        "n": 176
+      },
+      "defense": {
+        "rate": 1.0,
+        "hits": 181,
+        "n": 181
+      },
+      "far": {
+        "rate": 1.0,
+        "hits": 76,
+        "n": 76
+      },
+      "mid": {
+        "rate": 1.0,
+        "hits": 193,
+        "n": 193
+      }
+    },
+    "skills_by_derived_category": {
+      "anti_air": {
+        "shoryu": 210
+      },
+      "close": {
+        "tick_throw": 109,
+        "st_mp": 67
+      },
+      "defense": {
+        "retreat": 6,
+        "block": 175
+      },
+      "far": {
+        "walk_in": 48,
+        "hadouken": 28
+      },
+      "mid": {
+        "hadouken": 193
+      }
+    },
+    "probes": {
+      "opp_air_shoryu": {
+        "n": 210,
+        "hit_rate": 1.0,
+        "top_skills": [
+          [
+            "shoryu",
+            210
+          ]
+        ]
+      },
+      "opp_air_aa_menu": {
+        "n": 210,
+        "hit_rate": 1.0,
+        "top_skills": [
+          [
+            "shoryu",
+            210
+          ]
+        ]
+      },
+      "low_hp_defense_menu": {
+        "n": 181,
+        "hit_rate": 1.0,
+        "top_skills": [
+          [
+            "block",
+            175
+          ],
+          [
+            "retreat",
+            6
+          ]
+        ]
+      },
+      "far_menu": {
+        "n": 76,
+        "hit_rate": 1.0,
+        "top_skills": [
+          [
+            "walk_in",
+            48
+          ],
+          [
+            "hadouken",
+            28
+          ]
+        ]
+      },
+      "mid_menu": {
+        "n": 193,
+        "hit_rate": 1.0,
+        "top_skills": [
+          [
+            "hadouken",
+            193
+          ]
+        ]
+      },
+      "close_menu": {
+        "n": 176,
+        "hit_rate": 1.0,
+        "top_skills": [
+          [
+            "tick_throw",
+            109
+          ],
+          [
+            "st_mp",
+            67
+          ]
+        ]
+      }
+    }
+  },
+  "paired_outcomes": {
+    "n": 50,
+    "identical_stage_result": 32,
+    "flat_only_wins": [
+      1006,
+      1011,
+      1014,
+      1015,
+      1021,
+      1027,
+      1035,
+      1043,
+      1049
+    ],
+    "staged_only_wins": [
+      1008,
+      1009,
+      1019,
+      1020,
+      1023,
+      1030,
+      1034,
+      1041,
+      1044
+    ]
+  }
+}

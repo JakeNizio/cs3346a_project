@@ -122,3 +122,36 @@ def load_match_config(path: str | Path) -> MatchConfig:
         ranges_proxy=_range_from(ranges.get("proxy")),
         ranges_mame=_range_from(ranges.get("mame")),
     )
+
+
+def load_track_b_menus(
+    path: str | Path,
+    *,
+    skills: tuple[str, ...] | None = None,
+) -> dict[str, tuple[str, ...]]:
+    """Load Track B ``[menus]`` from toml; every skill must be ⊆ shared ``V``.
+
+    Kept outside ``MatchConfig`` so Track A ``config_hash`` (H43 freeze) is unchanged.
+    """
+    cfg_path = Path(path)
+    with cfg_path.open("rb") as f:
+        data = tomllib.load(f)
+    if skills is None:
+        vocab = data.get("vocabulary", {})
+        skills = tuple(str(s) for s in vocab.get("skills", DEFAULT_SKILLS))
+    v_set = set(skills)
+    menus_raw = data.get("menus") or {}
+    if not menus_raw:
+        raise ValueError(f"no [menus] in {cfg_path}")
+    menus: dict[str, tuple[str, ...]] = {}
+    for cat, menu in menus_raw.items():
+        items = tuple(str(s) for s in menu)
+        for skill in items:
+            if skill not in v_set:
+                raise ValueError(
+                    f"menus.{cat} skill {skill!r} is outside vocabulary.skills"
+                )
+        if len(items) > 6:
+            raise ValueError(f"menus.{cat} has {len(items)} skills (>6)")
+        menus[str(cat)] = items
+    return menus

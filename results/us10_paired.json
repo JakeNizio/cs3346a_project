@@ -1,0 +1,30 @@
+{
+  "label": "Track B staged \u2212 Track A flat (tev1:0.8b)",
+  "n_paired_seeds": 50,
+  "seeds_first_last": [
+    1000,
+    1049
+  ],
+  "treatment_wins": 31,
+  "control_wins": 31,
+  "treatment_win_rate": 0.62,
+  "control_win_rate": 0.62,
+  "delta_win_rate_pp": {
+    "n": 50,
+    "delta_pp": 0.0,
+    "low_pp": -16.0,
+    "high_pp": 16.0,
+    "n_boot": 10000
+  },
+  "delta_hp_margin": {
+    "mean": 6.08,
+    "low": -2.9554294994759385,
+    "high": 15.115429499475939,
+    "std": 32.59700750006331,
+    "n": 50
+  },
+  "threshold_pp": 10.0,
+  "pass_plus10pp": false,
+  "treatment_dir": "results/runs/us10_staged_tev1_0.8b_1000_1049",
+  "control_dir": "results/runs/us9_tev1_0.8b_1000_1049"
+}

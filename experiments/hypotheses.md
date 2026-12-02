@@ -914,7 +914,7 @@ Pooled from improve `0–14` + confirms `15–29` / `30–44` / `45–49` (paire
 
 - Freeze candidate (H39 / H43 / H44 / other): **H43**
 - Why: Only candidate clearing ≥+5pp vs heur on every confirm slice; N=50 aggregate WR 0.760 (+34pp) / HP +16.2; AA mostly earned vs P2 jump-ins (99% recall, 91% precision); H39/H44 confirm-fragile. Tradeoff (shorter games, thinner block) accepted as coherent tempo, not gimmick.
-- Hold-out **US9 Done**; MAME **US9b Done**. Next: **US10 / RQ3** staged interface (controllability); same frozen Track A criteria; no Track A soft-text edits.
+- Hold-out **US9 Done**; MAME **US9b Done**; Track B **US10 Done** (Δ WR 0pp vs flat; `results/us10_track_b.md`). Next: **US11**. Same frozen Track A criteria; no Track A soft-text edits.
 - Date: **2026-11-26**
 
 ### Freeze / promotion record (US8b → US9)

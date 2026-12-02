@@ -97,6 +97,7 @@ def aggregate_trials(trials: list[dict[str, Any]]) -> dict[str, Any]:
     ]
 
     intent_tot: Counter[str] = Counter()
+    category_tot: Counter[str] = Counter()
     intent_by_range_tot: Counter[str] = Counter()
     stance_tot: Counter[str] = Counter()
     override_tot: Counter[str] = Counter()
@@ -105,6 +106,7 @@ def aggregate_trials(trials: list[dict[str, Any]]) -> dict[str, Any]:
     by_opp: dict[str, dict[str, Any]] = {}
     for t in trials:
         intent_tot.update(t.get("intent_counts") or {})
+        category_tot.update(t.get("category_counts") or {})
         intent_by_range_tot.update(t.get("intent_counts_by_range") or {})
         stance_tot.update(t.get("stance_counts") or {})
         override_tot.update(t.get("override_counts") or {})
@@ -224,6 +226,8 @@ def aggregate_trials(trials: list[dict[str, Any]]) -> dict[str, Any]:
         "mean_confidence": _mean(confs),
         "intent_counts": dict(intent_tot),
         "intent_counts_total": dict(intent_tot),
+        "category_counts": dict(category_tot),
+        "category_counts_total": dict(category_tot),
         "intent_counts_by_range_total": dict(intent_by_range_tot),
         "stance_counts_total": dict(stance_tot),
         "override_counts_total": dict(override_tot),

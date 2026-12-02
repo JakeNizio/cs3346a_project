@@ -1,5 +1,7 @@
 # Track B staged-skills (US10). Same V as Track A — interface ablation only.
 # Shared MatchConfig fields aligned with track_a (US3).
+# *** FREEZE (US10): 2026-12-02 — defense-first (AA above); AA=shoryu/block; defense=block/retreat.
+# Dev 0–14 WR 0.80 (us10_dev_staged_0_14). Same H43 soft text as Track A; no retune. ***
 
 [match]
 character = "Ken"
@@ -51,10 +53,10 @@ far = 140
 [compact_state]
 schema_version = "v3"
 
-# category → menu ⊆ V (draft from plan; freeze with US10)
+# category → menu ⊆ V (frozen; AA/defense trimmed of jab/low)
 [menus]
-anti_air = ["shoryu", "block", "st_mp"]
-defense = ["block", "retreat", "cr_lk"]
+anti_air = ["shoryu", "block"]
+defense = ["block", "retreat"]
 far = ["walk_in", "hadouken", "jump_in_jmk"]
 mid = ["st_mk", "cr_lk", "hadouken", "walk_in"]
 close = ["cr_lk", "tick_throw", "st_mp", "shoryu"]

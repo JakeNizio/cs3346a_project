@@ -7,7 +7,7 @@ Read this before implementing a user story. The locked design lives in [`RESEARC
 Lean dual-path science repo:
 
 1. **Track A (required · Done):** locked P1 heuristic vs plain System One, **flat choice over shared skill vocab `V`**, on a ROM-free **proxy** (graded) with optional MAME mirror.
-2. **Track B (RQ3 · priority next):** same `V`, but **category → subset** choice structure. Motivated by US8b: flat soft criteria on tiny models act like **coupled attractors** (hard to aim / huge blast radius) — staging is the controllability test, not “more moves.”
+2. **Track B (RQ3 · Done 2026-12-02):** same `V`, but **category → subset** choice structure. Motivated by US8b: flat soft criteria on tiny models act like **coupled attractors** (hard to aim / huge blast radius) — staging is the controllability test, not “more moves.” Freeze: defense-first (AA above); Δ WR 0pp vs flat (`results/us10_track_b.md`).
 3. **P2** is a frozen deterministic wall, not a scored baseline.
 
 Instructor sign-off: proxy is the graded path; MAME OK for author/video; DIAMBRA not required.
@@ -19,8 +19,8 @@ Instructor sign-off: proxy is the graded path; MAME OK for author/video; DIAMBRA
 - Do **not** edit hold-out seeds / frozen configs after freeze (US8b→US9).
 - Shared `V` for all scored P1s — no secret extras for Track B.
 - One hypothesis change per improve iteration (US8b).
-- Prefer highest-priority story whose deps are **Done** — after US9b that is **US10** (unless cutting to report-only).
-- Do **not** retune Track A H43 soft text while building Track B.
+- Prefer highest-priority story whose deps are **Done** — after US10 that is **US11** (report).
+- Do **not** retune Track A H43 soft text for Track B follow-ups.
 
 ## Doc map (read what you need)
 
@@ -44,8 +44,8 @@ Instructor sign-off: proxy is the graded path; MAME OK for author/video; DIAMBRA
 
 1. Meet every AC checkbox in `PROJECT_MANAGEMENT.md`.
 2. Mark the story **Done**, check boxes, add a one-line note + date.
-3. **US9 Done 2026-11-26** (H43 hold-out; `results/us9_track_a_holdout.md`). **US9b Done 2026-12-01** (MAME mirror; `results/us9b_mame_mirror.md`). No further Track A criteria/instructions edits. Next: **US10** (RQ3 controllability / staged interface) then US11.
+3. **US9 Done 2026-11-26** (H43 hold-out; `results/us9_track_a_holdout.md`). **US9b Done 2026-12-01** (MAME mirror; `results/us9b_mame_mirror.md`). **US10 Done 2026-12-02** (Track B; `results/us10_track_b.md`). No further Track A criteria/instructions edits. Next: **US11** / **US12**.
 
 ## First slice order (from plan)
 
-US1 → US3 → US2 → US4 → US5 → US6 → US7 → US8a → US8b (**frozen H43**) → US9 (**hold-out Done**, 2026-11-26) → US9b (**MAME mirror Done**, 2026-12-01). Next: **US10** (RQ3) → **US11** / **US12**. US4b in parallel.
+US1 → US3 → US2 → US4 → US5 → US6 → US7 → US8a → US8b (**frozen H43**) → US9 (**hold-out Done**, 2026-11-26) → US9b (**MAME mirror Done**, 2026-12-01) → US10 (**RQ3 Done**, 2026-12-02). Next: **US11** / **US12**. US4b in parallel.

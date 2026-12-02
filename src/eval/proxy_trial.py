@@ -5,9 +5,10 @@ from __future__ import annotations
 import time
 from collections import Counter
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any, Callable, Mapping
 
 from agents.heuristic import heuristic
+from agents.staged_skills import DEFAULT_MENUS, StagedSkillsAgent
 from agents.system_one import SystemOneAgent
 from contracts.config import MatchConfig
 from eval.metrics import SPECIAL_SKILLS
@@ -24,8 +25,9 @@ def make_proxy_agent_factory(
     cfg: MatchConfig,
     model: str | None,
     systemone_url: str | None = None,
+    menus: Mapping[str, tuple[str, ...]] | None = None,
 ) -> AgentFactory:
-    """Build a DecisionLog → agent factory for graded Track A agents."""
+    """Build a DecisionLog → agent factory for graded Track A / Track B agents."""
     bands = cfg.ranges_proxy
 
     if agent_name == "heuristic":
@@ -34,6 +36,7 @@ def make_proxy_agent_factory(
             last_confidence = None
             last_state = None
             last_error = None
+            last_category = None
 
             def act(self, obs: dict[str, Any], step: int = 0) -> str:
                 _ = step
@@ -62,6 +65,24 @@ def make_proxy_agent_factory(
                 model=model,
                 url=systemone_url,
                 skills=cfg.skills,
+                throw=bands.throw,
+                near=bands.near,
+                far=bands.far,
+                health=cfg.health,
+            )
+
+        return factory
+
+    if agent_name == "staged_skills":
+        track_b_menus = dict(menus) if menus is not None else dict(DEFAULT_MENUS)
+
+        def factory(log: DecisionLog) -> StagedSkillsAgent:
+            _ = log
+            return StagedSkillsAgent(
+                model=model,
+                url=systemone_url,
+                skills=cfg.skills,
+                menus=track_b_menus,
                 throw=bands.throw,
                 near=bands.near,
                 far=bands.far,
@@ -99,6 +120,7 @@ def run_proxy_stage_trial(
     agent = agent_factory(log)
 
     intent_counts: Counter[str] = Counter()
+    category_counts: Counter[str] = Counter()
     special_macro_counts: Counter[str] = Counter()
     decision_latencies_ms: list[float] = []
     decisions = 0
@@ -137,10 +159,19 @@ def run_proxy_stage_trial(
                 conf = getattr(agent, "last_confidence", None)
                 state_text = getattr(agent, "last_state", None)
                 err = getattr(agent, "last_error", None)
+                category = getattr(agent, "last_category", None)
+                menu = getattr(agent, "last_menu", None)
+                if category is not None:
+                    category_counts[str(category)] += 1
                 if skill not in cfg.skills:
                     raise RuntimeError(
                         f"agent returned skill {skill!r} outside V={cfg.skills}"
                     )
+                extra: dict[str, Any] = {"trial": trial_index}
+                if category is not None:
+                    extra["category"] = category
+                if menu is not None:
+                    extra["menu"] = list(menu)
                 log.decision(
                     step=steps,
                     skill=str(skill),
@@ -148,7 +179,7 @@ def run_proxy_stage_trial(
                     confidence=conf,
                     state_text=state_text,
                     error=err,
-                    extra={"trial": trial_index},
+                    extra=extra,
                 )
 
             action = skill_to_action(skill, cfg.skills)
@@ -193,6 +224,7 @@ def run_proxy_stage_trial(
             "decisions": decisions,
             "elapsed_s": round(elapsed_s, 3),
             "intent_counts": dict(intent_counts),
+            "category_counts": dict(category_counts),
             "special_macro_counts": dict(special_macro_counts),
             "special_attempts": special_attempts,
             "special_successes": None,  # proxy has no hitbox success RAM

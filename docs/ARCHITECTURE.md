@@ -121,7 +121,7 @@ MAME runtime still uses `sfiii_agent_env.config.MatchConfig` for ROM/emulator kn
 | `src/proxy_env/` | ROM-free Gymnasium env + frozen P2 (US4) |
 | `src/sfiii_agent_env/` | Open MAME facade |
 | `src/executor/` | `SkillExecutor` (V → buttons) + legacy `IntentExecutor` |
-| `src/agents/` | `heuristic`, `system_one` (flat over `V`); later `staged_skills` |
+| `src/agents/` | `heuristic`, `system_one` (flat over `V`), `staged_skills` (Track B) |
 | `src/eval/` | Proxy/MAME trials + §5 aggregates (`scripts/run_eval.py`) |
 | `src/logging_util/` | Decision JSONL |
 

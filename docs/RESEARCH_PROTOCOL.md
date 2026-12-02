@@ -1,6 +1,6 @@
 # Research protocol
 
-**Status:** US9 Done — Track A hold-out scored on H43 (2026-11-26); primary +10pp PASS. US9b MAME mirror Done (2026-12-01). **Next = US10 (RQ3 staged interface / controllability)** then US11.  
+**Status:** US9 Done — Track A hold-out scored on H43 (2026-11-26); primary +10pp PASS. US9b MAME mirror Done (2026-12-01). US10 Track B Done (2026-12-02; Δ WR 0pp vs flat). **Next = US11** then US12.  
 Full rules: [`RESEARCH_PLAN.md`](RESEARCH_PLAN.md) §4–§5. CLI: `scripts/run_eval.py`. Stories: [`../PROJECT_MANAGEMENT.md`](../PROJECT_MANAGEMENT.md). Flat-menu attractor notes: [`../experiments/hypotheses.md`](../experiments/hypotheses.md).
 
 ## US8a → US8b split

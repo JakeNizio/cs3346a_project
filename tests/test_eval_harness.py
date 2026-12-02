@@ -107,7 +107,8 @@ class TestDryRunAndRefuse(unittest.TestCase):
         self.assertEqual(r.returncode, 2)
         self.assertIn("ambiguous track", r.stderr.lower())
 
-    def test_refuse_track_b_execute(self) -> None:
+    def test_track_b_execute_plan_allowed(self) -> None:
+        """US10: Track B execute is wired; dry-run still prints a plan."""
         r = _run(
             [
                 "--track",
@@ -120,10 +121,12 @@ class TestDryRunAndRefuse(unittest.TestCase):
                 "staged_skills",
                 "--n",
                 "1",
+                "--dry-run",
             ]
         )
-        self.assertEqual(r.returncode, 2)
-        self.assertIn("US10", r.stderr)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("staged_skills", r.stdout)
+        self.assertNotIn("not implemented until US10", r.stderr)
 
     def test_track_b_dry_run_ok(self) -> None:
         r = _run(

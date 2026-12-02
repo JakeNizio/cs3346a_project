@@ -40,7 +40,7 @@ todos:
     status: completed
   - id: US10
     content: "US10: Track B staged-skills agent + ablation (frozen)"
-    status: pending
+    status: completed
   - id: US11
     content: "US11: IEEE report"
     status: pending
@@ -178,7 +178,7 @@ Fair agent comparison requires a **matched action space**. Giving Track B jump-i
 | Track | Agent | Env | Role | Status |
 | --- | --- | --- | --- | --- |
 | **A** | heuristic vs System One, **flat choice over shared `V`** × sizes | Proxy graded; MAME mirror | Main paper (RQ1/RQ2) | **Required · Done** |
-| **B** | System One, **category→subset of same `V`** (code-derived category) | Proxy (+ MAME clip) | Interface ablation (RQ3): WR + controllability | **Priority next; shorten N before cutting claim** |
+| **B** | System One, **category→subset of same `V`** (code-derived category) | Proxy (+ MAME clip) | Interface ablation (RQ3): WR + controllability | **Done 2026-12-02** (defense-first freeze; Δ WR 0pp; teach deferred) |
 | **C** | Same as B, but **model picks category** | Proxy | Who chooses the bucket? | **Optional / cut-first** |
 
 Success criterion (reported, not AC): ≥+10pp win rate vs heuristic for at least one size.
@@ -265,6 +265,8 @@ obs → compact_state
 
 **v1 category derivation (no opponent classifier):**
 
+Priority order (first match wins):
+
 | Condition | Category |
 | --- | --- |
 | `opp_air` | `anti_air` |
@@ -273,15 +275,17 @@ obs → compact_state
 | range MID | `mid` |
 | range NEAR/THROW | `close` |
 
-**Example menus (all ⊆ `V`):**
+AA above defense so jump responses are not hard-locked when low HP.
+
+**Frozen menus (US10; all ⊆ `V`):**
 
 | Category | Skills |
 | --- | --- |
+| `anti_air` | `shoryu`, `block` |
+| `defense` | `block`, `retreat` |
 | `far` | `walk_in`, `hadouken`, `jump_in_jmk` |
 | `mid` | `st_mk`, `cr_lk`, `hadouken`, `walk_in` |
 | `close` | `cr_lk`, `tick_throw`, `st_mp`, `shoryu` |
-| `anti_air` | `shoryu`, `block`, `st_mp` |
-| `defense` | `block`, `retreat`, `cr_lk` |
 
 **What we drop from craft atomic:** opponent labels, 29-tool menus with extras, saturation gates, rewrites.
 
@@ -762,18 +766,19 @@ Dependencies flow downward. Agents should pick the highest priority story whose 
 **Notes:** Heuristic WR 0.15 · `tev1:0.8b` 0.20 · paired +5pp CI [−10, +20] (not RQ1).
 
 #### US10 — Track B staged-skills ablation
-**Priority:** P2 (priority next after US9b)  
+**Priority:** P2  
 **Deps:** US6; after US9 freeze (H43 locked)  
+**Status:** Done (2026-12-02) — paired Δ WR 0.0pp CI [−16, +16]; see `results/us10_track_b.md`.  
 **Story:** As a researcher, I test whether staging the same `V` makes tiny System One **more controllable** (and possibly stronger) than flat choice — RQ3, not RQ1.  
 **Motivation:** US8b flat-menu improve showed coupled attractors / no clean soft dial (`experiments/hypotheses.md`).  
 **AC:**
-- [ ] `staged_skills` agent: category → menu ⊆ **same `V`** → pick skill
-- [ ] Primary contrast: Track B vs Track A at `tev1:0.8b`, same `V`, paired Δ + bootstrap 95% CI
-- [ ] Methods/Discussion state: matched action space; ablation is choice structure only; cite flat-menu controllability failure as motivation
-- [ ] Config frozen (commit + `track_b.toml`); category/skill histograms logged
-- [ ] Optional secondary: one documented teach package (e.g. AA) comparing edit locality flat vs staged — or honest “WR-only” if calendar forces
-- [ ] No craft agents in graded tree; PRIOR_LEARNINGS text only; no Track A soft-text retune
-- [ ] Suitable short clip path documented for video
+- [x] `staged_skills` agent: category → menu ⊆ **same `V`** → pick skill
+- [x] Primary contrast: Track B vs Track A at `tev1:0.8b`, same `V`, paired Δ + bootstrap 95% CI
+- [x] Methods/Discussion state: matched action space; ablation is choice structure only; cite flat-menu controllability failure as motivation
+- [x] Config frozen (commit + `track_b.toml`); category/skill histograms logged
+- [x] Optional secondary: one documented teach package (e.g. AA) comparing edit locality flat vs staged — or honest “WR-only” if calendar forces
+- [x] No craft agents in graded tree; PRIOR_LEARNINGS text only; no Track A soft-text retune
+- [x] Suitable short clip path documented for video
 
 ### P3 — Deliverables
 

@@ -173,12 +173,6 @@ def _resolve_plan(args: argparse.Namespace, cfg: Any) -> dict[str, Any]:
                 f"error: Track B agent must be one of {sorted(TRACK_B_AGENTS)}; "
                 f"got {args.agent!r}"
             )
-        # staged_skills lands in US10 — refuse execute (dry-run plan still ok)
-        if not args.dry_run:
-            raise SystemExit(
-                "error: Track B / staged_skills not implemented until US10; "
-                "use --dry-run to print a plan only"
-            )
 
     if args.env == "mame" and not args.dry_run:
         raise SystemExit(
@@ -277,6 +271,7 @@ def main(argv: list[str] | None = None) -> int:
         print("dry-run: not executing", flush=True)
         return 0
 
+    from contracts.config import load_track_b_menus
     from eval.aggregate import aggregate_trials, write_outputs
     from eval.paths import EVAL_RUNS
     from eval.proxy_trial import make_proxy_agent_factory, run_proxy_stage_trial
@@ -289,6 +284,10 @@ def main(argv: list[str] | None = None) -> int:
         else EVAL_RUNS / f"eval_{stamp}_{args.track}_{args.agent}"
     )
     out_dir.mkdir(parents=True, exist_ok=True)
+
+    menus = None
+    if args.agent == "staged_skills":
+        menus = load_track_b_menus(config_path, skills=cfg.skills)
 
     meta = {
         "stamp": stamp,
@@ -306,12 +305,15 @@ def main(argv: list[str] | None = None) -> int:
         "skills": plan["skills"],
         "out_dir": str(out_dir),
     }
+    if menus is not None:
+        meta["menus"] = {k: list(v) for k, v in menus.items()}
 
     factory = make_proxy_agent_factory(
         agent_name=args.agent,
         cfg=cfg,
         model=plan["model"],
         systemone_url=args.systemone_url,
+        menus=menus,
     )
     env = ProxyEnv(cfg)
     trials: list[dict[str, Any]] = []
@@ -360,6 +362,7 @@ def main(argv: list[str] | None = None) -> int:
                 "latency_median_iqr_ms": summary.get("latency_median_iqr_ms"),
                 "specials": summary.get("specials"),
                 "intent_counts": summary.get("intent_counts"),
+                "category_counts": summary.get("category_counts"),
                 "config_hash": meta["config_hash"],
                 "git_commit": meta["git_commit"],
             },
