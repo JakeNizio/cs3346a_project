@@ -4,7 +4,7 @@
 **Plan copy:** [`docs/RESEARCH_PLAN.md`](docs/RESEARCH_PLAN.md)  
 **Agent briefing:** [`docs/AGENT_CONTEXT.md`](docs/AGENT_CONTEXT.md)  
 **Deadline:** Dec 7 (firm Dec 9)  
-**Last updated:** 2026-12-01 (US9b MAME mirror Done)
+**Last updated:** 2026-12-01 (US9b Done; US10 motivated by flat-menu controllability)
 
 Agents: pick the highest-priority story whose dependencies are **Done**. Update this file when a story’s status or AC checkboxes change.
 
@@ -37,13 +37,13 @@ Agents: pick the highest-priority story whose dependencies are **Done**. Update 
 | US8b | Hands-on System One improve (dev only) | P2 | **Done** | US8a |
 | US9 | Scored Track A hold-out | P2 | **Done** | US6, US7, US8b |
 | US9b | MAME mirror (author / video) | P2 | **Done** | US9 |
-| US10 | Track B staged-skills ablation | P2 | Todo | US6 (prefer after US9) |
-| US11 | IEEE report | P3 | Todo | US9 (+ US10 if claiming ablation) |
+| US10 | Track B staged-skills ablation (RQ3) | P2 | Todo | US6, US9 |
+| US11 | IEEE report | P3 | Todo | US9 (+ US10 if claiming RQ3) |
 | US12 | Video + submit package | P3 | Todo | US11 |
 
-**Next up:** US10 (Track B) if time, else US11 report / US4b bib. US9 proxy Done; US9b MAME mirror Done (2026-12-01). RQ1 still proxy-only **PASS**.
+**Next up:** **US10** (Track B / RQ3) — author priority: flat soft criteria on `tev1:0.8b` were hard to aim (coupled attractors; see `experiments/hypotheses.md`). Parallel: US4b bib. Then US11/US12. RQ1 stays proxy **PASS**.
 
-**Cut order if behind:** Track C → shorter Track B N → MAME N reduction (keep proxy ≥50 Track A) → never cut US4–US7 or Track A hold-out.
+**Cut order if behind:** Track C → shorter Track B N (keep the controllability *claim* even if N is small) → never cut US4–US7 or Track A hold-out.
 
 ---
 
@@ -267,19 +267,22 @@ Agents: pick the highest-priority story whose dependencies are **Done**. Update 
 
 ---
 
-### US10 — Track B staged-skills ablation
+### US10 — Track B staged-skills ablation (RQ3)
 
-**Priority:** P2 · **Deps:** US6; prefer after US9 freeze · **Status:** Todo
+**Priority:** P2 (priority next) · **Deps:** US6, US9 (H43 frozen) · **Status:** Todo
 
-**Story:** As a researcher, I report a staged-skills **interface** ablation vs plain intents — not as RQ1.
+**Story:** As a researcher, I test whether **category → subset of the same `V`** makes tiny System One more **controllable** (and possibly stronger) than flat choice — interface ablation, not RQ1.
+
+**Motivation (locked interest):** US8b showed soft criteria on a flat menu are not local patches: they change relative pull and snap into discrete band attractors; “clearer description” often fails or has huge blast radius (`experiments/hypotheses.md` Model dynamics; H39↔H41 no clean dial). Staging shrinks the competition set per decision. Same moves; no craft gates/rewrites.
 
 **Acceptance criteria:**
 
 - [ ] `staged_skills` agent: category → menu ⊆ **same `V`** → pick skill
 - [ ] Primary contrast: Track B vs Track A at `tev1:0.8b`, same `V`, paired Δ + bootstrap 95% CI
-- [ ] Methods state: matched action space; ablation is choice structure only
+- [ ] Methods/Discussion: matched action space; choice structure only; cite flat-menu controllability failure as why RQ3 matters
 - [ ] Config frozen (commit + `track_b.toml`); category/skill histograms logged
-- [ ] No craft agents in graded tree; PRIOR_LEARNINGS text only
+- [ ] Optional secondary: one teach package comparing edit locality flat vs staged — or WR-only if calendar forces, stated honestly
+- [ ] No craft agents in graded tree; PRIOR_LEARNINGS text only; **no** Track A soft-text retune from Track B work
 - [ ] Suitable short clip path documented for video
 
 ---

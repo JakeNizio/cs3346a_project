@@ -1,7 +1,7 @@
 # Research protocol
 
-**Status:** US9 Done — Track A hold-out scored on H43 (2026-11-26); primary +10pp PASS. US9b MAME mirror Done (2026-12-01). Next = US10 / US11.  
-Full rules: [`RESEARCH_PLAN.md`](RESEARCH_PLAN.md) §4–§5. CLI: `scripts/run_eval.py`. Stories: [`../PROJECT_MANAGEMENT.md`](../PROJECT_MANAGEMENT.md).
+**Status:** US9 Done — Track A hold-out scored on H43 (2026-11-26); primary +10pp PASS. US9b MAME mirror Done (2026-12-01). **Next = US10 (RQ3 staged interface / controllability)** then US11.  
+Full rules: [`RESEARCH_PLAN.md`](RESEARCH_PLAN.md) §4–§5. CLI: `scripts/run_eval.py`. Stories: [`../PROJECT_MANAGEMENT.md`](../PROJECT_MANAGEMENT.md). Flat-menu attractor notes: [`../experiments/hypotheses.md`](../experiments/hypotheses.md).
 
 ## US8a → US8b split
 
@@ -21,6 +21,9 @@ US6 eval harness
   → US8b: seed v0 → dev 0–49 (N≤15) → promote/log → freeze H43 (done 2026-11-26)
   → hold-out 1000–1049 (N≥50, --hold-out)  ← DONE (US9, 2026-11-26)
   → write table once (`results/us9_track_a_holdout.md`)
+  → US9b MAME mirror N≥20  ← DONE (2026-12-01)
+  → US10 Track B: staged category→menu ⊆ same V (RQ3; controllability + WR)
+       — do not retune H43 Track A soft text
 ```
 
 ## Proxy physics window (operator lock — 2026-11-22)

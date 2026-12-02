@@ -489,16 +489,19 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
           <tr class="done"><td>US8b</td><td>Done</td><td>Track A frozen on <strong>H43</strong> (2026-11-26) — <code>config_hash=99f9572bd2c5</code>, freeze commit <code>875cb42</code></td></tr>
           <tr class="done"><td>US9</td><td>Done</td><td>Proxy hold-out scored — table <code>results/us9_track_a_holdout.md</code>; RQ1 +10pp <strong>PASS</strong> (+28pp)</td></tr>
           <tr class="done"><td>US9b</td><td>Done</td><td>MAME mirror N=20 — <code>results/us9b_mame_mirror.md</code>; clip <code>video/us12_mame_heuristic_seed1000_wall.mp4</code></td></tr>
-          <tr class="next"><td>US10 / US11</td><td>Next</td><td>Track B if time, else IEEE report + US4b bib</td></tr>
+          <tr class="next"><td>US10</td><td>Next</td><td>RQ3 staged skills — controllability after flat-menu attractors (<code>hypotheses.md</code>)</td></tr>
+          <tr><td>US11 / US12</td><td>After</td><td>IEEE report + video; claim RQ3 only if US10 lands</td></tr>
           <tr><td>US4b</td><td>Parallel</td><td>Read 2–3 seeds in <code>report/references/starter.md</code>; keep adding IEEE refs</td></tr>
         </tbody>
       </table>
       <div class="callout ok">
-        <p class="label">US9 + US9b Done — next US10 (optional) / US11 report</p>
+        <p class="label">US9 + US9b Done — next US10 (RQ3 / author priority)</p>
         <p>
-          Soft text still locked on H43. Proxy ladder: heuristic 0.34 · <code>tev1:0.8b</code> 0.62 · <code>tev1</code> 0.36 · <code>nimble</code> 0.74.
-          Primary paired Δ (<code>tev1:0.8b</code> − heuristic) <strong>+28pp</strong> bootstrap CI [+14, +42] — <strong>PASS</strong>.
-          MAME mirror (2026-12-01): heuristic 0.15 · <code>tev1:0.8b</code> 0.20 · paired +5pp CI [−10, +20] — not RQ1; see <code>results/us9b_mame_mirror.md</code>.
+          Soft text still locked on H43. Proxy RQ1: <code>tev1:0.8b</code> − heuristic <strong>+28pp</strong> — <strong>PASS</strong>.
+          MAME mirror documented (not RQ1). <strong>Why US10:</strong> US8b showed flat soft criteria on
+          <code>tev1:0.8b</code> act like coupled band attractors (no clean dial) — staging category→subset of the
+          <strong>same</strong> <code>V</code> tests whether soft teaching becomes more aimable. See
+          <code>experiments/hypotheses.md</code> Model dynamics.
         </p>
       </div>
     </section>
@@ -592,7 +595,7 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
             <li class="done">Unload between tev1:0.8b → tev1 → nimble; same H43 criteria</li>
             <li class="done">Primary +10pp on <strong>0.8b only</strong>: <strong>PASS</strong> (+28pp); table in <code>results/us9_track_a_holdout.md</code></li>
             <li class="done">MAME mirror ≥20 (heuristic + <code>tev1:0.8b</code>) — <code>results/us9b_mame_mirror.md</code> (2026-12-01)</li>
-            <li>US10 only if calendar allows; shorten N before cutting Track A quality</li>
+            <li>US10 (RQ3) next — shorten N before dropping the controllability claim; never retune H43 Track A text</li>
             <li class="done">Short MAME clip for US12: <code>video/us12_mame_heuristic_seed1000_wall.mp4</code> (+ <code>video/smoke_*.mp4</code>)</li>
           </ul>
           <div class="callout warn">
@@ -853,17 +856,28 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
       </div>
 
       <div class="phase">
-        <header><h3>US10 — Track B ablation</h3><span class="when">If time</span></header>
+        <header><h3>US10 — Track B ablation (RQ3)</h3><span class="when">Priority next · Dec 1–3</span></header>
         <div class="body">
+          <h4>Why this matters (you felt it in US8b)</h4>
+          <p>
+            Flat soft criteria on <code>tev1:0.8b</code> reweight a coupled menu and snap into band attractors —
+            clearer English often does not map to intended local behavior (H39↔H41 “no clean dial”).
+            Staging = category → small menu ⊆ <strong>same</strong> <code>V</code> so teaching competes inside a role.
+            That is RQ3: interface / controllability, not more moves and not craft gates.
+          </p>
           <h4>You verify</h4>
           <ul class="checks">
-            <li>Same V; only choice structure changes</li>
-            <li>Paired Δ vs Track A at tev1:0.8b</li>
-            <li>Methods say “interface ablation,” not “more moves”</li>
+            <li>Same <code>V</code>; only choice structure changes; H43 Track A soft text stays frozen</li>
+            <li>Paired Δ vs Track A at <code>tev1:0.8b</code> (+ category/skill histograms)</li>
+            <li>Methods/Discussion cite flat-menu controllability failure; say “interface ablation,” not “more moves”</li>
+            <li>Optional: one teach package comparing edit blast radius flat vs staged</li>
           </ul>
           <div class="callout warn">
             <p class="label">Cut discipline</p>
-            <p>US9 proxy tables exist. Prefer MAME clip / report over a rushed US10 if the calendar is tight.</p>
+            <p>
+              Shorten Track B N before dropping RQ3 entirely. A small-N controllability note still beats silence
+              if the calendar is tight — but do not rush broken menus into the PDF.
+            </p>
           </div>
         </div>
       </div>

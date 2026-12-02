@@ -62,7 +62,9 @@ Acceptance criteria below mean **protocol fidelity**, not “must beat +10pp.”
 
 ### Ablation in one paragraph (RQ3 / Track B)
 
-**Ablation** = same eval, change one system, measure the delta. Track A = System One **flat** over shared `V` vs heuristic. Track B = System One **staged** (category→subset of same `V`). RQ3: does staging help on a matched move set? Old craft atomic is PRIOR_LEARNINGS only. Track C (optional) = model also picks category.
+**Ablation** = same eval, change one system, measure the delta. Track A = System One **flat** over shared `V` vs heuristic. Track B = System One **staged** (category→subset of same `V`). RQ3: does staging help on a matched move set — on **win rate and/or controllability**? Old craft atomic is PRIOR_LEARNINGS only. Track C (optional) = model also picks category.
+
+**Author motivation (post-US8b, 2026-12-01):** Flat soft criteria on `tev1:0.8b` behaved like a **coupled attractor system**, not local if-then patches (`experiments/hypotheses.md` Model dynamics; H39↔H41 “no clean dial”). Wording changes reweight the whole menu and snap into discrete range scripts, so “clearer description → intended behavior” often fails. Track B tests whether **category → small menu ⊆ same `V`** shrinks competition at each decision so soft teaching is more aimable. Same moves; only choice structure changes. Null WR with clearer local edit response is still a valid RQ3 finding.
 
 ### Opponent intent: emergent (default)
 
@@ -158,25 +160,25 @@ project_full/
 | --- | --- |
 | **RQ1** | Under locked scaffolding and **shared move set `V`**, does System One beat the P1 heuristic on **stage win rate** (primary) and **mean HP margin** (secondary)? |
 | **RQ2** | How does quality change across `tev1:0.8b` → `tev1` → `nimble`? |
-| **RQ3** | Does a **staged (category→subset) interface** improve vs **flat choice over the same `V`**? |
+| **RQ3** | Does a **staged (category→subset) interface** improve vs **flat choice over the same `V`** — on stage outcomes **and/or** soft-criteria controllability (smaller edit blast radius)? |
 | **RQ4** | Do rankings hold on MAME vs proxy? |
 
 ### Claim language (transparency — locked)
 
 - **Shared move set (locked):** All scored P1 agents — heuristic, Track A System One, Track B System One — execute from the **same frozen vocabulary `V`** (same executor macros). No agent gets secret extras.
 - **RQ1:** Heuristic vs System One choosing from **flat `V`** (or a fixed alias of `V`) + frozen soft criteria. Attribute to **System One + frozen criteria**, not “the model alone.”
-- **RQ3:** Track B vs Track A System One on **the same `V`** — only the *choice structure* changes (flat menu vs category→subset). Not “more moves.”
+- **RQ3:** Track B vs Track A System One on **the same `V`** — only the *choice structure* changes (flat menu vs category→subset). Not “more moves.” Report paired Δ WR **and** (when claimed) edit/controllability evidence from the hyp log + staged improve notes.
 - Soft criteria / code-derived categories are **declared scaffolding**.
 - Env seed makes **proxy dynamics** reproducible; System One outputs may still vary — report as limitation unless decoding can be pinned.
 
 ### Why same moves (methodology)
 
-Fair agent comparison requires a **matched action space**. Giving Track B jump-ins/shoryu the others lack makes wins uninterpretable. Hierarchy is still a real RQ: same skills, different decision interface.
+Fair agent comparison requires a **matched action space**. Giving Track B jump-ins/shoryu the others lack makes wins uninterpretable. Hierarchy is still a real RQ: same skills, different decision interface — motivated by flat-menu **controllability** failure modes on tiny models (US8b), not by wanting a stronger move set.
 
 | Track | Agent | Env | Role | Status |
 | --- | --- | --- | --- | --- |
-| **A** | heuristic vs System One, **flat choice over shared `V`** × sizes | Proxy graded; MAME mirror | Main paper | **Required** |
-| **B** | System One, **category→subset of same `V`** (code-derived category) | MAME video + proxy | Interface ablation vs Track A | **Required if time; shorten N before cutting A** |
+| **A** | heuristic vs System One, **flat choice over shared `V`** × sizes | Proxy graded; MAME mirror | Main paper (RQ1/RQ2) | **Required · Done** |
+| **B** | System One, **category→subset of same `V`** (code-derived category) | Proxy (+ MAME clip) | Interface ablation (RQ3): WR + controllability | **Priority next; shorten N before cutting claim** |
 | **C** | Same as B, but **model picks category** | Proxy | Who chooses the bucket? | **Optional / cut-first** |
 
 Success criterion (reported, not AC): ≥+10pp win rate vs heuristic for at least one size.
@@ -283,7 +285,9 @@ obs → compact_state
 
 **What we drop from craft atomic:** opponent labels, 29-tool menus with extras, saturation gates, rewrites.
 
-**Improve loop for Track B:** only category rules / criteria / which subset maps where — **not** adding moves outside `V`. Prefer freeze Track A first.
+**Why stage (controllability hypothesis):** On flat Track A, soft criteria change **relative pull** across the whole menu; the agent settles into **band attractors** (fragile equilibria). Same-band rivals and “win-skill” edits have huge blast radius; there is often **no continuous dial** between desired mixes (see hyp Model dynamics). Staging forces an earlier **job** choice so skill criteria compete inside a ≤6 menu — predicted to make teaching more local without adding moves or craft gates.
+
+**Improve loop for Track B:** only category rules / criteria / which subset maps where — **not** adding moves outside `V`. Track A is frozen (H43); do not retune Track A soft text to “help” Track B.
 
 ### Track C design — model picks category (optional)
 
@@ -579,7 +583,7 @@ They are **authored and frozen**, not extracted from Capcom frame data.
 | --- | --- |
 | Decision stack: state → skill ∈ `V` → executor | Exact damage, advantage, whiff punish timing |
 | Relative ranking of agents under locked protocol | “This hadouken is -5 on block” |
-| Whether staged vs flat choice helps small models | Combo routes, hitbox-specific tech |
+| Whether staged vs flat choice helps small models (WR and/or soft-teach controllability) | Combo routes, hitbox-specific tech |
 | Latency / size ladder trends (maybe) | Arcade CPU behavior details |
 
 **RQ4 is the transfer check:** run the **same agents/configs** on MAME. If rankings agree, the *decision-layer* finding is more credible. If they disagree, say so — proxy was a reproducible lab, not a physics twin. Transfer is **structural**, not pixel/frame fidelity.
@@ -758,15 +762,17 @@ Dependencies flow downward. Agents should pick the highest priority story whose 
 **Notes:** Heuristic WR 0.15 · `tev1:0.8b` 0.20 · paired +5pp CI [−10, +20] (not RQ1).
 
 #### US10 — Track B staged-skills ablation
-**Priority:** P2  
-**Deps:** US6; prefer after US9 freeze for paper table (video can use earlier freeze)  
-**Story:** As a researcher, I report a staged-skills **interface** ablation vs plain intents — not as RQ1.  
+**Priority:** P2 (priority next after US9b)  
+**Deps:** US6; after US9 freeze (H43 locked)  
+**Story:** As a researcher, I test whether staging the same `V` makes tiny System One **more controllable** (and possibly stronger) than flat choice — RQ3, not RQ1.  
+**Motivation:** US8b flat-menu improve showed coupled attractors / no clean soft dial (`experiments/hypotheses.md`).  
 **AC:**
 - [ ] `staged_skills` agent: category → menu ⊆ **same `V`** → pick skill
 - [ ] Primary contrast: Track B vs Track A at `tev1:0.8b`, same `V`, paired Δ + bootstrap 95% CI
-- [ ] Methods state: matched action space; ablation is choice structure only
+- [ ] Methods/Discussion state: matched action space; ablation is choice structure only; cite flat-menu controllability failure as motivation
 - [ ] Config frozen (commit + `track_b.toml`); category/skill histograms logged
-- [ ] No craft agents in graded tree; PRIOR_LEARNINGS text only
+- [ ] Optional secondary: one documented teach package (e.g. AA) comparing edit locality flat vs staged — or honest “WR-only” if calendar forces
+- [ ] No craft agents in graded tree; PRIOR_LEARNINGS text only; no Track A soft-text retune
 - [ ] Suitable short clip path documented for video
 
 ### P3 — Deliverables

@@ -9,6 +9,7 @@ Craft agents (`atomic_macro`, `macro_micro`, opponent lore loops) are **omitted*
 ## Keep for Track A design
 
 1. **Soft criteria can fail on tiny models.** `tev1:0.8b` often collapses to a range script (FAR→approach, MID→attack, THROW→throw) or a single exclusive tool. Soft text alone is weak; still prefer soft criteria + shared `V` over post-choice rewrites (plan forbids gates/rewrites on scored Track A).
+1b. **Flat menus are coupled attractors (US8b → US10).** Soft criteria change *relative pull* across the whole `V`, not local if-then patches. Strong mixes are fragile equilibria; edits snap to discrete scripts with **no clean dial** (see `experiments/hypotheses.md` Model dynamics). That is why Track B stages **category → subset ⊆ same `V`**: test controllability of the interface, not extra moves or craft gates.
 2. **Open-ended defend/retreat turtles.** Parking on `block`/`retreat` when behind killed offense (0 wins, huge defend share). Prefer short, threatened-only defense — matches P2/heuristic “block only when low **and** threatened.”
 3. **High block rate ≠ good defense.** Mid-range hold-back looked like “success” while dealing no damage.
 4. **Don’t meter-gate hadouken as a stock Super.** Executor specials are motion skills; SA stocks are out of `V` for v1.
@@ -34,8 +35,8 @@ Craft agents (`atomic_macro`, `macro_micro`, opponent lore loops) are **omitted*
 
 ## Allowed improve surface (reminder)
 
-**Track A:** soft criteria text/order, versioned `compact_state` labels, model size ladder (same criteria).  
-**Track B:** category rules / menu membership ⊆ `V` / skill criteria — not new moves outside `V`.
+**Track A:** soft criteria text/order, versioned `compact_state` labels, model size ladder (same criteria). **Frozen H43** — do not retune for Track B.  
+**Track B:** category rules / menu membership ⊆ `V` / skill criteria inside menus — not new moves outside `V`; motivation is **aimable soft teaching** after flat-menu blast-radius failures.
 
 ---
 

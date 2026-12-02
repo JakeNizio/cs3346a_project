@@ -4,6 +4,8 @@
 **Dev seeds only:** `0–49`. Never touch hold-out `1000–1049` until freeze + US9.  
 **Eval:** `uv run python scripts/run_eval.py …` without `--hold-out` (default = improve/dev mode).
 
+**After freeze → US10.** Track A soft text is **locked (H43)**. The Model dynamics section below is not just improve folklore — it is the **scientific motivation for RQ3 / US10**: flat choice over `V` made “clear description → intended behavior” unreliable on `tev1:0.8b` (coupled pull, band attractors, no clean dial). Staged category→subset keeps the **same `V`** and asks whether a smaller competition set per decision is more controllable. Do not credit Track B menus as Track A improve history.
+
 ## Allowed changes (Track A improve)
 
 | Allowed | Forbidden |
@@ -50,6 +52,8 @@ Lessons from the improve path (esp. H34→H35 / H31 / H38 package success vs H36
 Concrete notes (H36–H42): leave H14-meaning `tick_throw` alone; do not *criteria-invite* `st_mp` at POINTBLANK (H36 wipe) — H39’s organic PB jab spill from offense-vs-hold demand is a different story and paid off. H39 baseline kept. **H40 wipe:** dual leave-room on jab+fireball erases MID `hadouken` — not a free rebalance lever. **H41:** AA demand+bind (`shoryu` Prefer + jump→anti-air instructions) **wakes AA** (18→33, all `opp_air=YES`; NEAR jab collapse opens) and **keeps fireball**, but WR 0.67→0.40 / block+FAR approach thins — mix tax is real; do not keep over H39 scoreboard.
 
 **No clean dial between H39 and H41:** tiny flat-choice models don’t interpolate soft English into “50% AA.” Criteria/instructions bump relative pull, then the menu snaps into another band attractor — discrete equilibria, not a continuous knob. H39 ≈ offense/defense economy that pays WR (AA sparse); H41 full package ≈ AA wakes but WR 0.40 + block/FAR tax. **H42** Prefer-alone: WR 0.40, `shoryu`→0 — criteria half is not a softer dial. **H43** instructions-only jump→AA (H41 demand half, `shoryu` stays Good): WR/HP **held at H39** (0.67 / +4.5) while `shoryu` 18→50 — but block 96→8 / FAR 119→33. Prefer was the toxic add-on in H41. **H44** softened H43 to *“anti-air matters”*: closest mix midpoint yet — block 68 / FAR 101 / `shoryu` 29, WR 0.53 / HP +0.3 (still ≫ heur). Soften-toward-defense from an AA scaffold can work even when Prefer-alone cannot.
+
+**Bridge to US10 / RQ3:** this “luck vs clear descriptions” pattern is exactly why staged skills are interesting. If category→menu ⊆ `V` confines rivalry, an AA (or fireball) teach package should move the target skills with less collateral collapse than the same English on a flat menu. That claim is tested in US10 — not by resurrecting craft gates.
 
 ## Log
 
@@ -910,7 +914,7 @@ Pooled from improve `0–14` + confirms `15–29` / `30–44` / `45–49` (paire
 
 - Freeze candidate (H39 / H43 / H44 / other): **H43**
 - Why: Only candidate clearing ≥+5pp vs heur on every confirm slice; N=50 aggregate WR 0.760 (+34pp) / HP +16.2; AA mostly earned vs P2 jump-ins (99% recall, 91% precision); H39/H44 confirm-fragile. Tradeoff (shorter games, thinner block) accepted as coherent tempo, not gimmick.
-- Next: **US9 hold-out** (`1000–1049`, `--hold-out`); same frozen criteria for size ladder; no Track A soft-text edits.
+- Hold-out **US9 Done**; MAME **US9b Done**. Next: **US10 / RQ3** staged interface (controllability); same frozen Track A criteria; no Track A soft-text edits.
 - Date: **2026-11-26**
 
 ### Freeze / promotion record (US8b → US9)

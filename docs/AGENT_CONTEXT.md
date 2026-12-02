@@ -6,8 +6,8 @@ Read this before implementing a user story. The locked design lives in [`RESEARC
 
 Lean dual-path science repo:
 
-1. **Track A (required):** locked P1 heuristic vs plain System One, **flat choice over shared skill vocab `V`**, on a ROM-free **proxy** (graded) with optional MAME mirror.
-2. **Track B (if time):** same `V`, but **category → subset** choice structure (interface ablation — not more moves).
+1. **Track A (required · Done):** locked P1 heuristic vs plain System One, **flat choice over shared skill vocab `V`**, on a ROM-free **proxy** (graded) with optional MAME mirror.
+2. **Track B (RQ3 · priority next):** same `V`, but **category → subset** choice structure. Motivated by US8b: flat soft criteria on tiny models act like **coupled attractors** (hard to aim / huge blast radius) — staging is the controllability test, not “more moves.”
 3. **P2** is a frozen deterministic wall, not a scored baseline.
 
 Instructor sign-off: proxy is the graded path; MAME OK for author/video; DIAMBRA not required.
@@ -19,7 +19,8 @@ Instructor sign-off: proxy is the graded path; MAME OK for author/video; DIAMBRA
 - Do **not** edit hold-out seeds / frozen configs after freeze (US8b→US9).
 - Shared `V` for all scored P1s — no secret extras for Track B.
 - One hypothesis change per improve iteration (US8b).
-- Prefer highest-priority story whose deps are **Done**.
+- Prefer highest-priority story whose deps are **Done** — after US9b that is **US10** (unless cutting to report-only).
+- Do **not** retune Track A H43 soft text while building Track B.
 
 ## Doc map (read what you need)
 
@@ -30,6 +31,7 @@ Instructor sign-off: proxy is the graded path; MAME OK for author/video; DIAMBRA
 | Obs / `V` / compact_state | `docs/ARCHITECTURE.md` (US3) |
 | Proxy P2 wall / physics | `docs/P2_POLICY.md`, `docs/PROXY_PHYSICS.md` (fight-shaped recal done 2026-11-22) |
 | Dev/freeze/hold-out rules | `docs/RESEARCH_PROTOCOL.md` |
+| Flat-menu attractor / why US10 | `experiments/hypotheses.md` (Model dynamics) |
 | Compose + uv commands | `README.md`, `docs/REPRODUCIBILITY.md` |
 | Craft failure modes | `docs/PRIOR_LEARNINGS.md` |
 | Course rubric / video | `docs/COURSE_REQUIREMENTS.txt` |
@@ -42,8 +44,8 @@ Instructor sign-off: proxy is the graded path; MAME OK for author/video; DIAMBRA
 
 1. Meet every AC checkbox in `PROJECT_MANAGEMENT.md`.
 2. Mark the story **Done**, check boxes, add a one-line note + date.
-3. **US9 Done 2026-11-26** (H43 hold-out; `results/us9_track_a_holdout.md`). **US9b Done 2026-12-01** (MAME mirror; `results/us9b_mame_mirror.md`). No further Track A criteria/instructions edits. Next: US10 if time, else US11.
+3. **US9 Done 2026-11-26** (H43 hold-out; `results/us9_track_a_holdout.md`). **US9b Done 2026-12-01** (MAME mirror; `results/us9b_mame_mirror.md`). No further Track A criteria/instructions edits. Next: **US10** (RQ3 controllability / staged interface) then US11.
 
 ## First slice order (from plan)
 
-US1 → US3 → US2 → US4 → US5 → US6 → US7 → US8a → US8b (**frozen H43**) → US9 (**hold-out Done**, 2026-11-26) → US9b (**MAME mirror Done**, 2026-12-01). Next: **US10** (optional) / **US11**. US4b can run in parallel anytime after US1.
+US1 → US3 → US2 → US4 → US5 → US6 → US7 → US8a → US8b (**frozen H43**) → US9 (**hold-out Done**, 2026-11-26) → US9b (**MAME mirror Done**, 2026-12-01). Next: **US10** (RQ3) → **US11** / **US12**. US4b in parallel.
