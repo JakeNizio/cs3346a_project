@@ -62,13 +62,13 @@ Acceptance criteria below mean **protocol fidelity**, not “must beat +10pp.”
 
 ### Ablation in one paragraph (RQ3 / Track B)
 
-**Ablation** = same eval, change one system, measure the delta. Track A = System One **flat** over shared `V` vs heuristic. Track B = System One **staged** (category→subset of same `V`). RQ3: does staging help on a matched move set — on **win rate and/or controllability**? Old craft atomic is PRIOR_LEARNINGS only. Track C (optional) = model also picks category.
+**Ablation** = same eval, change one system, measure the delta. Track A = System One **flat** over shared `V` vs heuristic. Track B = System One **staged** (category→subset of same `V`). RQ3: does staging help on a matched move set — on **win rate and/or controllability**? Old craft atomic is PRIOR_LEARNINGS only. Track C (model picks category) = **Cut 2026-12-02** after US10 evidence.
 
 **Author motivation (post-US8b, 2026-12-01):** Flat soft criteria on `tev1:0.8b` behaved like a **coupled attractor system**, not local if-then patches (`experiments/hypotheses.md` Model dynamics; H39↔H41 “no clean dial”). Wording changes reweight the whole menu and snap into discrete range scripts, so “clearer description → intended behavior” often fails. Track B tests whether **category → small menu ⊆ same `V`** shrinks competition at each decision so soft teaching is more aimable. Same moves; only choice structure changes. Null WR with clearer local edit response is still a valid RQ3 finding.
 
 ### Opponent intent: emergent (default)
 
-**Do not** run a separate System One “classify opponent as rushing/zoning” loop in Track B v1. Situation comes from **state** (`range`, `opp_air`, HP, meter) → category → skill menu. Opponent style, if any, is **emergent** in skill histograms over a stage. Optional later (cut-first): Track C model-picks-category; opponent-label soft bias — not required for US10.
+**Do not** run a separate System One “classify opponent as rushing/zoning” loop in Track B v1. Situation comes from **state** (`range`, `opp_air`, HP, meter) → category → skill menu. Opponent style, if any, is **emergent** in skill histograms over a stage. Track C model-picks-category **Cut**; opponent-label soft bias also unrun.
 
 ---
 
@@ -179,7 +179,7 @@ Fair agent comparison requires a **matched action space**. Giving Track B jump-i
 | --- | --- | --- | --- | --- |
 | **A** | heuristic vs System One, **flat choice over shared `V`** × sizes | Proxy graded; MAME mirror | Main paper (RQ1/RQ2) | **Required · Done** |
 | **B** | System One, **category→subset of same `V`** (code-derived category) | Proxy (+ MAME clip) | Interface ablation (RQ3): WR + controllability | **Done 2026-12-02** (Δ WR 0pp; TB-C soft Prefer failed; menu MID-no-had anecdote) |
-| **C** | Same as B, but **model picks category** | Proxy | Who chooses the bucket? | **Optional / cut-first** |
+| **C** | Same as B, but **model picks category** | Proxy | Who chooses the bucket? | **Cut 2026-12-02** (see §Track C) |
 
 Success criterion (reported, not AC): ≥+10pp win rate vs heuristic for at least one size.
 
@@ -293,9 +293,18 @@ AA above defense so jump responses are not hard-locked when low HP.
 
 **Improve loop for Track B:** only category rules / criteria / which subset maps where — **not** adding moves outside `V`. Track A is frozen (H43); do not retune Track A soft text to “help” Track B.
 
-### Track C design — model picks category (optional)
+### Track C design — model picks category (**Cut 2026-12-02**)
 
-Same `V` and menus as Track B; System One also picks category. Cut-first.
+Same `V` and menus as Track B; System One also picks category. Was optional / cut-first; **now cut**.
+
+**Decision (informed, post-US10):** Do not implement. Tentative “buckets had no effect” is too coarse — staging changed behaviour/compliance without moving WR. Better cut reasons from US10 evidence:
+
+1. **Primary metric:** code-derived category→menu vs flat **Δ WR 0.0pp** CI [−16, +16]. If *correct* buckets don’t move stage WR, asking the tiny model to choose the bucket is unlikely to fix RQ3 WR.
+2. **Soft controllability already failed under correct buckets:** Prefer ladder `TB-C1`–`C3` left `st_mk` at 0% on flat *and* staged. Track C adds a wrong-category failure mode; it does not address soft-text inertness inside the menu.
+3. **Hard interface control already probed:** `TB-C4` (MID menu drop `hadouken`) shows menu membership controls the script at severe WR cost — C does not add that claim.
+4. **Calendar:** Dec 4–6 = US11; firm Dec 9. Opportunity cost beats a third interface variant.
+
+Write in Discussion only as “optional who-picks-category left unrun; evidence from B suggests low leverage.” Do not invent Track C results.
 
 ---
 
@@ -846,7 +855,7 @@ Also cite: proposal-era Gymnasium/ALE-style “locked eval” norms briefly; Foo
 | Dec 4–6 | US11 |
 | Dec 7 | US12 |
 
-**Cut order if behind:** Track C (model-picks-category) → shorter Track B N → MAME N reduction (keep proxy ≥50 Track A) → never cut US4–US7 or Track A hold-out.
+**Cut order if behind:** Track C (model-picks-category) — **already cut 2026-12-02** → shorter Track B N → MAME N reduction (keep proxy ≥50 Track A) → never cut US4–US7 or Track A hold-out.
 
 ---
 
@@ -857,4 +866,4 @@ Also cite: proposal-era Gymnasium/ALE-style “locked eval” norms briefly; Foo
 3. US2 compose profiles  
 4. US4 ProxyEnv + P2  
 
-US8b freeze Done (H43, 2026-11-26). US9 / US9b / US10 Done (2026-12-02). Next = US11 / US12; no Tuning-style retune after freeze.
+US8b freeze Done (H43, 2026-11-26). US9 / US9b / US10 Done (2026-12-02). Track C **Cut**. Next = US11 / US12; no Tuning-style retune after freeze.

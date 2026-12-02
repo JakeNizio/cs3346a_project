@@ -2,7 +2,7 @@
 
 Encode of research plan §5 (locked US6). Do not interleave Tuning-style patches between hold-out steps.
 
-**Status (2026-12-02):** US9 Done — Track A hold-out on H43 (`config_hash=99f9572bd2c5`); +10pp **PASS**. US9b MAME mirror Done. US10 Done — Track B staged vs flat Δ WR **0.0pp** CI [−16, +16] (`results/us10_track_b.md`). **Next = US11**.
+**Status (2026-12-02):** US9 Done — Track A hold-out on H43 (`config_hash=99f9572bd2c5`); +10pp **PASS**. US9b MAME mirror Done. US10 Done — Track B staged vs flat Δ WR **0.0pp** CI [−16, +16] (`results/us10_track_b.md`). Track C **Cut** (model-picks-category; low leverage after B). **Next = US11**.
 
 Eval CLI: `uv run python scripts/run_eval.py --track A --env proxy --config configs/track_a.toml --agent heuristic --n 2 --dry-run`
 

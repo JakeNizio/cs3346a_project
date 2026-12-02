@@ -8,7 +8,8 @@ Lean dual-path science repo:
 
 1. **Track A (required · Done):** locked P1 heuristic vs plain System One, **flat choice over shared skill vocab `V`**, on a ROM-free **proxy** (graded) with optional MAME mirror.
 2. **Track B (RQ3 · Done 2026-12-02):** same `V`, but **category → subset** choice structure. Motivated by US8b: flat soft criteria on tiny models act like **coupled attractors** (hard to aim / huge blast radius) — staging is the controllability test, not “more moves.” Freeze: defense-first (AA above); Δ WR 0pp vs flat (`results/us10_track_b.md`).
-3. **P2** is a frozen deterministic wall, not a scored baseline.
+3. **Track C (model picks category) — Cut 2026-12-02:** not implemented. Staging changed behaviour not WR; soft Prefer failed under correct buckets — low leverage vs US11. See `results/us10_track_b.md` §Track C cut.
+4. **P2** is a frozen deterministic wall, not a scored baseline.
 
 Instructor sign-off: proxy is the graded path; MAME OK for author/video; DIAMBRA not required.
 
@@ -45,7 +46,7 @@ Instructor sign-off: proxy is the graded path; MAME OK for author/video; DIAMBRA
 
 1. Meet every AC checkbox in `PROJECT_MANAGEMENT.md`.
 2. Mark the story **Done**, check boxes, add a one-line note + date.
-3. **US9 Done 2026-11-26** (H43 hold-out; `results/us9_track_a_holdout.md`). **US9b Done 2026-12-01** (MAME mirror; `results/us9b_mame_mirror.md`). **US10 Done 2026-12-02** (Track B; `results/us10_track_b.md`). No further Track A criteria/instructions edits. Next: **US11** / **US12**.
+3. **US9 Done 2026-11-26** (H43 hold-out; `results/us9_track_a_holdout.md`). **US9b Done 2026-12-01** (MAME mirror; `results/us9b_mame_mirror.md`). **US10 Done 2026-12-02** (Track B; `results/us10_track_b.md`). **Track C Cut.** No further Track A criteria/instructions edits. Next: **US11** / **US12**.
 
 ## First slice order (from plan)
 

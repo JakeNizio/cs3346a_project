@@ -4,7 +4,7 @@
 **Plan copy:** [`docs/RESEARCH_PLAN.md`](docs/RESEARCH_PLAN.md)  
 **Agent briefing:** [`docs/AGENT_CONTEXT.md`](docs/AGENT_CONTEXT.md)  
 **Deadline:** Dec 7 (firm Dec 9)  
-**Last updated:** 2026-12-02 (US10 docs synced; TB-C probes logged; next US11)
+**Last updated:** 2026-12-02 (Track C cut recorded; next US11)
 
 Agents: pick the highest-priority story whose dependencies are **Done**. Update this file when a story’s status or AC checkboxes change.
 
@@ -43,7 +43,9 @@ Agents: pick the highest-priority story whose dependencies are **Done**. Update 
 
 **Next up:** **US11** (IEEE report) then US12. Parallel: US4b bib. RQ1 stays proxy **PASS**; RQ3 WR null (Δ 0pp) in `results/us10_track_b.md`.
 
-**Cut order if behind:** Track C → never cut US4–US7 or Track A hold-out.
+**Track C — Cut (2026-12-02):** model-picks-category **not run**. Not because “buckets did nothing” (staging *did* change job compliance / mixes) — because (1) code-derived staging vs flat **Δ WR 0pp**, so swapping *who* picks the category is unlikely to rescue the primary scoreboard; (2) soft Prefer failed under **already-correct** buckets (`TB-C1`–`C3`); (3) hard menu control already shown (`TB-C4`); (4) calendar → US11. Detail: `results/us10_track_b.md` §Track C cut.
+
+**Cut order if behind:** Track C (**already cut**) → never cut US4–US7 or Track A hold-out.
 
 ---
 

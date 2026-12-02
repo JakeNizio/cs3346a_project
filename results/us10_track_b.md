@@ -138,6 +138,23 @@ Null **Δ WR** under matched soft text — staging alone did not improve stage o
 
 **Optional secondary (controllability):** see `results/us10_controllability_st_mk.md` + hyp `TB-C1`–`TB-C4`. Soft Prefer ladder (C1–C3) left `st_mk` at 0% on flat and staged. Menu anecdote (C4): drop MID `hadouken` (kept on FAR) woke `cr_lk`/`st_mk` but WR 0.80→0.27. H43 soft text and freeze menus restored after probes.
 
+## Track C cut (2026-12-02)
+
+**Decision:** do **not** run Track C (model picks category). RQ3 closes on Track B + controllability anecdotes.
+
+**Not** “choosing buckets had no effect.” Staging *did* change job compliance and skill mixes; it did **not** move hold-out WR.
+
+**Why cut anyway (evidence-ranked):**
+
+| # | Evidence | Implication for Track C |
+| --- | --- | --- |
+| 1 | Staged vs flat **Δ WR 0pp** under code-derived categories | Who picks the bucket is unlikely to rescue the primary scoreboard |
+| 2 | Soft Prefer `TB-C1`–`C3` failed with **already-correct** buckets | Soft-teach inertness is inside-menu; wrong-category risk doesn’t fix Prefer |
+| 3 | Menu edit `TB-C4` already showed hard interface control (+ blast radius) | C doesn’t strengthen that claim |
+| 4 | Calendar → US11 (IEEE) by Dec 4–6 | Opportunity cost |
+
+Paper: optional footnote / Discussion “left unrun; low expected leverage after B.” No Track C agent or eval runs.
+
 ## Clip path (US12)
 
 | Path | Role |
