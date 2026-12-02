@@ -4,7 +4,7 @@
 **Plan copy:** [`docs/RESEARCH_PLAN.md`](docs/RESEARCH_PLAN.md)  
 **Agent briefing:** [`docs/AGENT_CONTEXT.md`](docs/AGENT_CONTEXT.md)  
 **Deadline:** Dec 7 (firm Dec 9)  
-**Last updated:** 2026-12-02 (US10 Done — freeze original defense-first menus)
+**Last updated:** 2026-12-02 (US10 docs synced; TB-C probes logged; next US11)
 
 Agents: pick the highest-priority story whose dependencies are **Done**. Update this file when a story’s status or AC checkboxes change.
 
@@ -281,11 +281,11 @@ Agents: pick the highest-priority story whose dependencies are **Done**. Update 
 - [x] Primary contrast: Track B vs Track A at `tev1:0.8b`, same `V`, paired Δ + bootstrap 95% CI
 - [x] Methods/Discussion: matched action space; choice structure only; cite flat-menu controllability failure as why RQ3 matters
 - [x] Config frozen (commit + `track_b.toml`); category/skill histograms logged
-- [x] Optional secondary: one teach package comparing edit locality flat vs staged — or WR-only if calendar forces, stated honestly *(deferred; primary WR + behaviour writeup)*
+- [x] Optional secondary: one teach package comparing edit locality flat vs staged — or WR-only if calendar forces, stated honestly *(TB-C1–C3 Prefer no-ops; TB-C4 menu MID-no-had blast-radius anecdote — `results/us10_controllability_st_mk.md`)*
 - [x] No craft agents in graded tree; PRIOR_LEARNINGS text only; **no** Track A soft-text retune from Track B work
 - [x] Suitable short clip path documented for video
 
-**Notes:** Freeze = defense-first (AA above) + trimmed AA/defense menus; rejected FAR-before-defense / block-everywhere on dev; hold-out Δ WR 0.0pp; `results/us10_track_b.md` (2026-12-02).
+**Notes:** Freeze = defense-first (AA above) + trimmed AA/defense menus; hold-out Δ WR 0.0pp; behaviour + TB-C probes; `results/us10_track_b.md` (2026-12-02).
 
 ---
 

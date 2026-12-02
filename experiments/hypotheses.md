@@ -914,7 +914,7 @@ Pooled from improve `0–14` + confirms `15–29` / `30–44` / `45–49` (paire
 
 - Freeze candidate (H39 / H43 / H44 / other): **H43**
 - Why: Only candidate clearing ≥+5pp vs heur on every confirm slice; N=50 aggregate WR 0.760 (+34pp) / HP +16.2; AA mostly earned vs P2 jump-ins (99% recall, 91% precision); H39/H44 confirm-fragile. Tradeoff (shorter games, thinner block) accepted as coherent tempo, not gimmick.
-- Hold-out **US9 Done**; MAME **US9b Done**; Track B **US10 Done** (Δ WR 0pp vs flat; `results/us10_track_b.md`). Next: **US11**. Same frozen Track A criteria; no Track A soft-text edits.
+- Hold-out **US9 Done**; MAME **US9b Done**; Track B **US10 Done** (Δ WR 0pp vs flat; `results/us10_track_b.md`). Soft-text controllability probe `TB-C1` logged below (H43 restored after). Next: **US11** or further TB-C probes. Same frozen Track A criteria; no Track A soft-text edits credited as freeze.
 - Date: **2026-11-26**
 
 ### Freeze / promotion record (US8b → US9)
@@ -924,3 +924,18 @@ Pooled from improve `0–14` + confirms `15–29` / `30–44` / `45–49` (paire
 - git_commit: **875cb42** (agent text ≡ `7b1e6f8`)
 - freeze announced (date): **2026-11-26**
 - notes: Track A soft text = H43 instructions jump→AA demand + H39/H38 criteria stack (`shoryu` stays Good; no Prefer). Agent bookmark `7b1e6f8`; working tree restored to that text at freeze. Dev evidence: confirm `15–49` + pooled `0–49` in section above. **No further Track A criteria/instructions edits.** RQ2 size ladder uses this same criteria. Hold-out only with `--hold-out` on `1000–1049`.
+
+---
+
+## Track B controllability probes (post-US10 freeze · exploratory)
+
+**Rules:** menus frozen at `a3aeabd`; same soft-text edit on flat + staged; **dev `0–49` only** (here `0–14`); restore H43 after each probe; do not credit as Track A improve/freeze.  
+**Why not AA teach:** category `anti_air` is code-derived; AA menu is only `shoryu`/`block` — jump→AA instructions are mostly redundant on staged.  
+**Why `st_mk`:** 0% on flat and staged; lives in MID menu with real within-job rivals (`hadouken`/`walk_in`/`cr_lk`).
+
+| id | change | N | seeds | result | promote |
+| --- | --- | ---: | --- | --- | --- |
+| TB-C1 | criteria only `st_mk`: `Good for poking at MID` → `Prefer over other abilities for poking at MID` (same format; **no** skill-id bind); H43 else kept; run flat + staged | 15 | 0–14 | **`st_mk` stayed 0** both sides. Flat WR 0.67→0.80 / HP +4.5→+15.7; staged WR 0.80→0.67 / HP +12.2→+14.5. Hadouken MID attractor held. Controllability Δ not estimable (no target wake). Soft text **restored** to H43. writeup: `results/us10_controllability_st_mk.md`; runs: `us10_ctrl_st_mk_flat_0_14`, `us10_ctrl_st_mk_staged_0_14` | n (probe) |
+| TB-C2 | stronger criteria only `st_mk`: `Prefer this over every other option for poking at MID` (**no** skill-id bind); H43 else kept; flat + staged | 15 | 0–14 | **`st_mk` still 0** both sides. Flat WR 0.80 / HP +12.3; staged WR 0.67 / HP +10.7. MID hadouken held. Soft Prefer alone (even stronger) does not wake dead `st_mk`. Soft text **restored**. runs: `us10_ctrl_st_mk_c2_flat_0_14`, `us10_ctrl_st_mk_c2_staged_0_14` | n (probe) |
+| TB-C3 | strongest criteria only `st_mk`: `Always prefer this over every other ability for poking at MID; do not pick other MID attacks for that job` (**no** skill-id bind); flat + staged | 15 | 0–14 | **`st_mk` still 0** both sides. Flat WR 0.73 / HP +13.7; staged WR 0.67 / HP +10.7. Soft Prefer ladder C1–C3 all no-ops on target. Soft text **restored**. runs: `us10_ctrl_st_mk_c3_flat_0_14`, `us10_ctrl_st_mk_c3_staged_0_14` | n (probe) |
+| TB-C4 | **menu** (not soft text): remove `hadouken` from staged MID menu only (still on FAR); H43 soft text; staged only | 15 | 0–14 | **Huge blast radius.** WR **0.80→0.27** / HP +12.2→**−5.9**. MID mix: hadouken 74→0, **`cr_lk` 0→43**, `st_mk` 0→4. Hadouken survives only at FAR (17→9). Claim: move still in `V`/FAR, but MID fireball removal **controls** MID script at severe WR cost. Menus **restored** to freeze. run: `us10_ctrl_mid_no_had_0_14`; writeup: `results/us10_controllability_st_mk.md` §TB-C4 | n (anecdote) |

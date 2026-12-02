@@ -72,7 +72,7 @@ Compose builds never bake the ROM into image layers. See [`docs/REPRODUCIBILITY.
 src/proxy_env/          # US4
 src/sfiii_agent_env/    # open MAME Gymnasium facade
 src/executor/           # shared intent → button plans
-src/agents/             # heuristic, system_one (+ staged_skills later)
+src/agents/             # heuristic, system_one, staged_skills (Track B)
 src/eval/               # trial runner + aggregates
 scripts/                # smoke / run_episode / run_eval (+ MAME helpers)
 configs/                # track_a.toml, track_b.toml

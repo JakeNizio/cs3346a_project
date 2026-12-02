@@ -489,19 +489,17 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
           <tr class="done"><td>US8b</td><td>Done</td><td>Track A frozen on <strong>H43</strong> (2026-11-26) — <code>config_hash=99f9572bd2c5</code>, freeze commit <code>875cb42</code></td></tr>
           <tr class="done"><td>US9</td><td>Done</td><td>Proxy hold-out scored — table <code>results/us9_track_a_holdout.md</code>; RQ1 +10pp <strong>PASS</strong> (+28pp)</td></tr>
           <tr class="done"><td>US9b</td><td>Done</td><td>MAME mirror N=20 — <code>results/us9b_mame_mirror.md</code>; clip <code>video/us12_mame_heuristic_seed1000_wall.mp4</code></td></tr>
-          <tr class="next"><td>US10</td><td>Next</td><td>RQ3 staged skills — controllability after flat-menu attractors (<code>hypotheses.md</code>)</td></tr>
-          <tr><td>US11 / US12</td><td>After</td><td>IEEE report + video; claim RQ3 only if US10 lands</td></tr>
+          <tr class="done"><td>US10</td><td>Done</td><td>RQ3 staged skills — Δ WR 0pp vs flat; behaviour + TB-C probes (<code>results/us10_track_b.md</code>)</td></tr>
+          <tr class="next"><td>US11 / US12</td><td>Next</td><td>IEEE report + video; RQ3 claim from US10 writeup</td></tr>
           <tr><td>US4b</td><td>Parallel</td><td>Read 2–3 seeds in <code>report/references/starter.md</code>; keep adding IEEE refs</td></tr>
         </tbody>
       </table>
       <div class="callout ok">
-        <p class="label">US9 + US9b Done — next US10 (RQ3 / author priority)</p>
+        <p class="label">US10 Done — next US11 / US12</p>
         <p>
           Soft text still locked on H43. Proxy RQ1: <code>tev1:0.8b</code> − heuristic <strong>+28pp</strong> — <strong>PASS</strong>.
-          MAME mirror documented (not RQ1). <strong>Why US10:</strong> US8b showed flat soft criteria on
-          <code>tev1:0.8b</code> act like coupled band attractors (no clean dial) — staging category→subset of the
-          <strong>same</strong> <code>V</code> tests whether soft teaching becomes more aimable. See
-          <code>experiments/hypotheses.md</code> Model dynamics.
+          Track B hold-out Δ WR <strong>0.0pp</strong> vs flat (same <code>V</code>); job-following + anecdotal controllability
+          in <code>results/us10_track_b.md</code> / <code>results/us10_controllability_st_mk.md</code>. Do not retune H43.
         </p>
       </div>
     </section>
@@ -586,7 +584,7 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
       <div class="phase">
         <header>
           <h3>Phase D — Scored tables</h3>
-          <span class="when">Nov 26–Dec 3 · US9 / US9b Done · US10 if time</span>
+          <span class="when">Nov 26–Dec 3 · US9 / US9b / US10 Done</span>
         </header>
         <div class="body">
           <h4>You do</h4>
@@ -595,7 +593,7 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
             <li class="done">Unload between tev1:0.8b → tev1 → nimble; same H43 criteria</li>
             <li class="done">Primary +10pp on <strong>0.8b only</strong>: <strong>PASS</strong> (+28pp); table in <code>results/us9_track_a_holdout.md</code></li>
             <li class="done">MAME mirror ≥20 (heuristic + <code>tev1:0.8b</code>) — <code>results/us9b_mame_mirror.md</code> (2026-12-01)</li>
-            <li>US10 (RQ3) next — shorten N before dropping the controllability claim; never retune H43 Track A text</li>
+            <li class="done">US10 Track B hold-out + behaviour writeup — <code>results/us10_track_b.md</code> (2026-12-02); never retune H43</li>
             <li class="done">Short MAME clip for US12: <code>video/us12_mame_heuristic_seed1000_wall.mp4</code> (+ <code>video/smoke_*.mp4</code>)</li>
           </ul>
           <div class="callout warn">
@@ -855,35 +853,28 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
         </div>
       </div>
 
-      <div class="phase">
-        <header><h3>US10 — Track B ablation (RQ3)</h3><span class="when">Priority next · Dec 1–3</span></header>
+      <div class="phase done">
+        <header><h3>US10 — Track B ablation (RQ3)</h3><span class="when">Done 2026-12-02</span></header>
         <div class="body">
-          <h4>Why this matters (you felt it in US8b)</h4>
+          <h4>Why this mattered (you felt it in US8b)</h4>
           <p>
             Flat soft criteria on <code>tev1:0.8b</code> reweight a coupled menu and snap into band attractors —
             clearer English often does not map to intended local behavior (H39↔H41 “no clean dial”).
             Staging = category → small menu ⊆ <strong>same</strong> <code>V</code> so teaching competes inside a role.
             That is RQ3: interface / controllability, not more moves and not craft gates.
           </p>
-          <h4>You verify</h4>
+          <h4>Done / verify in PDF</h4>
           <ul class="checks">
-            <li>Same <code>V</code>; only choice structure changes; H43 Track A soft text stays frozen</li>
-            <li>Paired Δ vs Track A at <code>tev1:0.8b</code> (+ category/skill histograms)</li>
-            <li>Methods/Discussion cite flat-menu controllability failure; say “interface ablation,” not “more moves”</li>
-            <li>Optional: one teach package comparing edit blast radius flat vs staged</li>
+            <li class="done">Same <code>V</code>; only choice structure changes; H43 Track A soft text stayed frozen</li>
+            <li class="done">Paired Δ vs Track A at <code>tev1:0.8b</code> = <strong>0.0pp</strong> CI [−16, +16] (<code>results/us10_track_b.md</code>)</li>
+            <li class="done">Behaviour / job-following writeup + histograms</li>
+            <li class="done">Anecdotal controllability probes TB-C1–C4 (<code>results/us10_controllability_st_mk.md</code>)</li>
           </ul>
-          <div class="callout warn">
-            <p class="label">Cut discipline</p>
-            <p>
-              Shorten Track B N before dropping RQ3 entirely. A small-N controllability note still beats silence
-              if the calendar is tight — but do not rush broken menus into the PDF.
-            </p>
-          </div>
         </div>
       </div>
 
-      <div class="phase">
-        <header><h3>US11 — IEEE report</h3><span class="when">Dec 4–6</span></header>
+      <div class="phase next">
+        <header><h3>US11 — IEEE report</h3><span class="when">Dec 4–6 · Next</span></header>
         <div class="body">
           <h4>You own the voice</h4>
           <ul class="checks">

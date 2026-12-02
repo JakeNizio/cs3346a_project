@@ -136,7 +136,7 @@ Support for the hypothesis is **concentrated in defense**: when low HP, flat sti
 
 Null **Δ WR** under matched soft text — staging alone did not improve stage outcomes vs flat on this hold-out. Valid RQ3 interface finding. Descriptive analysis supports a weaker but real claim: **staging changes which soft-criteria jobs the tiny model can actually obey**, chiefly by removing off-job options when low HP, and by reshaping FAR/close mixes.
 
-**Optional secondary (controllability):** not run yet — planned anecdotal teach package (same soft-text edit on flat vs staged) after this primary freeze; do not retune H43 for the primary table.
+**Optional secondary (controllability):** see `results/us10_controllability_st_mk.md` + hyp `TB-C1`–`TB-C4`. Soft Prefer ladder (C1–C3) left `st_mk` at 0% on flat and staged. Menu anecdote (C4): drop MID `hadouken` (kept on FAR) woke `cr_lk`/`st_mk` but WR 0.80→0.27. H43 soft text and freeze menus restored after probes.
 
 ## Clip path (US12)
 
@@ -157,3 +157,4 @@ Null **Δ WR** under matched soft text — staging alone did not improve stage o
 | `results/runs/us9_tev1_0.8b_1000_1049/` | Track A flat control |
 | `results/us10_paired.json` | Paired Δ JSON |
 | `results/us10_behaviour_compare.json` | Flat vs staged job-compliance / mix stats |
+| `results/us10_controllability_st_mk.md` | TB-C1–C4 soft Prefer + MID-no-had anecdote |

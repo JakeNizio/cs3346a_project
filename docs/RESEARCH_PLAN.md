@@ -178,7 +178,7 @@ Fair agent comparison requires a **matched action space**. Giving Track B jump-i
 | Track | Agent | Env | Role | Status |
 | --- | --- | --- | --- | --- |
 | **A** | heuristic vs System One, **flat choice over shared `V`** × sizes | Proxy graded; MAME mirror | Main paper (RQ1/RQ2) | **Required · Done** |
-| **B** | System One, **category→subset of same `V`** (code-derived category) | Proxy (+ MAME clip) | Interface ablation (RQ3): WR + controllability | **Done 2026-12-02** (defense-first freeze; Δ WR 0pp; teach deferred) |
+| **B** | System One, **category→subset of same `V`** (code-derived category) | Proxy (+ MAME clip) | Interface ablation (RQ3): WR + controllability | **Done 2026-12-02** (Δ WR 0pp; TB-C soft Prefer failed; menu MID-no-had anecdote) |
 | **C** | Same as B, but **model picks category** | Proxy | Who chooses the bucket? | **Optional / cut-first** |
 
 Success criterion (reported, not AC): ≥+10pp win rate vs heuristic for at least one size.
@@ -857,4 +857,4 @@ Also cite: proposal-era Gymnasium/ALE-style “locked eval” norms briefly; Foo
 3. US2 compose profiles  
 4. US4 ProxyEnv + P2  
 
-US8b freeze Done (H43, 2026-11-26). US9 proxy hold-out Done; US9b MAME mirror Done (2026-12-01). Next = US10 / US11; no Tuning-style retune after freeze.
+US8b freeze Done (H43, 2026-11-26). US9 / US9b / US10 Done (2026-12-02). Next = US11 / US12; no Tuning-style retune after freeze.

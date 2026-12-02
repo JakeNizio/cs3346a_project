@@ -32,6 +32,7 @@ Instructor sign-off: proxy is the graded path; MAME OK for author/video; DIAMBRA
 | Proxy P2 wall / physics | `docs/P2_POLICY.md`, `docs/PROXY_PHYSICS.md` (fight-shaped recal done 2026-11-22) |
 | Dev/freeze/hold-out rules | `docs/RESEARCH_PROTOCOL.md` |
 | Flat-menu attractor / why US10 | `experiments/hypotheses.md` (Model dynamics) |
+| US10 Track B results | `results/us10_track_b.md`, `results/us10_controllability_st_mk.md` |
 | Compose + uv commands | `README.md`, `docs/REPRODUCIBILITY.md` |
 | Craft failure modes | `docs/PRIOR_LEARNINGS.md` |
 | Course rubric / video | `docs/COURSE_REQUIREMENTS.txt` |
