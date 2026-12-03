@@ -8,6 +8,7 @@ Lean dual-path research repo: **proxy-first** System One vs locked heuristic on 
 2. [`PROJECT_MANAGEMENT.md`](PROJECT_MANAGEMENT.md) — user stories, AC, what’s **Done** / next
 3. [`docs/AGENT_CONTEXT.md`](docs/AGENT_CONTEXT.md) — non-negotiables + doc map
 4. Story-specific: [`docs/RESEARCH_PLAN.md`](docs/RESEARCH_PLAN.md), [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/RESEARCH_PROTOCOL.md`](docs/RESEARCH_PROTOCOL.md)
+5. **IEEE report:** US11 first PDF [`report/build/paper.pdf`](report/build/paper.pdf) · **US11b** manual rewrite [`report/DRAFT_NOTES.md`](report/DRAFT_NOTES.md) · [`report/REPORT_MANAGEMENT.md`](report/REPORT_MANAGEMENT.md) · **US13** grading branch (keep `main`) · [`report/OPERATOR_INPUTS.md`](report/OPERATOR_INPUTS.md)
 
 ## Workflow
 

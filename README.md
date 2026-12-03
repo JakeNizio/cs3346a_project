@@ -65,6 +65,10 @@ Compose builds never bake the ROM into image layers. See [`docs/REPRODUCIBILITY.
 | [`docs/RESEARCH_PROTOCOL.md`](docs/RESEARCH_PROTOCOL.md) | Dev / freeze / hold-out |
 | [`docs/PRIOR_LEARNINGS.md`](docs/PRIOR_LEARNINGS.md) | Distilled craft lessons (text only) |
 | [`docs/COURSE_REQUIREMENTS.txt`](docs/COURSE_REQUIREMENTS.txt) | Course report / video rubric |
+| [`docs/REPORT_PLAN.md`](docs/REPORT_PLAN.md) | IEEE report length, sections, figures (US11 / US11b) |
+| [`report/REPORT_MANAGEMENT.md`](report/REPORT_MANAGEMENT.md) | Report user stories R0–R12 (PDF submission) |
+| [`report/ORCHESTRATION.md`](report/ORCHESTRATION.md) | Subagent waves / file ownership for US11 |
+| [`report/generators/README.md`](report/generators/README.md) | IEEE PDF build / revision tooling |
 
 ## Layout (lean)
 

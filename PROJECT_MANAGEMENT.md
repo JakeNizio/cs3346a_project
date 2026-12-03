@@ -4,7 +4,7 @@
 **Plan copy:** [`docs/RESEARCH_PLAN.md`](docs/RESEARCH_PLAN.md)  
 **Agent briefing:** [`docs/AGENT_CONTEXT.md`](docs/AGENT_CONTEXT.md)  
 **Deadline:** Dec 7 (firm Dec 9)  
-**Last updated:** 2026-12-02 (Track C cut recorded; next US11)
+**Last updated:** 2026-12-03 (US4b Done; operator guide phases B/D + study stops closed)
 
 Agents: pick the highest-priority story whose dependencies are **Done**. Update this file when a story’s status or AC checkboxes change.
 
@@ -29,7 +29,7 @@ Agents: pick the highest-priority story whose dependencies are **Done**. Update 
 | US2 | Docker Compose profiles | P0 | **Done** | US1 |
 | US3 | Freeze shared state + intent contracts | P0 | **Done** | US1 |
 | US4 | ProxyEnv + stronger frozen P2 | P1 | **Done** | US3 |
-| US4b | Related-work starter → bibliography | P1 | Todo | US1 |
+| US4b | Related-work starter → bibliography | P1 | **Done** | US1 |
 | US5 | Locked shared `V` + Track A agents | P1 | **Done** | US3, US4 |
 | US6 | Eval harness, metrics, test sequence CLI | P1 | **Done** | US4, US5 |
 | US7 | Replay + TA fixtures | P1 | **Done** | US6 |
@@ -38,10 +38,14 @@ Agents: pick the highest-priority story whose dependencies are **Done**. Update 
 | US9 | Scored Track A hold-out | P2 | **Done** | US6, US7, US8b |
 | US9b | MAME mirror (author / video) | P2 | **Done** | US9 |
 | US10 | Track B staged-skills ablation (RQ3) | P2 | **Done** | US6, US9 |
-| US11 | IEEE report | P3 | Todo | US9 (+ US10 if claiming RQ3) |
-| US12 | Video + submit package | P3 | Todo | US11 |
+| US11 | IEEE report (agent scaffold / first PDF) | P3 | **Done** | US9 (+ US10 if claiming RQ3) |
+| US11b | Manual report rewrite from scratch | P3 | Todo | US11 (first PDF + `DRAFT_NOTES.md`) |
+| US12 | Video + submit package | P3 | Todo | US11b |
+| US13 | Grading-ready branch (keep `main`) | P3 | Todo | US11b |
 
-**Next up:** **US11** (IEEE report) then US12. Parallel: US4b bib. RQ1 stays proxy **PASS**; RQ3 WR null (Δ 0pp) in `results/us10_track_b.md`.
+**Next up:** **US11b** (write the submission PDF yourself from scratch using `DRAFT_NOTES.md` + `results/`) → **US12** / **US13** in parallel. US11 R0–R10 first PDF stays as baseline evidence; do not treat it as final voice. US4b **Done**. RQ1 stays proxy **PASS**; RQ3 WR null (Δ 0pp) in `results/us10_track_b.md`.
+
+**Branch policy:** `main` stays the full research-process history (hypotheses, improve loop, agent drafts). **US13** ships a separate grading branch for TAs — never rewrite or delete `main` to “look clean.”
 
 **Track C — Cut (2026-12-02):** model-picks-category **not run**. Not because “buckets did nothing” (staging *did* change job compliance / mixes) — because (1) code-derived staging vs flat **Δ WR 0pp**, so swapping *who* picks the category is unlikely to rescue the primary scoreboard; (2) soft Prefer failed under **already-correct** buckets (`TB-C1`–`C3`); (3) hard menu control already shown (`TB-C4`); (4) calendar → US11. Detail: `results/us10_track_b.md` §Track C cut.
 
@@ -128,15 +132,17 @@ Agents: pick the highest-priority story whose dependencies are **Done**. Update 
 
 ### US4b — Related work starter → bibliography
 
-**Priority:** P1 (parallel with US4–US8b) · **Deps:** US1 · **Status:** Todo
+**Priority:** P1 (parallel with US4–US8b) · **Deps:** US1 · **Status:** **Done** (2026-12-03)
 
 **Story:** As a student, I have a citation base so Background is not written last.
 
 **Acceptance criteria:**
 
-- [ ] `report/references/starter.md` (or BibTeX) contains the starter list from the plan (≥8 seeds)
-- [ ] Expand to ≥8 formatted IEEE refs used in the paper by US11
-- [ ] Cite DIAMBRA→MAME pivot and System One/Ollama decision-model docs honestly
+- [x] `report/references/starter.md` (or BibTeX) contains the starter list from the plan (≥8 seeds)
+- [x] Expand to ≥8 formatted IEEE refs used in the paper by US11
+- [x] Cite DIAMBRA→MAME pivot and System One/Ollama decision-model docs honestly
+
+**Notes:** Locked keys in `report/references/cite_keys.md`; ≥8 cites in first PDF. US11b must keep honesty + count.
 
 ---
 
@@ -293,33 +299,98 @@ Agents: pick the highest-priority story whose dependencies are **Done**. Update 
 
 ## P3 — Deliverables
 
-### US11 — IEEE report
+### US11 — IEEE report (agent scaffold / first PDF)
 
-**Priority:** P3 · **Deps:** US9 (US10 if claiming ablation) · **Status:** Todo
+**Priority:** P3 · **Deps:** US9 (US10 if claiming ablation) · **Status:** **Done** (2026-12-03)
 
-**Story:** As a student, I submit a rubric-complete IEEE PDF.
+**Story:** As a student, I produce a rubric-shaped first IEEE PDF (agent-assisted scaffold) so US11b can rewrite from a known baseline.
+
+**Writing guide:** [`docs/REPORT_PLAN.md`](docs/REPORT_PLAN.md) (length, section plan, figures, authority stack).  
+**Report backlog (R0–R12):** [`report/REPORT_MANAGEMENT.md`](report/REPORT_MANAGEMENT.md) — **R0–R10 Done**; **R11/R12** close with **US11b**.  
+**First PDF (R10 baseline):** [`report/build/paper.pdf`](report/build/paper.pdf) — Track A/B agent draft; not final voice.  
+**Your rewrite checklist:** [`report/DRAFT_NOTES.md`](report/DRAFT_NOTES.md).  
+**Operator fields:** [`report/OPERATOR_INPUTS.md`](report/OPERATOR_INPUTS.md) (filled; replace Temp identity before submit).
+
+**Acceptance criteria (scaffold):**
+
+- [x] Sections: abstract, intro, related work, methods, results, conclusions
+- [x] ≥4 pages + 1–2 refs; IEEE template
+- [x] Figures: architecture, Track A win-rate, size-ladder table
+- [x] Reproducibility appendix + solo contribution + AI disclosure (drafted)
+- [x] Related work ≥8 citations
+- [ ] `report/REPORT_MANAGEMENT.md` **R12** Done — **deferred to US11b** (submission PDF)
+
+**Notes:** Scaffold Done 2026-12-03 (R0–R10). Final voice + R12 = **US11b**.
+
+---
+
+### US11b — Manual report rewrite from scratch
+
+**Priority:** P3 · **Deps:** US11 (first PDF + notes available) · **Status:** Todo
+
+**Story:** As a student, I write the IEEE report myself from scratch (not an agent patch-pass), applying my fixes so the submitted PDF is in my voice and claim-safe.
+
+**Inputs (read, don’t paste blindly):**
+- Numbers / locks: `results/us9_track_a_holdout.md`, `results/us9b_mame_mirror.md`, `results/us10_track_b.md`
+- Voice + naming fixes: [`report/DRAFT_NOTES.md`](report/DRAFT_NOTES.md)
+- First draft for contrast only: [`report/build/paper.pdf`](report/build/paper.pdf)
+- Length / rubric: [`docs/REPORT_PLAN.md`](docs/REPORT_PLAN.md), [`docs/COURSE_REQUIREMENTS.txt`](docs/COURSE_REQUIREMENTS.txt)
+- Identity / disclosure: [`report/OPERATOR_INPUTS.md`](report/OPERATOR_INPUTS.md) (replace Temp fields)
+
+**How this differs from US11 R11:** Do **not** “apply notes on top of agent LaTeX.” Rebuild section-by-section in your wording (new or heavily rewritten source). Agent draft is a checklist of what must appear, not the text to keep.
 
 **Acceptance criteria:**
 
-- [ ] Sections: abstract, intro, related work, methods, results, conclusions
-- [ ] ≥4 pages + 1–2 refs; IEEE template
-- [ ] Figures: architecture, Track A win-rate, size-ladder table
-- [ ] Reproducibility appendix + solo contribution + AI disclosure
-- [ ] Related work ≥8 citations
+- [ ] New/substantially rewritten IEEE body: abstract, intro, related work, methods, results, conclusions
+- [ ] `DRAFT_NOTES.md` fixes applied (naming, expectations, teachability framing, what to omit)
+- [ ] ≥4 pages + 1–2 refs; ≥8 real citations used
+- [ ] Figures/tables present; every number matches `results/*.md` + H43 / `config_hash=99f9572bd2c5`
+- [ ] Claim locks: Track B interface-only; +10pp reported; MAME not graded RQ1; no craft-as-method; DIAMBRA honesty
+- [ ] Reproducibility appendix + solo contribution + AI disclosure (real identity)
+- [ ] Submission PDF at `report/build/paper.pdf` (or path noted) rebuilt from the manual sources
+- [ ] `report/REPORT_MANAGEMENT.md` R11/R12 checkboxes updated when this story Done
+
+**Notes:** _(fill when Done)_
 
 ---
 
 ### US12 — Video + submit package
 
-**Priority:** P3 · **Deps:** US11 · **Status:** Todo
+**Priority:** P3 · **Deps:** US11b · **Status:** Todo
 
 **Story:** As a student, I submit the 5-minute video and runnable artifact by Dec 7.
 
 **Acceptance criteria:**
 
 - [ ] 3 min talk + 2 min demo (proxy compare + MAME clip)
-- [ ] Package: PDF, repo URL/zip, video, repro notes
+- [ ] Package: PDF (US11b), repo URL/zip, video, repro notes
 - [ ] README one-command TA path works on proxy profile
+
+---
+
+### US13 — Grading-ready branch (keep `main`)
+
+**Priority:** P3 · **Deps:** US11b · **Status:** Todo
+
+**Story:** As a student, I publish a clean branch TAs can grade from (results, PDF, clear run paths) while leaving `main` intact so the full research process stays transparent.
+
+**Branch policy (non-negotiable):**
+- Create a **new** branch (suggested name: `submit/grading` or `release/ta`) from a known good commit.
+- **Do not** force-push, rewrite, or delete `main`. `main` remains the lab notebook (improve loop, hypotheses, agent drafts, WIP).
+- Grading branch may drop or hide noisy WIP; it must still include scored `results/*.md`, frozen configs, and the TA proxy path.
+
+**Acceptance criteria:**
+
+- [ ] New branch exists and is pushed (or packaged) without altering `main` history
+- [ ] Top-level README (or `GRADING.md`) with cold-start TA path: proxy Compose / `uv` smoke + one eval dry-run; pointer to `docs/REPRODUCIBILITY.md`
+- [ ] Scored writeups present: `results/us9_track_a_holdout.md`, `results/us9b_mame_mirror.md`, `results/us10_track_b.md` (+ controllability note if claimed)
+- [ ] Frozen Track A config + hash documented (`configs/track_a.toml`, `99f9572bd2c5` / H43)
+- [ ] Submission PDF from US11b included (`report/build/paper.pdf`)
+- [ ] No Capcom ROM / `roms/` / secrets; craft agents not presented as graded method
+- [ ] Short “what to ignore on `main`” note for TAs (optional but preferred): research WIP vs this branch
+- [ ] Link/branch name recorded in US12 package notes
+
+**Notes:** _(fill when Done — branch name + tip commit)_
 
 ---
 
@@ -334,5 +405,6 @@ Agents: pick the highest-priority story whose dependencies are **Done**. Update 
 | Nov 28–Dec 1 | US9 |
 | Dec 1 | US9b (MAME mirror) |
 | Dec 1–3 | US10 |
-| Dec 4–6 | US11 |
-| Dec 7 | US12 |
+| Dec 3–6 | US11 first PDF → **US11b** manual rewrite |
+| Dec 6–7 | **US13** grading branch (parallel OK) |
+| Dec 7 | US12 video + submit |

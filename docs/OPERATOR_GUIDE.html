@@ -422,7 +422,7 @@
           <tr>
             <td>Related 15</td>
             <td>≥8 real citations; DIAMBRA→MAME + System One/Ollama stated honestly</td>
-            <td>Start US4b early; you skim papers, Cursor formats BibTeX</td>
+            <td>US4b Done — keep ≥8 honest cites through US11b rewrite</td>
           </tr>
           <tr>
             <td>Clarity 10</td>
@@ -474,7 +474,7 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
 
     <!-- NOW -->
     <section id="now">
-      <h2>4. Where you are right now (2026-11-26)</h2>
+      <h2>4. Where you are right now (2026-12-03)</h2>
       <table>
         <thead><tr><th>ID</th><th>Status</th><th>Your next action</th></tr></thead>
         <tbody>
@@ -490,16 +490,22 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
           <tr class="done"><td>US9</td><td>Done</td><td>Proxy hold-out scored — table <code>results/us9_track_a_holdout.md</code>; RQ1 +10pp <strong>PASS</strong> (+28pp)</td></tr>
           <tr class="done"><td>US9b</td><td>Done</td><td>MAME mirror N=20 — <code>results/us9b_mame_mirror.md</code>; clip <code>video/us12_mame_heuristic_seed1000_wall.mp4</code></td></tr>
           <tr class="done"><td>US10</td><td>Done</td><td>RQ3 staged skills — Δ WR 0pp vs flat; behaviour + TB-C probes (<code>results/us10_track_b.md</code>)</td></tr>
-          <tr class="next"><td>US11 / US12</td><td>Next</td><td>IEEE report + video; RQ3 claim from US10 writeup</td></tr>
-          <tr><td>US4b</td><td>Parallel</td><td>Read 2–3 seeds in <code>report/references/starter.md</code>; keep adding IEEE refs</td></tr>
+          <tr class="done"><td>US11</td><td>Done</td><td>First agent PDF at <code>report/build/paper.pdf</code> (R0–R10 baseline — not final voice)</td></tr>
+          <tr class="next"><td>US11b</td><td>Next</td><td>Write the IEEE PDF <strong>from scratch</strong> using <code>report/DRAFT_NOTES.md</code> + <code>results/</code></td></tr>
+          <tr><td>US12</td><td>Todo</td><td>Video + submit package after US11b</td></tr>
+          <tr><td>US13</td><td>Todo</td><td>New grading branch for TAs; keep <code>main</code> as research history</td></tr>
+          <tr class="done"><td>US4b</td><td>Done</td><td>Starter + ≥8 cites in first PDF / <code>cite_keys.md</code> (2026-12-03)</td></tr>
         </tbody>
       </table>
       <div class="callout ok">
-        <p class="label">US10 Done — next US11 / US12</p>
+        <p class="label">Next = US11b — manual rewrite; then US12 + US13</p>
         <p>
           Soft text still locked on H43. Proxy RQ1: <code>tev1:0.8b</code> − heuristic <strong>+28pp</strong> — <strong>PASS</strong>.
-          Track B hold-out Δ WR <strong>0.0pp</strong> vs flat (same <code>V</code>); job-following + anecdotal controllability
-          in <code>results/us10_track_b.md</code> / <code>results/us10_controllability_st_mk.md</code>. Do not retune H43.
+          Track B hold-out Δ WR <strong>0.0pp</strong> vs flat (same <code>V</code>).
+          The committed first PDF is an agent scaffold only. <strong>US11b:</strong> write the submission paper yourself
+          from scratch with <code>report/DRAFT_NOTES.md</code>; claim-audit every number against <code>results/</code>.
+          <strong>US13:</strong> ship a clean grading branch — do <em>not</em> wipe or rewrite <code>main</code>
+          (research process stays transparent). Replace Temp identity in <code>OPERATOR_INPUTS.md</code> before submit.
         </p>
       </div>
     </section>
@@ -534,10 +540,10 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
         </div>
       </div>
 
-      <div class="phase">
+      <div class="phase done">
         <header>
           <h3>Phase B — Runnable science surface</h3>
-          <span class="when">Nov 22–25 · US4–US7 + US4b</span>
+          <span class="when">Nov 22–25 · US4–US7 + US4b · Done</span>
         </header>
         <div class="body">
           <h4>You do</h4>
@@ -548,11 +554,11 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
             <li class="done">After US6: run <code>--dry-run</code>, then a tiny N=2 plumbing eval</li>
             <li class="done">After US6: <strong>fight-shaped proxy recal</strong> (softer damage / more decisions per round; re-check heuristic WR on dev seeds) — before US8a</li>
             <li class="done">After US7: run replay path on a weak-machine mental model (no Ollama)</li>
-            <li>Keep adding IEEE refs until ≥8 real ones</li>
+            <li class="done">IEEE refs ≥8 in first PDF / <code>cite_keys.md</code> (US4b Done)</li>
           </ul>
-          <div class="callout stop">
-            <p class="label">Hard stop</p>
-            <p>No “improve until Ken looks good.” Physics recal already done once after US6; prompt improve only starts at US8b after US8a prep. No further physics edits after Track A freeze.</p>
+          <div class="callout ok">
+            <p class="label">Done — hard stop still holds</p>
+            <p>No “improve until Ken looks good.” Physics recal already done once after US6; no further physics edits after Track A freeze.</p>
           </div>
         </div>
       </div>
@@ -581,10 +587,10 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
         </div>
       </div>
 
-      <div class="phase">
+      <div class="phase done">
         <header>
           <h3>Phase D — Scored tables</h3>
-          <span class="when">Nov 26–Dec 3 · US9 / US9b / US10 Done</span>
+          <span class="when">Nov 26–Dec 3 · US9 / US9b / US10 · Done</span>
         </header>
         <div class="body">
           <h4>You do</h4>
@@ -596,8 +602,8 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
             <li class="done">US10 Track B hold-out + behaviour writeup — <code>results/us10_track_b.md</code> (2026-12-02); never retune H43</li>
             <li class="done">Short MAME clip for US12: <code>video/us12_mame_heuristic_seed1000_wall.mp4</code> (+ <code>video/smoke_*.mp4</code>)</li>
           </ul>
-          <div class="callout warn">
-            <p class="label">MAME commands (Docker validation + record)</p>
+          <div class="callout ok">
+            <p class="label">Done — MAME commands kept for US12 re-record</p>
             <p>
               Preferred author check: <code>docker compose --profile sfiii build sfiii-agent</code> then
               <code>scripts/docker_sfiii.sh record-smoke</code> (mp4 under <code>video/</code>) or
@@ -612,20 +618,30 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
         </div>
       </div>
 
-      <div class="phase">
+      <div class="phase next">
         <header>
           <h3>Phase E — Paper, video, submit</h3>
-          <span class="when">Dec 4–7 (buffer to Dec 9)</span>
+          <span class="when">Dec 3–7 (buffer to Dec 9) · US11 Done · US11b next</span>
         </header>
         <div class="body">
           <h4>You do</h4>
           <ul class="checks">
-            <li>IEEE PDF ≥4 pages + 1–2 refs pages; you rewrite Abstract/Intro/Discussion in your voice</li>
-            <li>AI disclosure + solo contribution appendix</li>
-            <li>Video: 3 min talk + 2 min demo (proxy compare + MAME clip)</li>
-            <li>TA path: one Compose proxy command from README must work cold</li>
-            <li>Submit PDF, code, video, repro notes before 23:55 Dec 9</li>
+            <li class="done">First IEEE PDF ≥4 pages + refs at <code>report/build/paper.pdf</code> (US11 / R0–R10 agent scaffold)</li>
+            <li class="done">Appendix draft fields in <code>OPERATOR_INPUTS.md</code> (still Temp name — fix before submit)</li>
+            <li><strong>US11b:</strong> write the paper from scratch (your voice + <code>DRAFT_NOTES.md</code>); do not patch-submit the agent draft</li>
+            <li>Claim audit: every number matches <code>results/</code>; Track B = interface-only; MAME not graded RQ1</li>
+            <li><strong>US13:</strong> new grading branch with results + clear TA paths; leave <code>main</code> alone</li>
+            <li>Video: 3 min talk + 2 min demo (proxy compare + MAME clip) — US12</li>
+            <li>Submit PDF, grading-branch link/zip, video, repro notes before 23:55 Dec 9</li>
           </ul>
+          <div class="callout stop">
+            <p class="label">Hard stop — voice + branch policy</p>
+            <p>
+              Cursor drafts are not your submission voice. <strong>US11b</strong> = write from scratch with
+              <code>DRAFT_NOTES.md</code>. <strong>US13</strong> = clean TA branch; never destroy <code>main</code>
+              so the research process stays auditable.
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -642,11 +658,11 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
             <li class="done">Craft agents absent under <code>src/agents/</code></li>
             <li class="done"><code>uv sync</code> works; <code>roms/</code> gitignored</li>
           </ul>
-          <div class="callout stop">
-            <p class="label">Stop &amp; study (~20 min)</p>
+          <div class="callout ok">
+            <p class="label">Studied — done</p>
             <p>
-              Walk the tree. Know what was cut and why. Skim
-              <code>docs/PRIOR_LEARNINGS.md</code> so you never ask Cursor to “bring atomic back.”
+              Walked the tree / cut list. <code>docs/PRIOR_LEARNINGS.md</code> skimmed —
+              never ask Cursor to “bring atomic back.”
             </p>
           </div>
         </div>
@@ -660,11 +676,10 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
             <li class="done"><code>docker compose --profile proxy run --rm proxy-agent python scripts/proxy_smoke.py</code></li>
             <li class="done">sfiii profile errors clearly without ROM</li>
           </ul>
-          <div class="callout stop">
-            <p class="label">Stop &amp; study (~15 min)</p>
+          <div class="callout ok">
+            <p class="label">Studied — done</p>
             <p>
-              Read <code>docs/REPRODUCIBILITY.md</code>. This is your bonus + TA path.
-              You must be able to demo it without Cursor open.
+              <code>docs/REPRODUCIBILITY.md</code> read. Bonus + TA path demoable without Cursor.
             </p>
           </div>
         </div>
@@ -709,18 +724,21 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
         </div>
       </div>
 
-      <div class="phase">
-        <header><h3>US4b — Bibliography</h3><span class="when">Parallel now → US11</span></header>
+      <div class="phase done">
+        <header><h3>US4b — Bibliography</h3><span class="when">Done 2026-12-03</span></header>
         <div class="body">
           <h4>You do (AI assists format only)</h4>
           <ul class="checks">
             <li class="done">Open starter clusters in the plan §10</li>
-            <li>Skim abstracts; keep ≥8 you can cite honestly</li>
-            <li>Note DIAMBRA→MAME pivot and local System One/Ollama in related work</li>
+            <li class="done">Skim abstracts; keep ≥8 you can cite honestly</li>
+            <li class="done">Note DIAMBRA→MAME pivot and local System One/Ollama in related work</li>
+            <li class="done">Locked keys in <code>report/references/cite_keys.md</code>; ≥8 used in first PDF</li>
           </ul>
-          <div class="callout warn">
-            <p class="label">Grade trap</p>
-            <p>Related work is 15 points. Starting it in Dec guarantees a thin section. Block 30–45 min every other day.</p>
+          <div class="callout ok">
+            <p class="label">Closed 2026-12-03</p>
+            <p>
+              Related-work base is in. US11b rewrite must keep ≥8 honest cites and the DIAMBRA→MAME / System One framing.
+            </p>
           </div>
         </div>
       </div>
@@ -753,11 +771,10 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
             <li class="done"><code>experiments/PROTOCOL.md</code> matches plan §5 sequence</li>
             <li class="done">Fight-shaped proxy recal (dev seeds) — <code>docs/PROXY_PHYSICS.md</code> (2026-11-22)</li>
           </ul>
-          <div class="callout stop">
-            <p class="label">Stop &amp; study (~25 min)</p>
+          <div class="callout ok">
+            <p class="label">Studied — done</p>
             <p>
-              Memorize the metric suite (Wilson, paired bootstrap, median latency).
-              You will need to explain it in Methods without reading.
+              Metric suite memorized (Wilson, paired bootstrap, median latency) for Methods without reading.
             </p>
           </div>
         </div>
@@ -771,9 +788,9 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
             <li class="done">Committed fixture under <code>experiments/fixtures/</code></li>
             <li class="done">Replay aggregate matches within documented tolerance <em>without</em> Ollama</li>
           </ul>
-          <div class="callout stop">
-            <p class="label">Stop &amp; study (~15 min)</p>
-            <p>Practice the Path B commands from REPRODUCIBILITY.md — this is the TA story in your video.</p>
+          <div class="callout ok">
+            <p class="label">Studied — done</p>
+            <p>Path B commands from <code>REPRODUCIBILITY.md</code> practiced — TA story for the video.</p>
           </div>
         </div>
       </div>
@@ -820,13 +837,12 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
             <li class="done">Pass/fail of +10pp recorded honestly — <strong>PASS</strong> (+28pp CI [+14, +42])</li>
             <li class="done">MAME mirror ≥20 — Done US9b (2026-12-01); see <code>results/us9b_mame_mirror.md</code></li>
           </ul>
-          <div class="callout stop">
-            <p class="label">Stop &amp; study (~60–90 min) — still do this</p>
+          <div class="callout ok">
+            <p class="label">Studied — done</p>
             <p>
-              Sit with <code>results/us9_track_a_holdout.md</code>. Draft Results bullets yourself before Cursor writes prose.
-              Note: mid-size <code>tev1</code> did <em>not</em> beat heuristic on proxy; <code>nimble</code> did but slower.
-              List limitations (model stochasticity, proxy≠frame data, MAME N=20 noisy).
-              This session is most of the Results 20 points.
+              Sat with <code>results/us9_track_a_holdout.md</code>; Results bullets drafted.
+              Mid-size <code>tev1</code> did <em>not</em> beat heuristic on proxy; <code>nimble</code> did but slower.
+              Limitations noted (model stochasticity, proxy≠frame data, MAME N=20 noisy).
             </p>
           </div>
         </div>
@@ -842,10 +858,10 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
             <li class="done">Updated <code>results/us9_track_a_holdout.md</code> + table <code>results/us9b_mame_mirror.md</code> / <code>results/us9b_mame_paired.json</code></li>
             <li class="done">US12 clip: <code>video/us12_mame_heuristic_seed1000_wall.mp4</code> (throttled; gitignored)</li>
           </ul>
-          <div class="callout warn">
-            <p class="label">Do not</p>
+          <div class="callout ok">
+            <p class="label">Done — locks still hold</p>
             <p>
-              Retune Track A criteria from MAME outcomes. Proxy remains graded.
+              Do not retune Track A criteria from MAME outcomes. Proxy remains graded.
               <code>run_eval.py --env mame</code> is not wired — use <code>docker_sfiii.sh</code> /
               <code>sfiii_eval_trials.py</code>. Clicking/resizing the live MAME window kills pipes.
             </p>
@@ -873,28 +889,42 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
         </div>
       </div>
 
+      <div class="phase done">
+        <header><h3>US11 — IEEE scaffold / first PDF</h3><span class="when">Dec 3 · R0–R10 baseline</span></header>
+        <div class="body">
+          <h4>Done / verify</h4>
+          <ul class="checks">
+            <li class="done">Agent draft PDF: <code>report/build/paper.pdf</code></li>
+            <li class="done">Figures: architecture, Track A win-rate, size ladder</li>
+            <li class="done">Appendix fields drafted in <code>OPERATOR_INPUTS.md</code></li>
+          </ul>
+          <p class="muted">This story is the scaffold only. Submission voice is <strong>US11b</strong>.</p>
+        </div>
+      </div>
+
       <div class="phase next">
-        <header><h3>US11 — IEEE report</h3><span class="when">Dec 4–6 · Next</span></header>
+        <header><h3>US11b — Manual rewrite from scratch</h3><span class="when">Dec 3–6 · Next</span></header>
         <div class="body">
           <h4>You own the voice</h4>
           <ul class="checks">
-            <li>Cursor drafts from results/; you rewrite Abstract, Intro, Discussion</li>
-            <li>≥8 citations; figures: architecture, Track A win-rate, size ladder</li>
-            <li>Reproducibility appendix + AI disclosure + contribution</li>
-            <li>Export PDF; print/PDF-check page count</li>
+            <li>Write the IEEE body yourself section-by-section (new or heavily rewritten sources)</li>
+            <li>Apply every fix in <code>report/DRAFT_NOTES.md</code> (naming, omissions, teachability framing)</li>
+            <li>Use <code>report/build/paper.pdf</code> only as a checklist of what must appear — not text to keep</li>
+            <li>≥8 citations; numbers match <code>results/</code>; claim locks held</li>
+            <li>Rebuild PDF; close R11 → R12 in <code>REPORT_MANAGEMENT.md</code></li>
           </ul>
           <div class="callout stop">
-            <p class="label">Stop &amp; study (half day)</p>
+            <p class="label">Stop &amp; study (half day+)</p>
             <p>
-              Read the PDF start-to-finish as if you were the TA. Fix claims that overreach.
-              Every number in the paper must match a file under <code>results/</code>.
+              Read the first PDF as the TA would, then <em>rewrite</em> — do not submit a patched agent draft.
+              Every number must match a file under <code>results/</code>.
             </p>
           </div>
         </div>
       </div>
 
       <div class="phase">
-        <header><h3>US12 — Video + package</h3><span class="when">Dec 7</span></header>
+        <header><h3>US12 — Video + package</h3><span class="when">Dec 7 · After US11b</span></header>
         <div class="body">
           <h4>Script</h4>
           <ul>
@@ -902,10 +932,30 @@ uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --pr
             <li><strong>3:00–5:00</strong> Live/proxy compare demo + short MAME clip + show TA Compose/replay command</li>
           </ul>
           <ul class="checks">
-            <li>Package: PDF, repo URL/zip, video, repro notes</li>
+            <li>Package: US11b PDF, grading-branch URL/zip (US13), video, repro notes</li>
             <li>Cold-run README proxy command on a clean shell</li>
             <li>Submit before Dec 9 23:55 (aim Dec 7)</li>
           </ul>
+        </div>
+      </div>
+
+      <div class="phase">
+        <header><h3>US13 — Grading-ready branch</h3><span class="when">Dec 6–7 · Parallel with US12 OK</span></header>
+        <div class="body">
+          <h4>You do</h4>
+          <ul class="checks">
+            <li>Create branch e.g. <code>submit/grading</code> from a known-good commit</li>
+            <li>TA-facing README / <code>GRADING.md</code>: cold proxy Compose + smoke; link <code>docs/REPRODUCIBILITY.md</code></li>
+            <li>Keep scored <code>results/us9*</code> / <code>us10*</code>, frozen hash, US11b PDF</li>
+            <li>No ROM/secrets; craft agents not sold as the method</li>
+          </ul>
+          <div class="callout stop">
+            <p class="label">Do not touch <code>main</code></p>
+            <p>
+              <code>main</code> is the transparent research notebook (hypotheses, improve loop, drafts).
+              Grading cleanliness lives on the new branch only — never force-push or delete <code>main</code> to look tidy.
+            </p>
+          </div>
         </div>
       </div>
     </section>

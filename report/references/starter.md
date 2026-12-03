@@ -2,9 +2,73 @@
 
 **Source:** `[docs/RESEARCH_PLAN.md](../../docs/RESEARCH_PLAN.md)` § starter related work.  
 **Goal:** citation base so Background is not written last. Expand to ≥8 IEEE-formatted refs by US11.  
-**How to use:** pick 2–3 unread seeds, skim abstract + methods/eval, fill `notes` + set `status: read`.
+**How to use:** pick 2–3 unread seeds, skim abstract + methods/eval, fill `notes` + set `status: read`.  
+**Local PDFs:** `/home/jnio/Documents/cs3346_references/` (seeds 1–3, 5, 8 + optional Lu / Options).
 
 Status values: `unread` | `skimmed` | `read` | `local-doc`
+
+---
+
+## US11 citation shortlist (curated 2026-12-02)
+
+**Locked BibTeX keys:** [`cite_keys.md`](cite_keys.md) · stub [`refs.bib`](refs.bib).  
+**Orchestration:** [`../ORCHESTRATION.md`](../ORCHESTRATION.md) · [`../REPORT_MANAGEMENT.md`](../REPORT_MANAGEMENT.md).
+
+Selection criteria: must support a **locked claim** in this repo (RQ1/RQ2/RQ3, shared `V`, proxy graded, System One, metrics, honesty). Reviewed against hold-out results (`results/us9_track_a_holdout.md`, `results/us10_track_b.md`) and PDFs/web sources below. Course needs **≥8 formatted IEEE refs used** in the paper (`docs/REPORT_PLAN.md`).
+
+### Must cite in the PDF (core 8+)
+
+| # | Source | Role in *our* paper | Evidence we reviewed |
+| --- | --- | --- | --- |
+| **1** | Neufeld et al., HTN Fighter (CEEC 2017) | Fighter **hierarchy shape**: high-level decide → low-level execute; contrast multi-step HTN commit vs our one-skill ∈ `V` | Full PDF `1_HTNFighter.pdf` |
+| **2** | Palmas, DIAMBRA Arena (arXiv:2210.10595) | Standard Gym fighting **platform** literature; then honesty we do **not** run it | Full PDF `2_DIAMBRAArena.pdf` |
+| **3** | LM Fight Arena (arXiv:2510.08928) | **Eval language** (win rate + winner remaining HP); contrast pixels/buttons/large LM vs our stack | Full PDF `3_LMFightArena.pdf` |
+| **4** | llm-colosseum (OpenGenerativeAI / GitHub) | Same **SFIII** family + named-move → button queue; contrast arena/ELO vs locked `V` + heuristic wall | README + DIAMBRA project page (no peer PDF) |
+| **5** | Hösch et al., Hier. LLM planning + RL skills (arXiv:2606.20014) | Closest **Track B cousin**: LLM meta-controller picks among designer skills; categorical NL state; slow decide / fast execute | Full PDF `5_HierarchicalControl.pdf` |
+| **6** | Ollama System One + tev1/nimble model cards | Actual **P1 brain** (`/v1/systemone`, size ladder); Methods transparency | Live docs (vendor, not peer-reviewed) |
+| **8** | Towers et al., Gymnasium (arXiv:2407.17032) | Modern **Env API / versioning** wrapper for reproducible agent code | Full PDF `8_Gymnasium.pdf` |
+| **A** | Lu et al., FightingICE platform (GCCE 2013) | IEEE platform ancestor for fighter AI comps (HTN Fighter’s env lineage); pairs with seed 1 | PDF `opt_Lu_FightingICE_GCCE2013.pdf` (**add** — from seed 1 refs) |
+| **C** | Bellemare et al., ALE (JAIR 2013) | **Freeze / hold-out methodology** — tune on train set, score held-out **once**, no post-test edits (anti method-overfitting). Stronger protocol cite than Gymnasium alone | PDF `Bellemare.pdf` (**include** — reviewed 2026-12-02) |
+
+Seed **7** stays a **pointer** (metrics live on seed 3; protocol locks → **C** + seed **8**) — do **not** invent a fake seventh paper.
+
+**IEEE count tip:** peer set **1, 2, 3, 5, 8, A, C** (≥7 academic) + Methods honesty **4+6**. That clears ≥8 *used* cites without Options.
+
+### Split: Gymnasium vs ALE (don’t double-say the same sentence)
+
+| Cite | Use for | Do **not** use for |
+| --- | --- | --- |
+| **C Bellemare ALE** | Dev vs hold-out seed split; freeze then single scored pass; cite “method overfitting” risk | Our runtime; fighter domain; win-rate/HP metrics |
+| **8 Gymnasium** | `reset`/`step` / config-hash / compose reproducibility story | Claiming ALE-style train/test *game* generality (we have one proxy task) |
+
+If the Related Work column is tight: keep **C** for protocol + one short Gymnasium pointer in Methods; drop Options (**B**) first.
+
+### Strong add (only if space)
+
+| # | Source | Why | Caveat |
+| --- | --- | --- | --- |
+| **B** | Sutton, Precup, Singh — Options / temporal abstraction (AIJ 1999) | Skills as **temporally extended** actions (our executor hold-K / skill macros). Cite for *vocabulary of macros*, not “we learn options.” | Easy to overclaim — we do **not** train option policies; Track B is **menu staging**, not option discovery. PDF: `opt_Sutton_Options_AIJ99.pdf` |
+
+### Do **not** expand Related Work with
+
+- FootsiesGym / extra FightingICE tournament writeups — optional only if thin (plan already says skip).
+- Seed 5’s full LLM+RL survey pile (Cao survey, Eureka, …) — one hierarchy paper is enough for 4 pages.
+- DIAMBRA’s RL-algo bibliography (PPO demos) — not our RQ.
+- Chatbot Arena / MMMU-style LLM benches from LM Fight Arena’s refs — wrong task.
+
+### Map: our findings → which cite carries the sentence
+
+| Paper claim (from results) | Primary cite(s) |
+| --- | --- |
+| `tev1:0.8b` beats heuristic +28pp WR on proxy hold-out (RQ1 PASS) | Methods + seed **6**; contrast LLM fighters **3**/**4** (they don’t do heuristic-matched `V`) |
+| Size ladder non-monotone (`tev1` 4B weak; nimble strong/slow) (RQ2) | Seed **6** (same API, vendor size story ≠ fighter WR) |
+| Track B Δ WR **0pp**; behaviour shift; soft Prefer failed (RQ3) | Seed **5** (LLM picks skills / hierarchy); seed **1** (hierarchy ≠ our interface ablation); optional **B** only for “skills as macros” |
+| Proxy graded; MAME author/video; no DIAMBRA at eval | Seed **2** + honesty note; seed **4** as SFIII+DIAMBRA contrast |
+| Wilson / paired bootstrap / N=50 / frozen configs | Seed **3** (metric *language*); **C** Bellemare (freeze/hold-out once); seed **8** (Env/API repro); Methods owns our stats |
+
+### Working Related Work paragraph (use / rewrite in your voice)
+
+Prior fighter and LLM-agent work often keeps a **high-level choice → low-level execution** shape (HTN Fighter; llm-colosseum named moves; LLM meta-controllers over skills) but targets large models, pixel/button control, or LLM-vs-LLM arenas. We keep that shape under **game-dev constraints**: structured `compact_state` (no Track A pixels), a **frozen shared skill vocab `V`**, local System One (or a locked heuristic) choosing among designer options, and a scripted P2 wall — then measure win rate and HP margin with locked seeds (as in LM Fight Arena’s metric language, with CIs). Track B only changes the **choice interface** (category→subset of the same `V`), motivated by flat-menu soft-teaching failure modes, not by adding moves.
 
 ---
 
@@ -64,9 +128,10 @@ Status values: `unread` | `skimmed` | `read` | `local-doc`
 - **Added relevance:** Usual Gym-style fighting RL platform. Cite as the standard env path, then honestly say we do not run it (auth/license); graded work is proxy (+ open MAME for author/video). Background for *why* an env abstraction matters, not our runtime.
 - **Link:** [https://arxiv.org/abs/2210.10595](https://arxiv.org/abs/2210.10595)
 - **status:** `read`
-- **notes:** 
-  - RAM values contain no hidden state, all could be infered from pixels
-  - Usage follows the standard RL interaction framework: the agent sends an action to the environment, which processes it and performs a transition accordingly, from the starting state to the new state, returning the observation and the reward to the agent to close the interaction loop
+- **notes:**
+  - Gym-compliant fighting env suite: pixels **plus** numeric/RAM features; 1P/2P; aimed at DeepRL (PPO demos), self-play, human-in-the-loop — not our RQ
+  - Authors note RAM often redundant with pixels *in principle*; still ship both. Supports “structured state is a valid interface” without claiming we run DIAMBRA
+  - **vs us:** cite as the usual SF/fighter RL *platform*; graded path = proxy (+ open MAME author/video). Auth/license blocked DIAMBRA for us — Methods honesty, not a novel claim. Pair with seed 4 (runs on DIAMBRA) and Lu FightingICE (seed A) for platform lineage
 
 
 
@@ -160,17 +225,18 @@ Status values: `unread` | `skimmed` | `read` | `local-doc`
 ### 8. Gymnasium / ALE-style locked eval norms
 
 - **Cluster:** Eval methodology (proposal-era)
-- **Cite as:** Towers et al., Gymnasium (NeurIPS 2025 / arXiv:2407.17032); ALE-style locked configs / seeds
+- **Cite as:** Towers et al., Gymnasium (NeurIPS 2025 / arXiv:2407.17032); pair with Bellemare et al., ALE (JAIR 2013) for freeze/hold-out protocol — see shortlist **C**
 - **Why for us:** Justifies frozen `track_a.toml`, seed splits (dev 0–49 vs hold-out 1000–1049), and config hashes.
-- **Added relevance:** Norms for frozen configs, seeds, and reproducible agent eval. Supports locked `track_a.toml`, config hashes, dev `0–49` vs hold-out `1000–1049`, no post-freeze edits. Towers et al. (Gymnasium) is the clean IEEE-style cite if we need one paper.
-- **Link:** [https://arxiv.org/abs/2407.17032](https://arxiv.org/abs/2407.17032); [https://gymnasium.farama.org/](https://gymnasium.farama.org/)
+- **Added relevance:** Norms for frozen configs, seeds, and reproducible agent eval. Supports locked `track_a.toml`, config hashes, dev `0–49` vs hold-out `1000–1049`, no post-freeze edits. **Protocol sentence → Bellemare (C)**; **API/repro tooling → Towers (this seed).**
+- **Link:** [https://arxiv.org/abs/2407.17032](https://arxiv.org/abs/2407.17032); [https://gymnasium.farama.org/](https://gymnasium.farama.org/); Bellemare: [https://arxiv.org/abs/1207.4708](https://arxiv.org/abs/1207.4708) / local `Bellemare.pdf`
 - **status:** `read`
 - **notes:**
   - Maintained Gym successor: standard `Env` API (`reset`/`step`, spaces, registry, wrappers) so envs and training libs interoperate; version bump when behavior changes
   - Episode end split: `terminated` (state-based done) vs `truncated` (time/budget cutoff) — matters for value targets; Gym conflated them into one bool
   - First-class `VectorEnv` + autoreset modes; optional `FuncEnv` (POMDP-shaped, JAX-friendly); richer spaces (Text/Graph/Sequence/OneOf)
   - Paper is API/tooling + adoption + throughput, not an agent win-rate eval; graded runtime for us remains proxy (+ MAME author/video)
-  - **vs us:** we adopt the *repro norm* (frozen configs, seeds, versioned env behavior / config hash), not Gymnasium as graded env. Decision unit stays skill ∈ `V` → executor, not raw `action_space`. Cite as “Gymnasium-style locked configs/seeds for reproducible agent eval”
+  - **Bellemare ALE (C, include):** Atari eval *methodology* — tune representation/params on a **train** game set, score a disjoint **test** set ideally **once** with no post-test algorithm edits; warns against method overfitting. Same *shape* as our US8b improve on `0–49` → freeze H43 → US9 hold-out `1000–1049` once. Not our env (Atari pixels/RAM + score); not fighter WR/HP.
+  - **vs us:** Gymnasium = Env/API + config-hash repro; Bellemare = freeze/hold-out discipline. Decision unit stays skill ∈ `V` → executor, not raw joystick. Cite both with split roles above — do not claim Atari generality.
 
 
 
@@ -224,15 +290,14 @@ Prior fighter / LLM work often shows the right *shape* (high-level choice → lo
 
 
 
-## Read queue (pick 2–3)
+## Read queue
 
-Still useful if thin:
+**US11 shortlist locked above (2026-12-02).** Remaining optional:
 
-1. Optional FootsiesGym / FightingICE only if Related Work needs another platform sentence
+1. Skim **B** (Options) only if Methods needs a one-line “skills ≈ temporally extended actions” cite — do not rewrite RQ3 as HRL.
+2. FootsiesGym / extra FightingICE tournament papers — skip unless Related Work feels thin after seeds 1+A+2.
 
-Done for hierarchy / LLM-fighter / decision-stack / metrics / eval-norm cluster: seeds **1–6, 8**. Seed **7** is a pointer — notes live on seed **3**. Honesty note for System One stays `local-doc` (wiring); seed **6** is the citable vendor-doc review.
-
-After reading: fill `notes` (3–5 bullets: problem, method, eval, what we take / what we reject) and set `status: read`. Also refresh the **Game-dev goal tracker** row for that seed.
+Done: seeds **1–6, 8** + added **A** (Lu) / optional **B** (Sutton). Seed **7** = pointer. System One honesty note stays `local-doc`; seed **6** is the vendor Methods cite.
 
 ---
 

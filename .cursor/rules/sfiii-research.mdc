@@ -10,6 +10,7 @@ alwaysApply: true
 1. Read `PROJECT_MANAGEMENT.md` — pick the highest-priority story whose deps are **Done**.
 2. Skim `docs/AGENT_CONTEXT.md` and the story’s AC checkboxes.
 3. For design locks, use `docs/RESEARCH_PLAN.md` (do not invent a second protocol).
+4. **If working on the IEEE PDF:** US11 = scaffold/first PDF; **US11b** = manual rewrite from scratch (`report/DRAFT_NOTES.md`). Use `report/REPORT_MANAGEMENT.md` (R0–R12) + `report/ORCHESTRATION.md` + skill `.cursor/skills/us11-report` — not the science improve loop. **US13** = separate grading branch; never rewrite/delete `main`.
 
 ## Non-negotiables
 
@@ -25,7 +26,7 @@ alwaysApply: true
 
 - Meet every AC in `PROJECT_MANAGEMENT.md`.
 - Mark status **Done**, check boxes, add a one-line note + date.
-- US9 + US9b Done; **next = US10 (RQ3)** then US11.
+- US9 + US9b + US10 Done; Track C Cut; US11 first PDF exists; **next = US11b** (manual PDF) then **US12** / **US13** (grading branch; keep `main`).
 
 ## Prefer
 

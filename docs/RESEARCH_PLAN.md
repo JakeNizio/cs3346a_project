@@ -16,7 +16,7 @@ todos:
     status: pending
   - id: US4b
     content: "US4b: Starter related-work bib + expand to ≥8 citations (parallel)"
-    status: pending
+    status: completed
   - id: US5
     content: "US5: Locked Track A heuristic + plain System One"
     status: pending
@@ -42,10 +42,16 @@ todos:
     content: "US10: Track B staged-skills agent + ablation (frozen)"
     status: completed
   - id: US11
-    content: "US11: IEEE report"
+    content: "US11: IEEE report scaffold / first PDF"
+    status: completed
+  - id: US11b
+    content: "US11b: Manual report rewrite from scratch"
     status: pending
   - id: US12
     content: "US12: Video + submit package"
+    status: pending
+  - id: US13
+    content: "US13: Grading-ready branch (keep main)"
     status: pending
 isProject: false
 ---
@@ -684,11 +690,12 @@ Dependencies flow downward. Agents should pick the highest priority story whose 
 #### US4b — Related work starter → bibliography
 **Priority:** P1 (parallel with US4–US8b)  
 **Deps:** US1  
+**Status:** Done (2026-12-03)  
 **Story:** As a student, I have a citation base so Background is not written last.  
 **AC:**
-- [ ] `report/references/starter.md` (or BibTeX) contains the starter list below (≥8 seeds)
-- [ ] Expand to ≥8 formatted IEEE refs used in the paper by US11
-- [ ] Cite DIAMBRA→MAME pivot and System One/Ollama decision-model docs honestly
+- [x] `report/references/starter.md` (or BibTeX) contains the starter list below (≥8 seeds)
+- [x] Expand to ≥8 formatted IEEE refs used in the paper by US11
+- [x] Cite DIAMBRA→MAME pivot and System One/Ollama decision-model docs honestly
 
 #### US5 — Locked shared `V` + Track A agents
 **Priority:** P1  
@@ -791,29 +798,51 @@ Dependencies flow downward. Agents should pick the highest priority story whose 
 
 ### P3 — Deliverables
 
-#### US11 — IEEE report
+#### US11 — IEEE report (agent scaffold / first PDF)
 **Priority:** P3  
 **Deps:** US9 (US10 if claiming ablation)  
-**Story:** As a student, I submit a rubric-complete IEEE PDF.  
+**Status:** Done (2026-12-03)  
+**Story:** As a student, I produce a rubric-shaped first IEEE PDF (agent-assisted scaffold).  
+**Report backlog:** [`../report/REPORT_MANAGEMENT.md`](../report/REPORT_MANAGEMENT.md) (R0–R10 Done; R11/R12 via **US11b**).  
 **AC:**
-- [ ] Sections: abstract, intro, related work, methods, results, conclusions
-- [ ] ≥4 pages + 1–2 refs; IEEE template
-- [ ] Figures: architecture, Track A win-rate, size-ladder table
-- [ ] Reproducibility appendix + solo contribution + AI disclosure
-- [ ] Related work ≥8 citations
+- [x] Sections: abstract, intro, related work, methods, results, conclusions
+- [x] ≥4 pages + 1–2 refs; IEEE template
+- [x] Figures: architecture, Track A win-rate, size-ladder table
+- [x] Reproducibility appendix + solo contribution + AI disclosure
+- [x] Related work ≥8 citations
+- [ ] `report/REPORT_MANAGEMENT.md` R12 Done — deferred to **US11b**
+
+#### US11b — Manual report rewrite from scratch
+**Priority:** P3  
+**Deps:** US11 (first PDF + `report/DRAFT_NOTES.md`)  
+**Story:** As a student, I write the submission IEEE PDF myself from scratch with my fixes — not an agent patch on the draft.  
+**AC:**
+- [ ] Substantially rewritten body in operator voice; `DRAFT_NOTES.md` applied
+- [ ] Numbers match `results/*.md`; claim locks held
+- [ ] Rebuilt `report/build/paper.pdf`; R11/R12 updated
 
 #### US12 — Video + submit package
 **Priority:** P3  
-**Deps:** US11  
+**Deps:** US11b  
 **Story:** As a student, I submit the 5-minute video and runnable artifact by Dec 7.  
 **AC:**
 - [ ] 3 min talk + 2 min demo (proxy compare + MAME clip)
 - [ ] Package: PDF, repo URL/zip, video, repro notes
 - [ ] README one-command TA path works on proxy profile
 
+#### US13 — Grading-ready branch (keep `main`)
+**Priority:** P3  
+**Deps:** US11b  
+**Story:** As a student, I publish a clean TA grading branch with results and clear run paths while leaving `main` as the transparent research history.  
+**AC:**
+- [ ] New branch (e.g. `submit/grading`); `main` not rewritten/deleted
+- [ ] Grading README / cold proxy path; scored `results/` + frozen hash; US11b PDF; no ROM/secrets
+
 ---
 
 ## 10. Report map (condensed)
+
+**Full length, page budget, authority stack, and claim discipline:** [`REPORT_PLAN.md`](REPORT_PLAN.md) (US11 writing guide). Condensed rubric→content map below.
 
 | Rubric | Plan coverage |
 | --- | --- |
@@ -852,7 +881,8 @@ Also cite: proposal-era Gymnasium/ALE-style “locked eval” norms briefly; Foo
 | Nov 28–Dec 1 | US9 |
 | Dec 1 | US9b (MAME mirror) |
 | Dec 1–3 | US10 |
-| Dec 4–6 | US11 |
+| Dec 3–6 | US11 first PDF → US11b manual rewrite |
+| Dec 6–7 | US13 grading branch (parallel OK) |
 | Dec 7 | US12 |
 
 **Cut order if behind:** Track C (model-picks-category) — **already cut 2026-12-02** → shorter Track B N → MAME N reduction (keep proxy ≥50 Track A) → never cut US4–US7 or Track A hold-out.
@@ -866,4 +896,4 @@ Also cite: proposal-era Gymnasium/ALE-style “locked eval” norms briefly; Foo
 3. US2 compose profiles  
 4. US4 ProxyEnv + P2  
 
-US8b freeze Done (H43, 2026-11-26). US9 / US9b / US10 Done (2026-12-02). Track C **Cut**. Next = US11 / US12; no Tuning-style retune after freeze.
+US8b freeze Done (H43, 2026-11-26). US9 / US9b / US10 Done (2026-12-02). Track C **Cut**. Next = **US11b** (manual PDF) → US12 / US13; no Tuning-style retune after freeze. `main` stays research-transparent.

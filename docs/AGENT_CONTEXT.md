@@ -20,7 +20,8 @@ Instructor sign-off: proxy is the graded path; MAME OK for author/video; DIAMBRA
 - Do **not** edit hold-out seeds / frozen configs after freeze (US8b→US9).
 - Shared `V` for all scored P1s — no secret extras for Track B.
 - One hypothesis change per improve iteration (US8b).
-- Prefer highest-priority story whose deps are **Done** — after US10 that is **US11** (report).
+- Prefer highest-priority story whose deps are **Done** — after US10 / US11 first PDF that is **US11b** (manual report rewrite), then **US12** / **US13**.
+- **Branch policy:** never rewrite or delete `main` for grading cosmetics — **US13** is a separate grading branch; `main` stays research-transparent.
 - Do **not** retune Track A H43 soft text for Track B follow-ups.
 
 ## Doc map (read what you need)
@@ -37,6 +38,14 @@ Instructor sign-off: proxy is the graded path; MAME OK for author/video; DIAMBRA
 | Compose + uv commands | `README.md`, `docs/REPRODUCIBILITY.md` |
 | Craft failure modes | `docs/PRIOR_LEARNINGS.md` |
 | Course rubric / video | `docs/COURSE_REQUIREMENTS.txt` |
+| IEEE report length / section plan (US11) | `docs/REPORT_PLAN.md` |
+| IEEE report user stories (R0–R12) | `report/REPORT_MANAGEMENT.md` |
+| Report subagent orchestration | `report/ORCHESTRATION.md` · skill `us11-report` |
+| Report cite keys / operator fields | `report/references/cite_keys.md` · `report/OPERATOR_INPUTS.md` |
+| Operator rewrite notes (US11b / R11) | `report/DRAFT_NOTES.md` |
+| Current IEEE PDF artifact | `report/build/paper.pdf` |
+| Report PDF generators | `report/generators/README.md` |
+| Human operator playbook | `docs/OPERATOR_GUIDE.html` |
 | Ollama System One setup | `notes/system_one_local_setup.md` |
 | Ken moves / inputs | `notes/characters/ken.md`, `notes/sfiii_inputs.md` |
 | DIAMBRA→MAME status | `test/open_mame_status.md` |
@@ -46,8 +55,8 @@ Instructor sign-off: proxy is the graded path; MAME OK for author/video; DIAMBRA
 
 1. Meet every AC checkbox in `PROJECT_MANAGEMENT.md`.
 2. Mark the story **Done**, check boxes, add a one-line note + date.
-3. **US9 Done 2026-11-26** (H43 hold-out; `results/us9_track_a_holdout.md`). **US9b Done 2026-12-01** (MAME mirror; `results/us9b_mame_mirror.md`). **US10 Done 2026-12-02** (Track B; `results/us10_track_b.md`). **Track C Cut.** No further Track A criteria/instructions edits. Next: **US11** / **US12**.
+3. **US9 Done 2026-11-26** (H43 hold-out; `results/us9_track_a_holdout.md`). **US9b Done 2026-12-01** (MAME mirror; `results/us9b_mame_mirror.md`). **US10 Done 2026-12-02** (Track B; `results/us10_track_b.md`). **Track C Cut.** No further Track A criteria/instructions edits. **US11** first PDF at `report/build/paper.pdf`. Next: **US11b** (manual rewrite from scratch via `report/DRAFT_NOTES.md`) → **US12** / **US13** (grading branch; keep `main`).
 
 ## First slice order (from plan)
 
-US1 → US3 → US2 → US4 → US5 → US6 → US7 → US8a → US8b (**frozen H43**) → US9 (**hold-out Done**, 2026-11-26) → US9b (**MAME mirror Done**, 2026-12-01) → US10 (**RQ3 Done**, 2026-12-02). Next: **US11** / **US12**. US4b in parallel.
+US1 → US3 → US2 → US4 → US5 → US6 → US7 → US8a → US8b (**frozen H43**) → US9 → US9b → US10 → **US11** (first PDF) → **US11b** (manual PDF) → **US12** / **US13**. US4b in parallel.

@@ -18,6 +18,9 @@ __pycache__/
 coverage.xml
 dist/
 build/
+# Allow the IEEE submission PDF under report/build/ (global build/ would ignore it)
+!report/build/
+!report/build/paper.pdf
 
 # Experiment dumps (commit summaries under results/ only when intentional)
 results/runs/
@@ -29,6 +32,15 @@ results/runs/
 .env
 .env.*
 !.env.example
+
+# Report LaTeX build noise (PDF whitelisted above)
+report/build/*
+!report/build/paper.pdf
+
+# Temporary agent-draft LaTeX tooling (not for git; US11b rewrites from scratch)
+report/ieee/
+report/generators/
+report/references/refs.bib
 
 # Editor noise
 *.swp
