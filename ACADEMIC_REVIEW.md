@@ -129,7 +129,7 @@ This records one System One stage against the same scripted P2 wall used in the 
 
 Follow one path only. `run` recreates Ollama to match the files in that command.
 
-#### CPU (~10 minutes)
+#### CPU (this can take a very long time depending on your hardware)
 
 ```bash
 docker compose --profile sfiii up -d ollama
