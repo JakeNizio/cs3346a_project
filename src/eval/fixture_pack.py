@@ -1,22 +1,8 @@
-"""Pack a live eval run dir into a TA Path B fixture layout (US7/US9).
+"""Committed fixture layout.
 
-Live ``run_eval`` dumps look like::
-
-    results/runs/<run>/
-      summary.json
-      trials.jsonl
-      trial_000/decisions.jsonl
-      trial_001/decisions.jsonl
-      ...
-
-Path B fixtures need::
-
-    experiments/fixtures/<name>/
-      decisions.jsonl   # all trials concatenated (run_start/decision/…)
-      summary.json      # frozen {meta, summary, trials}
-
-``pack_eval_run`` performs that reshape. Optional seed / trial caps keep the
-committed TA fixture small while still allowing full-run packaging for audit.
+Each scored proxy log is a directory with ``decisions.jsonl`` and
+``summary.json``. Replay reads that pair. ``pack_eval_run`` is the reshape
+that built those directories from a live dump.
 """
 
 from __future__ import annotations

@@ -1,88 +1,41 @@
-# System One vs SFIII — lean research repo
+# System One vs a locked heuristic
 
-Proxy-first graded path for comparing a locked P1 **heuristic** vs local **System One** on Street Fighter III: 3rd Strike. MAME is optional for authoring and video. DIAMBRA is not required.
+Graded artifact for CS3346A. A local System One decision model and a locked heuristic share one action vocabulary and fight a scripted opponent in a proxy fighting game. Street Fighter III on MAME is an optional transfer check. It needs a ROM you supply yourself. Do not commit that ROM.
 
-**Primary claim:** under locked intent vocabulary / executor / knobs, does local System One beat a P1 heuristic on win rate / HP margin, and how does that change with model size?
+`main` is the research notebook. Grade this branch.
 
-## Requirements
+Start with [`ACADEMIC_REVIEW.md`](ACADEMIC_REVIEW.md). That file is the review: read the paper, replay the scored fights, and play one stage. [`docs/CODE.md`](docs/CODE.md) is the map of the code that remains on this branch.
 
-- Linux, Python **3.12** (`uv` recommended)
-- For MAME only: legal `sfiii3n.zip` (SHA256 `7239b5eb005488db22ace477501c574e9420c0ab70aeeb0795dfeb474284d416`)
-- Do **not** commit the ROM (`roms/` and `*.zip` are gitignored)
+## What to read
 
-## Quick start — host `uv` (fast iteration)
-
-```bash
-cd project_full
-uv sync                     # proxy / graded deps (no MAME)
-# Optional MAME extras:
-uv sync --extra mame
-
-uv run python scripts/proxy_smoke.py   # headless, no ROM
-uv run python scripts/run_episode.py --env proxy --agent heuristic --seed 0 --print-hash
-uv run python scripts/run_eval.py --track A --env proxy \
-  --config configs/track_a.toml --agent heuristic --n 2 --dry-run
-
-# MAME (author machine — ROM required)
-mkdir -p roms && cp /path/to/sfiii3n.zip roms/
-export SFIII_ROMS="$(pwd)/roms"
-uv run python scripts/sfiii_smoke.py
-uv run python scripts/sfiii_baseline.py
-# Ollama ≥0.35 + tev1:0.8b — see notes/system_one_local_setup.md
-uv run python scripts/sfiii_system_one.py
-```
-
-**Do not resize or click the MAME window** — MAMEToolkit dies if the window is messed with.
-
-## Quick start — Docker Compose (TA / repro path)
-
-```bash
-# Proxy profile (default TA path — no ROM)
-docker compose --profile proxy run --rm proxy-agent \
-  python scripts/proxy_smoke.py
-
-# With live System One (Compose Ollama; agents use internal ollama:11434 — not on host)
-docker compose --profile proxy up -d ollama
-docker compose --profile proxy run --rm proxy-agent \
-  python scripts/proxy_smoke.py
-
-# SFIII / MAME profile (ROM bind-mount; refuses start if zip missing/bad SHA)
-mkdir -p roms && cp /path/to/sfiii3n.zip roms/
-docker compose --profile sfiii run --rm sfiii-agent \
-  python scripts/sfiii_smoke.py
-```
-
-Compose builds never bake the ROM into image layers. See [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) (includes teardown: `compose down` / `down -v`).
-
-## Project management & agent docs
-
-| Doc | Purpose |
+| Path | What it is |
 | --- | --- |
-| [`PROJECT_MANAGEMENT.md`](PROJECT_MANAGEMENT.md) | User stories, AC, progress |
-| [`docs/RESEARCH_PLAN.md`](docs/RESEARCH_PLAN.md) | Full locked research plan (source of truth) |
-| [`docs/AGENT_CONTEXT.md`](docs/AGENT_CONTEXT.md) | How coding agents pick / finish stories |
-| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Obs / skill contracts (US3) |
-| [`docs/RESEARCH_PROTOCOL.md`](docs/RESEARCH_PROTOCOL.md) | Dev / freeze / hold-out |
-| [`docs/PRIOR_LEARNINGS.md`](docs/PRIOR_LEARNINGS.md) | Distilled craft lessons (text only) |
-| [`docs/COURSE_REQUIREMENTS.txt`](docs/COURSE_REQUIREMENTS.txt) | Course report / video rubric |
-| [`docs/REPORT_PLAN.md`](docs/REPORT_PLAN.md) | IEEE report length, sections, figures (US11 / US11b) |
-| [`report/REPORT_MANAGEMENT.md`](report/REPORT_MANAGEMENT.md) | Report user stories R0–R12 (PDF submission) |
-| [`report/ORCHESTRATION.md`](report/ORCHESTRATION.md) | Subagent waves / file ownership for US11 |
-| [`report/generators/README.md`](report/generators/README.md) | IEEE PDF build / revision tooling |
+| `report/final_report.pdf` | Submission paper |
+| `ACADEMIC_REVIEW.md` | How to check the scores and run a fight |
+| `docs/CODE.md` | Where each remaining piece of code lives |
+| `results/us9_track_a_holdout.md` | Proxy hold-out: flat System One vs the heuristic, and the size ladder |
+| `results/us9b_mame_mirror.md` | Street Fighter III transfer check |
+| `results/us10_track_b.md` | Hierarchical menus vs flat choice |
+| `results/us10_controllability_st_mk.md` | Soft-text controllability note |
 
-## Layout (lean)
+## Frozen setup
+
+The H43 teaching text and the hierarchical menus in this branch match commit `a3aeabd`. They have not changed since that commit. Scored proxy runs use seeds 1000–1049 and `tev1:0.8b`.
+
+`configs/track_a.toml` holds the knobs: ranges, health cutoffs, hold length, and the action vocabulary. Eval logs a checksum of those knobs, `99f9572bd2c5`.
+
+## Layout
 
 ```text
-src/proxy_env/          # US4
-src/sfiii_agent_env/    # open MAME Gymnasium facade
-src/executor/           # shared intent → button plans
-src/agents/             # heuristic, system_one, staged_skills (Track B)
-src/eval/               # trial runner + aggregates
-scripts/                # smoke / run_episode / run_eval (+ MAME helpers)
-configs/                # track_a.toml, track_b.toml
-experiments/            # PROTOCOL + fixtures
-docs/                   # architecture, protocol, plan copy
-roms/                   # local only, gitignored
+src/contracts/        shared observation, config, and skill list V
+src/agents/           heuristic, flat System One, hierarchical menus
+src/proxy_env/        graded game: physics, scripted opponent, seeds
+src/executor/         Street Fighter button plans
+src/sfiii_agent_env/  optional MAME environment
+src/eval/             one stage, metrics, replay
+configs/              track_a.toml, track_b.toml
+scripts/              review, one proxy fight, optional Street Fighter recording
+experiments/fixtures/ scored proxy logs
+results/              written score reports
+report/final_report.pdf  submission PDF
 ```
-
-Craft agents (`atomic_macro`, `macro_micro`, `memory`) are **not** in the graded tree.

@@ -1,0 +1,3592 @@
+{
+  "meta": {
+    "stamp": "20261127T001601Z",
+    "track": "A",
+    "env": "proxy",
+    "agent": "heuristic",
+    "model": null,
+    "n_stages": 50,
+    "seeds": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007,
+      1008,
+      1009,
+      1010,
+      1011,
+      1012,
+      1013,
+      1014,
+      1015,
+      1016,
+      1017,
+      1018,
+      1019,
+      1020,
+      1021,
+      1022,
+      1023,
+      1024,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029,
+      1030,
+      1031,
+      1032,
+      1033,
+      1034,
+      1035,
+      1036,
+      1037,
+      1038,
+      1039,
+      1040,
+      1041,
+      1042,
+      1043,
+      1044,
+      1045,
+      1046,
+      1047,
+      1048,
+      1049
+    ],
+    "config": "configs/track_a.toml",
+    "config_hash": "99f9572bd2c5",
+    "git_commit": "5d667bee75003a3fe0a17f54c0f5a9f3b914a57a",
+    "range_threshold_id": "proxy:throw=55,near=80,far=140",
+    "intent_hold_k": 6,
+    "skills": [
+      "walk_in",
+      "retreat",
+      "block",
+      "st_mp",
+      "st_mk",
+      "cr_lk",
+      "jump_in_jmk",
+      "hadouken",
+      "shoryu",
+      "tick_throw"
+    ],
+    "out_dir": "results/runs/us9_heuristic_1000_1049",
+    "fixture_source": "pack_eval_run"
+  },
+  "summary": {
+    "n_trials": 50,
+    "n_stages": 50,
+    "wins": 17,
+    "losses": 33,
+    "incomplete": 0,
+    "win_rate": 0.34,
+    "win_rate_wilson_95": {
+      "point": 0.34,
+      "low": 0.22436769635061063,
+      "high": 0.47846431458517147
+    },
+    "mean_round_margin": -6.76,
+    "std_round_margin": 30.277330375940966,
+    "mean_final_health_margin": -5.56,
+    "std_final_health_margin": 35.358317440807305,
+    "hp_margin_95": {
+      "mean": -5.56,
+      "low": -15.360825565226637,
+      "high": 4.240825565226637,
+      "std": 35.358317440807305,
+      "n": 50
+    },
+    "mean_final_own_health": 12.8,
+    "mean_final_opp_health": 18.36,
+    "mean_damage_dealt": null,
+    "mean_damage_taken": null,
+    "mean_net_damage": null,
+    "hit_success_total": 0,
+    "hit_fail_total": 0,
+    "hit_attempts_total": 0,
+    "hit_rate": null,
+    "hit_by_intent": {},
+    "block_success_total": 0,
+    "block_fail_total": 0,
+    "block_attempts_total": 0,
+    "block_rate": null,
+    "punished_whiffs_total": 0,
+    "mean_override_rate": null,
+    "std_override_rate": null,
+    "mean_decision_latency_ms": 0.0006426332288401254,
+    "latency_median_iqr_ms": {
+      "median": 0.001,
+      "q1": 0.0,
+      "q3": 0.001,
+      "iqr": 0.001,
+      "n": 957
+    },
+    "mean_confidence": null,
+    "intent_counts": {
+      "hadouken": 193,
+      "shoryu": 101,
+      "tick_throw": 171,
+      "walk_in": 59,
+      "retreat": 225,
+      "st_mp": 208
+    },
+    "intent_counts_total": {
+      "hadouken": 193,
+      "shoryu": 101,
+      "tick_throw": 171,
+      "walk_in": 59,
+      "retreat": 225,
+      "st_mp": 208
+    },
+    "category_counts": {},
+    "category_counts_total": {},
+    "intent_counts_by_range_total": {},
+    "stance_counts_total": {},
+    "override_counts_total": {},
+    "specials": {
+      "total": 294,
+      "by_skill": {
+        "hadouken": 193,
+        "shoryu": 101
+      },
+      "attempts_total": 294,
+      "successes_total": 0
+    },
+    "special_macro_counts_total": {
+      "hadouken": 193,
+      "shoryu": 101
+    },
+    "attack_macro_counts_total": {},
+    "opp_characters": {
+      "?": 50
+    },
+    "by_opp": {
+      "?": {
+        "n": 50,
+        "wins": 17,
+        "losses": 33,
+        "trials": [
+          {
+            "trial": 0,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -20
+          },
+          {
+            "trial": 1,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -16
+          },
+          {
+            "trial": 2,
+            "stage_result": "win",
+            "net_damage": 0.0,
+            "final_health_margin": 46
+          },
+          {
+            "trial": 3,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -44
+          },
+          {
+            "trial": 4,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -26
+          },
+          {
+            "trial": 5,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -12
+          },
+          {
+            "trial": 6,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -14
+          },
+          {
+            "trial": 7,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -30
+          },
+          {
+            "trial": 8,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -17
+          },
+          {
+            "trial": 9,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -50
+          },
+          {
+            "trial": 10,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -11
+          },
+          {
+            "trial": 11,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -16
+          },
+          {
+            "trial": 12,
+            "stage_result": "win",
+            "net_damage": 0.0,
+            "final_health_margin": 14
+          },
+          {
+            "trial": 13,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -4
+          },
+          {
+            "trial": 14,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -18
+          },
+          {
+            "trial": 15,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -33
+          },
+          {
+            "trial": 16,
+            "stage_result": "win",
+            "net_damage": 0.0,
+            "final_health_margin": 46
+          },
+          {
+            "trial": 17,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -26
+          },
+          {
+            "trial": 18,
+            "stage_result": "win",
+            "net_damage": 0.0,
+            "final_health_margin": 4
+          },
+          {
+            "trial": 19,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -52
+          },
+          {
+            "trial": 20,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -17
+          },
+          {
+            "trial": 21,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -9
+          },
+          {
+            "trial": 22,
+            "stage_result": "win",
+            "net_damage": 0.0,
+            "final_health_margin": 71
+          },
+          {
+            "trial": 23,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -52
+          },
+          {
+            "trial": 24,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -26
+          },
+          {
+            "trial": 25,
+            "stage_result": "win",
+            "net_damage": 0.0,
+            "final_health_margin": 14
+          },
+          {
+            "trial": 26,
+            "stage_result": "win",
+            "net_damage": 0.0,
+            "final_health_margin": 12
+          },
+          {
+            "trial": 27,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -61
+          },
+          {
+            "trial": 28,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -4
+          },
+          {
+            "trial": 29,
+            "stage_result": "win",
+            "net_damage": 0.0,
+            "final_health_margin": 14
+          },
+          {
+            "trial": 30,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -17
+          },
+          {
+            "trial": 31,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -46
+          },
+          {
+            "trial": 32,
+            "stage_result": "win",
+            "net_damage": 0.0,
+            "final_health_margin": 71
+          },
+          {
+            "trial": 33,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -20
+          },
+          {
+            "trial": 34,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -17
+          },
+          {
+            "trial": 35,
+            "stage_result": "win",
+            "net_damage": 0.0,
+            "final_health_margin": 2
+          },
+          {
+            "trial": 36,
+            "stage_result": "win",
+            "net_damage": 0.0,
+            "final_health_margin": 71
+          },
+          {
+            "trial": 37,
+            "stage_result": "win",
+            "net_damage": 0.0,
+            "final_health_margin": 44
+          },
+          {
+            "trial": 38,
+            "stage_result": "win",
+            "net_damage": 0.0,
+            "final_health_margin": 26
+          },
+          {
+            "trial": 39,
+            "stage_result": "win",
+            "net_damage": 0.0,
+            "final_health_margin": 14
+          },
+          {
+            "trial": 40,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -20
+          },
+          {
+            "trial": 41,
+            "stage_result": "win",
+            "net_damage": 0.0,
+            "final_health_margin": 84
+          },
+          {
+            "trial": 42,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -17
+          },
+          {
+            "trial": 43,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -37
+          },
+          {
+            "trial": 44,
+            "stage_result": "win",
+            "net_damage": 0.0,
+            "final_health_margin": 44
+          },
+          {
+            "trial": 45,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -30
+          },
+          {
+            "trial": 46,
+            "stage_result": "win",
+            "net_damage": 0.0,
+            "final_health_margin": 14
+          },
+          {
+            "trial": 47,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -44
+          },
+          {
+            "trial": 48,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -12
+          },
+          {
+            "trial": 49,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -51
+          }
+        ],
+        "mean_net_damage": 0.0
+      }
+    }
+  },
+  "trials": [
+    {
+      "trial": 0,
+      "seed": 1000,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        0,
+        -20
+      ],
+      "mean_round_margin": -10.0,
+      "final_own_health": 0,
+      "final_opp_health": 20,
+      "final_health_margin": -20,
+      "steps": 42,
+      "decisions": 8,
+      "elapsed_s": 0.001,
+      "intent_counts": {
+        "hadouken": 3,
+        "shoryu": 4,
+        "tick_throw": 1
+      },
+      "special_macro_counts": {
+        "hadouken": 3,
+        "shoryu": 4
+      },
+      "special_attempts": 7,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.003,
+        0.002,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001
+      ],
+      "mean_decision_latency_ms": 0.0012486248124332633,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_000/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 1,
+      "seed": 1001,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -17,
+        -16
+      ],
+      "mean_round_margin": -16.5,
+      "final_own_health": 0,
+      "final_opp_health": 16,
+      "final_health_margin": -16,
+      "steps": 62,
+      "decisions": 12,
+      "elapsed_s": 0.001,
+      "intent_counts": {
+        "walk_in": 2,
+        "tick_throw": 6,
+        "hadouken": 1,
+        "retreat": 1,
+        "shoryu": 2
+      },
+      "special_macro_counts": {
+        "hadouken": 1,
+        "shoryu": 2
+      },
+      "special_attempts": 3,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001
+      ],
+      "mean_decision_latency_ms": 0.000636916714332377,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_001/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 2,
+      "seed": 1002,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "win",
+      "own_wins": 2,
+      "opp_wins": 0,
+      "round_winners": [
+        "own",
+        "own"
+      ],
+      "round_margins": [
+        46,
+        46
+      ],
+      "mean_round_margin": 46.0,
+      "final_own_health": 46,
+      "final_opp_health": 0,
+      "final_health_margin": 46,
+      "steps": 138,
+      "decisions": 24,
+      "elapsed_s": 0.001,
+      "intent_counts": {
+        "walk_in": 4,
+        "tick_throw": 10,
+        "st_mp": 4,
+        "hadouken": 4,
+        "shoryu": 2
+      },
+      "special_macro_counts": {
+        "hadouken": 4,
+        "shoryu": 2
+      },
+      "special_attempts": 6,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.001,
+        0.001,
+        0.0
+      ],
+      "mean_decision_latency_ms": 0.0005570414032263216,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_002/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 3,
+      "seed": 1003,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 1,
+      "opp_wins": 2,
+      "round_winners": [
+        "own",
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        0,
+        -20,
+        -44
+      ],
+      "mean_round_margin": -21.333333333333332,
+      "final_own_health": 0,
+      "final_opp_health": 44,
+      "final_health_margin": -44,
+      "steps": 61,
+      "decisions": 11,
+      "elapsed_s": 0.001,
+      "intent_counts": {
+        "hadouken": 5,
+        "shoryu": 5,
+        "tick_throw": 1
+      },
+      "special_macro_counts": {
+        "hadouken": 5,
+        "shoryu": 5
+      },
+      "special_attempts": 10,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001
+      ],
+      "mean_decision_latency_ms": 0.000630272221645679,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_003/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 4,
+      "seed": 1004,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -26,
+        -26
+      ],
+      "mean_round_margin": -26.0,
+      "final_own_health": 0,
+      "final_opp_health": 26,
+      "final_health_margin": -26,
+      "steps": 122,
+      "decisions": 22,
+      "elapsed_s": 0.001,
+      "intent_counts": {
+        "hadouken": 4,
+        "st_mp": 8,
+        "retreat": 10
+      },
+      "special_macro_counts": {
+        "hadouken": 4
+      },
+      "special_attempts": 4,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.001,
+        0.0,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.001,
+        0.001
+      ],
+      "mean_decision_latency_ms": 0.0005748639854242687,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_004/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 5,
+      "seed": 1005,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -12,
+        -12
+      ],
+      "mean_round_margin": -12.0,
+      "final_own_health": 0,
+      "final_opp_health": 12,
+      "final_health_margin": -12,
+      "steps": 54,
+      "decisions": 10,
+      "elapsed_s": 0.001,
+      "intent_counts": {
+        "hadouken": 6,
+        "shoryu": 2,
+        "tick_throw": 2
+      },
+      "special_macro_counts": {
+        "hadouken": 6,
+        "shoryu": 2
+      },
+      "special_attempts": 8,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001
+      ],
+      "mean_decision_latency_ms": 0.0006685997504973784,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_005/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 6,
+      "seed": 1006,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -38,
+        -14
+      ],
+      "mean_round_margin": -26.0,
+      "final_own_health": 0,
+      "final_opp_health": 14,
+      "final_health_margin": -14,
+      "steps": 98,
+      "decisions": 17,
+      "elapsed_s": 0.001,
+      "intent_counts": {
+        "walk_in": 2,
+        "st_mp": 8,
+        "retreat": 6,
+        "shoryu": 1
+      },
+      "special_macro_counts": {
+        "shoryu": 1
+      },
+      "special_attempts": 1,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001
+      ],
+      "mean_decision_latency_ms": 0.0005777645342545036,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_006/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 7,
+      "seed": 1007,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 1,
+      "opp_wins": 2,
+      "round_winners": [
+        "own",
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        44,
+        -28,
+        -30
+      ],
+      "mean_round_margin": -4.666666666666667,
+      "final_own_health": 0,
+      "final_opp_health": 30,
+      "final_health_margin": -30,
+      "steps": 94,
+      "decisions": 17,
+      "elapsed_s": 0.001,
+      "intent_counts": {
+        "walk_in": 3,
+        "tick_throw": 4,
+        "st_mp": 8,
+        "shoryu": 2
+      },
+      "special_macro_counts": {
+        "shoryu": 2
+      },
+      "special_attempts": 2,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.0,
+        0.001,
+        0.0,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.0,
+        0.001
+      ],
+      "mean_decision_latency_ms": 0.0005781172042000381,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_007/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 8,
+      "seed": 1008,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -16,
+        -17
+      ],
+      "mean_round_margin": -16.5,
+      "final_own_health": 0,
+      "final_opp_health": 17,
+      "final_health_margin": -17,
+      "steps": 80,
+      "decisions": 15,
+      "elapsed_s": 0.001,
+      "intent_counts": {
+        "walk_in": 2,
+        "shoryu": 2,
+        "tick_throw": 6,
+        "hadouken": 1,
+        "retreat": 4
+      },
+      "special_macro_counts": {
+        "shoryu": 2,
+        "hadouken": 1
+      },
+      "special_attempts": 3,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.0
+      ],
+      "mean_decision_latency_ms": 0.0005513997166417539,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_008/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 9,
+      "seed": 1009,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 1,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "own",
+        "opp"
+      ],
+      "round_margins": [
+        -40,
+        70,
+        -50
+      ],
+      "mean_round_margin": -6.666666666666667,
+      "final_own_health": 0,
+      "final_opp_health": 50,
+      "final_health_margin": -50,
+      "steps": 149,
+      "decisions": 26,
+      "elapsed_s": 0.002,
+      "intent_counts": {
+        "walk_in": 4,
+        "st_mp": 11,
+        "retreat": 4,
+        "tick_throw": 5,
+        "hadouken": 2
+      },
+      "special_macro_counts": {
+        "hadouken": 2
+      },
+      "special_attempts": 2,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.001,
+        0.001,
+        0.0,
+        0.0,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.001
+      ],
+      "mean_decision_latency_ms": 0.0005468460026000125,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_009/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 10,
+      "seed": 1010,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -16,
+        -11
+      ],
+      "mean_round_margin": -13.5,
+      "final_own_health": 0,
+      "final_opp_health": 11,
+      "final_health_margin": -11,
+      "steps": 96,
+      "decisions": 16,
+      "elapsed_s": 0.002,
+      "intent_counts": {
+        "walk_in": 2,
+        "shoryu": 3,
+        "tick_throw": 4,
+        "hadouken": 1,
+        "retreat": 6
+      },
+      "special_macro_counts": {
+        "shoryu": 3,
+        "hadouken": 1
+      },
+      "special_attempts": 4,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.001,
+        0.001,
+        0.001
+      ],
+      "mean_decision_latency_ms": 0.0006693744580843486,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_010/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 11,
+      "seed": 1011,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -31,
+        -16
+      ],
+      "mean_round_margin": -23.5,
+      "final_own_health": 0,
+      "final_opp_health": 16,
+      "final_health_margin": -16,
+      "steps": 81,
+      "decisions": 15,
+      "elapsed_s": 0.001,
+      "intent_counts": {
+        "walk_in": 2,
+        "hadouken": 1,
+        "st_mp": 4,
+        "retreat": 5,
+        "shoryu": 2,
+        "tick_throw": 1
+      },
+      "special_macro_counts": {
+        "hadouken": 1,
+        "shoryu": 2
+      },
+      "special_attempts": 3,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.0,
+        0.001,
+        0.0,
+        0.0,
+        0.001,
+        0.001,
+        0.0
+      ],
+      "mean_decision_latency_ms": 0.0005782659476002058,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_011/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 12,
+      "seed": 1012,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "win",
+      "own_wins": 2,
+      "opp_wins": 0,
+      "round_winners": [
+        "own",
+        "own"
+      ],
+      "round_margins": [
+        71,
+        14
+      ],
+      "mean_round_margin": 42.5,
+      "final_own_health": 14,
+      "final_opp_health": 0,
+      "final_health_margin": 14,
+      "steps": 55,
+      "decisions": 10,
+      "elapsed_s": 0.001,
+      "intent_counts": {
+        "hadouken": 6,
+        "shoryu": 3,
+        "tick_throw": 1
+      },
+      "special_macro_counts": {
+        "hadouken": 6,
+        "shoryu": 3
+      },
+      "special_attempts": 9,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.0,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.001,
+        0.001
+      ],
+      "mean_decision_latency_ms": 0.0005702000635210425,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_012/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 13,
+      "seed": 1013,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -52,
+        -4
+      ],
+      "mean_round_margin": -28.0,
+      "final_own_health": 0,
+      "final_opp_health": 4,
+      "final_health_margin": -4,
+      "steps": 70,
+      "decisions": 12,
+      "elapsed_s": 0.001,
+      "intent_counts": {
+        "hadouken": 5,
+        "retreat": 5,
+        "shoryu": 2
+      },
+      "special_macro_counts": {
+        "hadouken": 5,
+        "shoryu": 2
+      },
+      "special_attempts": 7,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.0,
+        0.001,
+        0.001
+      ],
+      "mean_decision_latency_ms": 0.0005652512603167755,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_013/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 14,
+      "seed": 1014,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -50,
+        -18
+      ],
+      "mean_round_margin": -34.0,
+      "final_own_health": 0,
+      "final_opp_health": 18,
+      "final_health_margin": -18,
+      "steps": 55,
+      "decisions": 10,
+      "elapsed_s": 0.001,
+      "intent_counts": {
+        "hadouken": 3,
+        "shoryu": 3,
+        "tick_throw": 4
+      },
+      "special_macro_counts": {
+        "hadouken": 3,
+        "shoryu": 3
+      },
+      "special_attempts": 6,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.0
+      ],
+      "mean_decision_latency_ms": 0.0005678000889020041,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_014/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 15,
+      "seed": 1015,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -69,
+        -33
+      ],
+      "mean_round_margin": -51.0,
+      "final_own_health": 0,
+      "final_opp_health": 33,
+      "final_health_margin": -33,
+      "steps": 56,
+      "decisions": 10,
+      "elapsed_s": 0.001,
+      "intent_counts": {
+        "hadouken": 7,
+        "tick_throw": 2,
+        "shoryu": 1
+      },
+      "special_macro_counts": {
+        "hadouken": 7,
+        "shoryu": 1
+      },
+      "special_attempts": 8,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_decision_latency_ms": 0.0005397992936195806,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_015/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 16,
+      "seed": 1016,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "win",
+      "own_wins": 2,
+      "opp_wins": 0,
+      "round_winners": [
+        "own",
+        "own"
+      ],
+      "round_margins": [
+        46,
+        46
+      ],
+      "mean_round_margin": 46.0,
+      "final_own_health": 46,
+      "final_opp_health": 0,
+      "final_health_margin": 46,
+      "steps": 138,
+      "decisions": 24,
+      "elapsed_s": 0.001,
+      "intent_counts": {
+        "walk_in": 4,
+        "tick_throw": 10,
+        "st_mp": 4,
+        "hadouken": 4,
+        "shoryu": 2
+      },
+      "special_macro_counts": {
+        "hadouken": 4,
+        "shoryu": 2
+      },
+      "special_attempts": 6,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0
+      ],
+      "mean_decision_latency_ms": 0.0005634168095032995,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_016/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 17,
+      "seed": 1017,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -26,
+        -26
+      ],
+      "mean_round_margin": -26.0,
+      "final_own_health": 0,
+      "final_opp_health": 26,
+      "final_health_margin": -26,
+      "steps": 122,
+      "decisions": 22,
+      "elapsed_s": 0.001,
+      "intent_counts": {
+        "hadouken": 4,
+        "st_mp": 8,
+        "retreat": 10
+      },
+      "special_macro_counts": {
+        "hadouken": 4
+      },
+      "special_attempts": 4,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.0,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.001,
+        0.001,
+        0.0,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.001,
+        0.0
+      ],
+      "mean_decision_latency_ms": 0.0005350458112926307,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_017/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 18,
+      "seed": 1018,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "win",
+      "own_wins": 2,
+      "opp_wins": 0,
+      "round_winners": [
+        "own",
+        "own"
+      ],
+      "round_margins": [
+        50,
+        4
+      ],
+      "mean_round_margin": 27.0,
+      "final_own_health": 4,
+      "final_opp_health": 0,
+      "final_health_margin": 4,
+      "steps": 75,
+      "decisions": 13,
+      "elapsed_s": 0.001,
+      "intent_counts": {
+        "walk_in": 2,
+        "st_mp": 1,
+        "tick_throw": 3,
+        "hadouken": 5,
+        "shoryu": 2
+      },
+      "special_macro_counts": {
+        "hadouken": 5,
+        "shoryu": 2
+      },
+      "special_attempts": 7,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.0,
+        0.001,
+        0.001,
+        0.0,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.001
+      ],
+      "mean_decision_latency_ms": 0.0005615379800124523,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_018/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 19,
+      "seed": 1019,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -52,
+        -52
+      ],
+      "mean_round_margin": -52.0,
+      "final_own_health": 0,
+      "final_opp_health": 52,
+      "final_health_margin": -52,
+      "steps": 60,
+      "decisions": 10,
+      "elapsed_s": 0.001,
+      "intent_counts": {
+        "hadouken": 8,
+        "retreat": 2
+      },
+      "special_macro_counts": {
+        "hadouken": 8
+      },
+      "special_attempts": 8,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_decision_latency_ms": 0.000614600139670074,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_019/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 20,
+      "seed": 1020,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -17,
+        -17
+      ],
+      "mean_round_margin": -17.0,
+      "final_own_health": 0,
+      "final_opp_health": 17,
+      "final_health_margin": -17,
+      "steps": 122,
+      "decisions": 22,
+      "elapsed_s": 0.001,
+      "intent_counts": {
+        "walk_in": 2,
+        "tick_throw": 10,
+        "hadouken": 2,
+        "retreat": 8
+      },
+      "special_macro_counts": {
+        "hadouken": 2
+      },
+      "special_attempts": 2,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.0,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.0,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.0,
+        0.001,
+        0.001,
+        0.0,
+        0.0,
+        0.001,
+        0.0
+      ],
+      "mean_decision_latency_ms": 0.0005337268786123869,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_020/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 21,
+      "seed": 1021,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -9,
+        -9
+      ],
+      "mean_round_margin": -9.0,
+      "final_own_health": 20,
+      "final_opp_health": 29,
+      "final_health_margin": -9,
+      "steps": 720,
+      "decisions": 120,
+      "elapsed_s": 0.007,
+      "intent_counts": {
+        "hadouken": 6,
+        "shoryu": 2,
+        "tick_throw": 4,
+        "retreat": 56,
+        "st_mp": 52
+      },
+      "special_macro_counts": {
+        "hadouken": 6,
+        "shoryu": 2
+      },
+      "special_attempts": 8,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.001,
+        0.0,
+        0.0,
+        0.001,
+        0.001,
+        0.0,
+        0.001,
+        0.001,
+        0.0,
+        0.0,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_decision_latency_ms": 0.00046995834660871577,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_021/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 22,
+      "seed": 1022,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "win",
+      "own_wins": 2,
+      "opp_wins": 0,
+      "round_winners": [
+        "own",
+        "own"
+      ],
+      "round_margins": [
+        14,
+        71
+      ],
+      "mean_round_margin": 42.5,
+      "final_own_health": 71,
+      "final_opp_health": 0,
+      "final_health_margin": 71,
+      "steps": 55,
+      "decisions": 10,
+      "elapsed_s": 0.001,
+      "intent_counts": {
+        "hadouken": 6,
+        "shoryu": 3,
+        "tick_throw": 1
+      },
+      "special_macro_counts": {
+        "hadouken": 6,
+        "shoryu": 3
+      },
+      "special_attempts": 9,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.001,
+        0.001,
+        0.001
+      ],
+      "mean_decision_latency_ms": 0.0006037997081875801,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_022/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 23,
+      "seed": 1023,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -52,
+        -52
+      ],
+      "mean_round_margin": -52.0,
+      "final_own_health": 0,
+      "final_opp_health": 52,
+      "final_health_margin": -52,
+      "steps": 60,
+      "decisions": 10,
+      "elapsed_s": 0.001,
+      "intent_counts": {
+        "hadouken": 8,
+        "retreat": 2
+      },
+      "special_macro_counts": {
+        "hadouken": 8
+      },
+      "special_attempts": 8,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.0
+      ],
+      "mean_decision_latency_ms": 0.0005871006578672677,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_023/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 24,
+      "seed": 1024,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -26,
+        -26
+      ],
+      "mean_round_margin": -26.0,
+      "final_own_health": 0,
+      "final_opp_health": 26,
+      "final_health_margin": -26,
+      "steps": 122,
+      "decisions": 22,
+      "elapsed_s": 0.001,
+      "intent_counts": {
+        "hadouken": 4,
+        "st_mp": 8,
+        "retreat": 10
+      },
+      "special_macro_counts": {
+        "hadouken": 4
+      },
+      "special_attempts": 4,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.001,
+        0.0,
+        0.0,
+        0.001,
+        0.0,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.001,
+        0.001
+      ],
+      "mean_decision_latency_ms": 0.0005412269026485526,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_024/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 25,
+      "seed": 1025,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "win",
+      "own_wins": 2,
+      "opp_wins": 0,
+      "round_winners": [
+        "own",
+        "own"
+      ],
+      "round_margins": [
+        54,
+        14
+      ],
+      "mean_round_margin": 34.0,
+      "final_own_health": 14,
+      "final_opp_health": 0,
+      "final_health_margin": 14,
+      "steps": 55,
+      "decisions": 10,
+      "elapsed_s": 0.001,
+      "intent_counts": {
+        "hadouken": 6,
+        "shoryu": 3,
+        "tick_throw": 1
+      },
+      "special_macro_counts": {
+        "hadouken": 6,
+        "shoryu": 3
+      },
+      "special_attempts": 9,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0
+      ],
+      "mean_decision_latency_ms": 0.0005701003829017282,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_025/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 26,
+      "seed": 1026,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "win",
+      "own_wins": 2,
+      "opp_wins": 1,
+      "round_winners": [
+        "opp",
+        "own",
+        "own"
+      ],
+      "round_margins": [
+        0,
+        6,
+        12
+      ],
+      "mean_round_margin": 6.0,
+      "final_own_health": 12,
+      "final_opp_health": 0,
+      "final_health_margin": 12,
+      "steps": 97,
+      "decisions": 17,
+      "elapsed_s": 0.001,
+      "intent_counts": {
+        "walk_in": 3,
+        "hadouken": 4,
+        "shoryu": 4,
+        "tick_throw": 4,
+        "st_mp": 1,
+        "retreat": 1
+      },
+      "special_macro_counts": {
+        "hadouken": 4,
+        "shoryu": 4
+      },
+      "special_attempts": 8,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.001,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.001,
+        0.0,
+        0.001
+      ],
+      "mean_decision_latency_ms": 0.0005530590201755438,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_026/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 27,
+      "seed": 1027,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -54,
+        -61
+      ],
+      "mean_round_margin": -57.5,
+      "final_own_health": 0,
+      "final_opp_health": 61,
+      "final_health_margin": -61,
+      "steps": 66,
+      "decisions": 12,
+      "elapsed_s": 0.001,
+      "intent_counts": {
+        "walk_in": 2,
+        "hadouken": 5,
+        "shoryu": 1,
+        "tick_throw": 2,
+        "retreat": 1,
+        "st_mp": 1
+      },
+      "special_macro_counts": {
+        "hadouken": 5,
+        "shoryu": 1
+      },
+      "special_attempts": 6,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.0,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.001
+      ],
+      "mean_decision_latency_ms": 0.0005272501463574978,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_027/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 28,
+      "seed": 1028,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -49,
+        -4
+      ],
+      "mean_round_margin": -26.5,
+      "final_own_health": 0,
+      "final_opp_health": 4,
+      "final_health_margin": -4,
+      "steps": 62,
+      "decisions": 11,
+      "elapsed_s": 0.001,
+      "intent_counts": {
+        "walk_in": 2,
+        "hadouken": 1,
+        "shoryu": 2,
+        "tick_throw": 2,
+        "st_mp": 4
+      },
+      "special_macro_counts": {
+        "hadouken": 1,
+        "shoryu": 2
+      },
+      "special_attempts": 3,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.001,
+        0.001
+      ],
+      "mean_decision_latency_ms": 0.0005606363463977522,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_028/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 29,
+      "seed": 1029,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "win",
+      "own_wins": 2,
+      "opp_wins": 0,
+      "round_winners": [
+        "own",
+        "own"
+      ],
+      "round_margins": [
+        16,
+        14
+      ],
+      "mean_round_margin": 15.0,
+      "final_own_health": 14,
+      "final_opp_health": 0,
+      "final_health_margin": 14,
+      "steps": 89,
+      "decisions": 16,
+      "elapsed_s": 0.001,
+      "intent_counts": {
+        "walk_in": 2,
+        "tick_throw": 8,
+        "st_mp": 3,
+        "hadouken": 2,
+        "retreat": 1
+      },
+      "special_macro_counts": {
+        "hadouken": 2
+      },
+      "special_attempts": 2,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.003,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.001,
+        0.001,
+        0.001
+      ],
+      "mean_decision_latency_ms": 0.0007334374458878301,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_029/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 30,
+      "seed": 1030,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -16,
+        -17
+      ],
+      "mean_round_margin": -16.5,
+      "final_own_health": 0,
+      "final_opp_health": 17,
+      "final_health_margin": -17,
+      "steps": 80,
+      "decisions": 15,
+      "elapsed_s": 0.001,
+      "intent_counts": {
+        "walk_in": 2,
+        "shoryu": 2,
+        "tick_throw": 6,
+        "hadouken": 1,
+        "retreat": 4
+      },
+      "special_macro_counts": {
+        "shoryu": 2,
+        "hadouken": 1
+      },
+      "special_attempts": 3,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.0,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_decision_latency_ms": 0.0006305332741855333,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_030/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 31,
+      "seed": 1031,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -38,
+        -46
+      ],
+      "mean_round_margin": -42.0,
+      "final_own_health": 0,
+      "final_opp_health": 46,
+      "final_health_margin": -46,
+      "steps": 97,
+      "decisions": 17,
+      "elapsed_s": 0.001,
+      "intent_counts": {
+        "walk_in": 2,
+        "st_mp": 5,
+        "retreat": 5,
+        "hadouken": 2,
+        "shoryu": 1,
+        "tick_throw": 2
+      },
+      "special_macro_counts": {
+        "hadouken": 2,
+        "shoryu": 1
+      },
+      "special_attempts": 3,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+        0.001,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001
+      ],
+      "mean_decision_latency_ms": 0.0005362352941815249,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_031/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 32,
+      "seed": 1032,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "win",
+      "own_wins": 2,
+      "opp_wins": 0,
+      "round_winners": [
+        "own",
+        "own"
+      ],
+      "round_margins": [
+        14,
+        71
+      ],
+      "mean_round_margin": 42.5,
+      "final_own_health": 71,
+      "final_opp_health": 0,
+      "final_health_margin": 71,
+      "steps": 55,
+      "decisions": 10,
+      "elapsed_s": 0.001,
+      "intent_counts": {
+        "hadouken": 6,
+        "shoryu": 3,
+        "tick_throw": 1
+      },
+      "special_macro_counts": {
+        "hadouken": 6,
+        "shoryu": 3
+      },
+      "special_attempts": 9,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.001,
+        0.0,
+        0.001,
+        0.001,
+        0.001
+      ],
+      "mean_decision_latency_ms": 0.0006663009116891772,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_032/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 33,
+      "seed": 1033,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 1,
+      "opp_wins": 2,
+      "round_winners": [
+        "own",
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        0,
+        -20,
+        -20
+      ],
+      "mean_round_margin": -13.333333333333334,
+      "final_own_health": 0,
+      "final_opp_health": 20,
+      "final_health_margin": -20,
+      "steps": 77,
+      "decisions": 14,
+      "elapsed_s": 0.001,
+      "intent_counts": {
+        "hadouken": 8,
+        "shoryu": 4,
+        "tick_throw": 2
+      },
+      "special_macro_counts": {
+        "hadouken": 8,
+        "shoryu": 4
+      },
+      "special_attempts": 12,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.001,
+        0.001,
+        0.001
+      ],
+      "mean_decision_latency_ms": 0.0005906424900916006,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_033/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 34,
+      "seed": 1034,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -17,
+        -17
+      ],
+      "mean_round_margin": -17.0,
+      "final_own_health": 0,
+      "final_opp_health": 17,
+      "final_health_margin": -17,
+      "steps": 122,
+      "decisions": 22,
+      "elapsed_s": 0.001,
+      "intent_counts": {
+        "walk_in": 2,
+        "tick_throw": 10,
+        "hadouken": 2,
+        "retreat": 8
+      },
+      "special_macro_counts": {
+        "hadouken": 2
+      },
+      "special_attempts": 2,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.001,
+        0.0,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0
+      ],
+      "mean_decision_latency_ms": 0.0005309997174084525,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_034/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 35,
+      "seed": 1035,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "win",
+      "own_wins": 2,
+      "opp_wins": 1,
+      "round_winners": [
+        "opp",
+        "own",
+        "own"
+      ],
+      "round_margins": [
+        -14,
+        2,
+        2
+      ],
+      "mean_round_margin": -3.3333333333333335,
+      "final_own_health": 31,
+      "final_opp_health": 29,
+      "final_health_margin": 2,
+      "steps": 775,
+      "decisions": 130,
+      "elapsed_s": 0.014,
+      "intent_counts": {
+        "hadouken": 7,
+        "shoryu": 4,
+        "tick_throw": 7,
+        "retreat": 60,
+        "st_mp": 52
+      },
+      "special_macro_counts": {
+        "hadouken": 7,
+        "shoryu": 4
+      },
+      "special_attempts": 11,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.0,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.0,
+        0.001,
+        0.001,
+        0.0,
+        0.001,
+        0.001,
+        0.002,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.002,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.0,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_decision_latency_ms": 0.0005546154940160564,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_035/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 36,
+      "seed": 1036,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "win",
+      "own_wins": 2,
+      "opp_wins": 0,
+      "round_winners": [
+        "own",
+        "own"
+      ],
+      "round_margins": [
+        14,
+        71
+      ],
+      "mean_round_margin": 42.5,
+      "final_own_health": 71,
+      "final_opp_health": 0,
+      "final_health_margin": 71,
+      "steps": 55,
+      "decisions": 10,
+      "elapsed_s": 0.001,
+      "intent_counts": {
+        "hadouken": 6,
+        "shoryu": 3,
+        "tick_throw": 1
+      },
+      "special_macro_counts": {
+        "hadouken": 6,
+        "shoryu": 3
+      },
+      "special_attempts": 9,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001
+      ],
+      "mean_decision_latency_ms": 0.0006707003194605932,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_036/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 37,
+      "seed": 1037,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "win",
+      "own_wins": 2,
+      "opp_wins": 1,
+      "round_winners": [
+        "opp",
+        "own",
+        "own"
+      ],
+      "round_margins": [
+        -30,
+        12,
+        44
+      ],
+      "mean_round_margin": 8.666666666666666,
+      "final_own_health": 44,
+      "final_opp_health": 0,
+      "final_health_margin": 44,
+      "steps": 115,
+      "decisions": 21,
+      "elapsed_s": 0.001,
+      "intent_counts": {
+        "walk_in": 3,
+        "st_mp": 7,
+        "tick_throw": 8,
+        "hadouken": 1,
+        "retreat": 1,
+        "shoryu": 1
+      },
+      "special_macro_counts": {
+        "hadouken": 1,
+        "shoryu": 1
+      },
+      "special_attempts": 2,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.001,
+        0.0,
+        0.0,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.001,
+        0.001,
+        0.0,
+        0.001
+      ],
+      "mean_decision_latency_ms": 0.0005556184554561263,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_037/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 38,
+      "seed": 1038,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "win",
+      "own_wins": 2,
+      "opp_wins": 0,
+      "round_winners": [
+        "own",
+        "own"
+      ],
+      "round_margins": [
+        46,
+        26
+      ],
+      "mean_round_margin": 36.0,
+      "final_own_health": 26,
+      "final_opp_health": 0,
+      "final_health_margin": 26,
+      "steps": 38,
+      "decisions": 7,
+      "elapsed_s": 0.004,
+      "intent_counts": {
+        "hadouken": 3,
+        "shoryu": 4
+      },
+      "special_macro_counts": {
+        "hadouken": 3,
+        "shoryu": 4
+      },
+      "special_attempts": 7,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.006
+      ],
+      "mean_decision_latency_ms": 0.0012975719333293714,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_038/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 39,
+      "seed": 1039,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "win",
+      "own_wins": 2,
+      "opp_wins": 0,
+      "round_winners": [
+        "own",
+        "own"
+      ],
+      "round_margins": [
+        10,
+        14
+      ],
+      "mean_round_margin": 12.0,
+      "final_own_health": 14,
+      "final_opp_health": 0,
+      "final_health_margin": 14,
+      "steps": 40,
+      "decisions": 7,
+      "elapsed_s": 0.001,
+      "intent_counts": {
+        "hadouken": 3,
+        "shoryu": 4
+      },
+      "special_macro_counts": {
+        "hadouken": 3,
+        "shoryu": 4
+      },
+      "special_attempts": 7,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0
+      ],
+      "mean_decision_latency_ms": 0.0007105710600236696,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_039/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 40,
+      "seed": 1040,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 1,
+      "opp_wins": 2,
+      "round_winners": [
+        "own",
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        0,
+        -20,
+        -20
+      ],
+      "mean_round_margin": -13.333333333333334,
+      "final_own_health": 0,
+      "final_opp_health": 20,
+      "final_health_margin": -20,
+      "steps": 77,
+      "decisions": 14,
+      "elapsed_s": 0.001,
+      "intent_counts": {
+        "hadouken": 8,
+        "shoryu": 4,
+        "tick_throw": 2
+      },
+      "special_macro_counts": {
+        "hadouken": 8,
+        "shoryu": 4
+      },
+      "special_attempts": 12,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.0,
+        0.001,
+        0.001
+      ],
+      "mean_decision_latency_ms": 0.0005992143477279959,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_040/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 41,
+      "seed": 1041,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "win",
+      "own_wins": 2,
+      "opp_wins": 0,
+      "round_winners": [
+        "own",
+        "own"
+      ],
+      "round_margins": [
+        28,
+        84
+      ],
+      "mean_round_margin": 56.0,
+      "final_own_health": 84,
+      "final_opp_health": 0,
+      "final_health_margin": 84,
+      "steps": 80,
+      "decisions": 14,
+      "elapsed_s": 0.001,
+      "intent_counts": {
+        "walk_in": 2,
+        "tick_throw": 8,
+        "hadouken": 4
+      },
+      "special_macro_counts": {
+        "hadouken": 4
+      },
+      "special_attempts": 4,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.001,
+        0.0,
+        0.0,
+        0.001
+      ],
+      "mean_decision_latency_ms": 0.0006153576188288363,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_041/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 42,
+      "seed": 1042,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -16,
+        -17
+      ],
+      "mean_round_margin": -16.5,
+      "final_own_health": 0,
+      "final_opp_health": 17,
+      "final_health_margin": -17,
+      "steps": 62,
+      "decisions": 12,
+      "elapsed_s": 0.001,
+      "intent_counts": {
+        "walk_in": 2,
+        "shoryu": 2,
+        "tick_throw": 6,
+        "hadouken": 1,
+        "retreat": 1
+      },
+      "special_macro_counts": {
+        "shoryu": 2,
+        "hadouken": 1
+      },
+      "special_attempts": 3,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.001,
+        0.001,
+        0.001,
+        0.001
+      ],
+      "mean_decision_latency_ms": 0.000621666610337949,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_042/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 43,
+      "seed": 1043,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -49,
+        -37
+      ],
+      "mean_round_margin": -43.0,
+      "final_own_health": 0,
+      "final_opp_health": 37,
+      "final_health_margin": -37,
+      "steps": 99,
+      "decisions": 18,
+      "elapsed_s": 0.001,
+      "intent_counts": {
+        "hadouken": 6,
+        "tick_throw": 5,
+        "shoryu": 1,
+        "st_mp": 1,
+        "retreat": 5
+      },
+      "special_macro_counts": {
+        "hadouken": 6,
+        "shoryu": 1
+      },
+      "special_attempts": 7,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.0,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.001,
+        0.0,
+        0.001,
+        0.001,
+        0.0,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_decision_latency_ms": 0.0005100001645688382,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_043/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 44,
+      "seed": 1044,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "win",
+      "own_wins": 2,
+      "opp_wins": 1,
+      "round_winners": [
+        "own",
+        "opp",
+        "own"
+      ],
+      "round_margins": [
+        84,
+        -16,
+        44
+      ],
+      "mean_round_margin": 37.333333333333336,
+      "final_own_health": 44,
+      "final_opp_health": 0,
+      "final_health_margin": 44,
+      "steps": 103,
+      "decisions": 18,
+      "elapsed_s": 0.001,
+      "intent_counts": {
+        "walk_in": 3,
+        "tick_throw": 8,
+        "hadouken": 4,
+        "shoryu": 3
+      },
+      "special_macro_counts": {
+        "hadouken": 4,
+        "shoryu": 3
+      },
+      "special_attempts": 7,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.001,
+        0.0,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+        0.001,
+        0.001
+      ],
+      "mean_decision_latency_ms": 0.0005346666714305886,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_044/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 45,
+      "seed": 1045,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -30,
+        -30
+      ],
+      "mean_round_margin": -30.0,
+      "final_own_health": 0,
+      "final_opp_health": 30,
+      "final_health_margin": -30,
+      "steps": 114,
+      "decisions": 20,
+      "elapsed_s": 0.001,
+      "intent_counts": {
+        "walk_in": 2,
+        "st_mp": 10,
+        "retreat": 8
+      },
+      "special_macro_counts": {},
+      "special_attempts": 0,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+        0.001,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.0
+      ],
+      "mean_decision_latency_ms": 0.0005266498192213476,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_045/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 46,
+      "seed": 1046,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "win",
+      "own_wins": 2,
+      "opp_wins": 1,
+      "round_winners": [
+        "opp",
+        "own",
+        "own"
+      ],
+      "round_margins": [
+        -30,
+        16,
+        14
+      ],
+      "mean_round_margin": 0.0,
+      "final_own_health": 14,
+      "final_opp_health": 0,
+      "final_health_margin": 14,
+      "steps": 121,
+      "decisions": 22,
+      "elapsed_s": 0.001,
+      "intent_counts": {
+        "walk_in": 3,
+        "st_mp": 8,
+        "tick_throw": 8,
+        "hadouken": 2,
+        "retreat": 1
+      },
+      "special_macro_counts": {
+        "hadouken": 2
+      },
+      "special_attempts": 2,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.001,
+        0.0
+      ],
+      "mean_decision_latency_ms": 0.0005335911158578132,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_046/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 47,
+      "seed": 1047,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 1,
+      "opp_wins": 2,
+      "round_winners": [
+        "own",
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        0,
+        -20,
+        -44
+      ],
+      "mean_round_margin": -21.333333333333332,
+      "final_own_health": 0,
+      "final_opp_health": 44,
+      "final_health_margin": -44,
+      "steps": 61,
+      "decisions": 11,
+      "elapsed_s": 0.001,
+      "intent_counts": {
+        "hadouken": 5,
+        "shoryu": 5,
+        "tick_throw": 1
+      },
+      "special_macro_counts": {
+        "hadouken": 5,
+        "shoryu": 5
+      },
+      "special_attempts": 10,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.001,
+        0.001,
+        0.0,
+        0.001,
+        0.0
+      ],
+      "mean_decision_latency_ms": 0.0005474542955529283,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_047/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 48,
+      "seed": 1048,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 1,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "own",
+        "opp"
+      ],
+      "round_margins": [
+        -36,
+        6,
+        -12
+      ],
+      "mean_round_margin": -14.0,
+      "final_own_health": 0,
+      "final_opp_health": 12,
+      "final_health_margin": -12,
+      "steps": 60,
+      "decisions": 11,
+      "elapsed_s": 0.001,
+      "intent_counts": {
+        "hadouken": 5,
+        "shoryu": 5,
+        "tick_throw": 1
+      },
+      "special_macro_counts": {
+        "hadouken": 5,
+        "shoryu": 5
+      },
+      "special_attempts": 10,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.0,
+        0.0,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_decision_latency_ms": 0.0005160000000614673,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_048/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 49,
+      "seed": 1049,
+      "agent": "heuristic",
+      "model": null,
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -41,
+        -51
+      ],
+      "mean_round_margin": -46.0,
+      "final_own_health": 0,
+      "final_opp_health": 51,
+      "final_health_margin": -51,
+      "steps": 58,
+      "decisions": 10,
+      "elapsed_s": 0.001,
+      "intent_counts": {
+        "hadouken": 5,
+        "shoryu": 2,
+        "tick_throw": 3
+      },
+      "special_macro_counts": {
+        "hadouken": 5,
+        "shoryu": 2
+      },
+      "special_attempts": 7,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        0.001,
+        0.001,
+        0.0,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0,
+        0.001,
+        0.0
+      ],
+      "mean_decision_latency_ms": 0.000529600220033899,
+      "decision_log": "results/runs/us9_heuristic_1000_1049/trial_049/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    }
+  ]
+}

@@ -8,8 +8,8 @@ services:
     volumes:
       - ollama_data:/root/.ollama
     # No host ports — agents reach this only via Compose DNS (ollama:11434).
-    # GPU is opt-in: scripts/docker_sfiii.sh --gpu … → docker-compose.gpu.yml
-    # (keeps TA / no-NVIDIA `compose --profile proxy` from failing on gpus: all).
+    # GPU is opt-in: pass -f docker-compose.yml -f docker-compose.gpu.yml.
+    # The default file stays CPU-safe for machines without NVIDIA.
 
   proxy-agent:
     profiles: ["proxy"]
@@ -22,6 +22,7 @@ services:
       - OLLAMA_HOST=http://ollama:11434
       - SFIII_SYSTEMONE_URL=http://ollama:11434/v1/systemone
       - PYTHONUNBUFFERED=1
+      - PYTHONPATH=/app/src
     volumes:
       - .:/app
       - ./results:/app/results
@@ -40,6 +41,7 @@ services:
       - SFIII_ROMS=/roms
       - DISPLAY=${DISPLAY:-}
       - PYTHONUNBUFFERED=1
+      - PYTHONPATH=/app/src
     volumes:
       - .:/app
       - ./roms:/roms:ro
@@ -47,8 +49,7 @@ services:
       - ./video:/app/video
       - /tmp/.X11-unix:/tmp/.X11-unix
     working_dir: /app
-    # Live watch: host DISPLAY + /tmp/.X11-unix (scripts/docker_sfiii.sh live).
-    # Record without a window: scripts/docker_sfiii.sh record (Xvfb+ffmpeg → video/).
+    # The review records with scripts/with_xvfb_record.sh (virtual screen → video/).
 
 volumes:
   ollama_data:

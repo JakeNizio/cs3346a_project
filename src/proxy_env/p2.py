@@ -1,7 +1,7 @@
 """Frozen deterministic P2 wall — picks skills from locked ``V``.
 
-US4 freeze: far fireballs (every 3rd) + dense mid pressure. Documented in
-``docs/P2_POLICY.md``. No LLM at eval time. Do not retune after Track A freeze.
+US4 freeze: far fireballs (every 3rd) + dense mid pressure. No LLM at eval
+time. Do not retune after Track A freeze. See ``docs/CODE.md``.
 """
 
 from __future__ import annotations

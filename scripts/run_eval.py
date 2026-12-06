@@ -219,8 +219,7 @@ def _resolve_plan(args: argparse.Namespace, cfg: Any) -> dict[str, Any]:
             "error: hold-out seeds "
             f"{HOLD_OUT_START}–{HOLD_OUT_END} are reserved for US9 scored eval; "
             f"got {preview}{more}. Use --hold-out explicitly, or stay on "
-            f"dev seeds {cfg.seed_dev_start}–{cfg.seed_dev_end} "
-            "(see experiments/hypotheses.md)."
+            f"dev seeds {cfg.seed_dev_start}–{cfg.seed_dev_end}."
         )
 
     model = args.model or os.environ.get("SFIII_MODEL") or cfg.model

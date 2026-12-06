@@ -122,7 +122,7 @@ def compare_aggregates(
 ) -> list[str]:
     """Return mismatch descriptions; empty list means within tolerance.
 
-    Tolerance (documented in REPRODUCIBILITY.md):
+    Tolerance:
     - Exact match on outcome metrics (wins, margins, intent_counts, …).
     - Latency / wall-time fields ignored.
     """

@@ -1,7 +1,7 @@
 # US10 controllability probe — wake `st_mk` at MID
 
 **Date:** 2026-12-02  
-**Hyp id:** `TB-C1` (also in `experiments/hypotheses.md` Track B section)  
+**Hyp id:** `TB-C1`  
 **Baseline freeze:** `a3aeabd` (menus + H43 soft text)
 
 ### Why this probe
@@ -33,7 +33,7 @@ Longer standing kick. Prefer over other abilities for poking at MID.
 | Staged freeze base | 0.80 | +12.2 | **0** | 91 | 11 | 10 |
 | Staged + Prefer | 0.67 | +14.5 | **0** | 84 | 8 | 13 |
 
-Dumps: `results/runs/us10_ctrl_st_mk_flat_0_14/`, `results/runs/us10_ctrl_st_mk_staged_0_14/`.
+The table above is the record on this branch. Raw dumps of these seeds stay on `main`.
 
 ## Read
 
@@ -107,7 +107,7 @@ Dumps: `us10_ctrl_st_mk_c3_flat_0_14`, `us10_ctrl_st_mk_c3_staged_0_14`.
 | FAR mix | walk_in 11, hadouken 17 | walk_in 13, hadouken **9** |
 | Hadouken cats | mid 74 + far 17 | **far only 9** |
 
-Dump: `results/runs/us10_ctrl_mid_no_had_0_14/`. Menus restored to freeze after run.
+The numbers below are the record on this branch. Menus were restored to the freeze after the run. Raw dumps stay on `main`.
 
 ### Read
 - **Local control:** yes — dropping MID fireball wakes previously dead MID options (`cr_lk` hard, `st_mk` weakly).

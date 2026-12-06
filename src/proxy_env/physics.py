@@ -1,7 +1,7 @@
 """Proxy interaction rules — per-skill ``V`` table (fight-shaped post-US6).
 
 Authored lab physics approximating SFIII *roles* (range / damage / air), not
-Capcom frame data. Numbers live in ``docs/PROXY_PHYSICS.md``.
+Capcom frame data. The numbers are the tables in this file. See ``docs/CODE.md``.
 """
 
 from __future__ import annotations

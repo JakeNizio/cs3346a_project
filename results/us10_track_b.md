@@ -3,13 +3,13 @@
 **Date:** 2026-12-02  
 **Primary claim:** interface effect only — **same H43 soft text** as Track A; only choice structure + frozen menus change.  
 **Freeze:** author-trimmed menus in `configs/track_b.toml` · shared MatchConfig `config_hash=99f9572bd2c5` (same V / bands / HP as Track A)  
-**Dev sanity:** seeds `0–14` (N=15) → WR 0.80 · `results/runs/us10_dev_staged_0_14/`  
+**Dev sanity:** seeds `0–14` (N=15) → WR 0.80  
 **Hold-out:** seeds `1000–1049` (N=50) · `--hold-out`  
 **Env:** proxy · model `tev1:0.8b`  
-**Contrast:** Track B `staged_skills` vs Track A flat `system_one` (US9 dump)
+**Contrast:** Track B `staged_skills` vs Track A flat `system_one`
 
 Paired JSON: `results/us10_paired.json`.  
-Raw hold-out dump: `results/runs/us10_staged_tev1_0.8b_1000_1049/`.
+Logged hold-out on this branch: `experiments/fixtures/us10_staged_tev1_0.8b_1000_1049/`. Replay is `ACADEMIC_REVIEW.md`.
 
 **Menus (frozen):**
 
@@ -29,7 +29,7 @@ Draft plan menus had `st_mp` in AA and `cr_lk` in defense; author trimmed those 
 - **Ablation:** Track A = flat choice over `V`; Track B = code-derived **category → menu ⊆ V** → pick.
 - **Soft text:** Track B reuses Track A **H43** criteria/instructions on the smaller menu. **No** Track A soft-text retune.
 - **Category (v1):** `opp_air` → `anti_air`; else LOW own HP → `defense`; else FAR / MID / close.
-- **Motivation:** US8b flat-menu soft teaching acted like coupled attractors (`experiments/hypotheses.md`). RQ3 asks whether staging changes outcomes and/or controllability; this table is the **outcome / interface** half.
+- **Motivation:** flat-menu soft teaching acted like coupled attractors. RQ3 asks whether staging changes outcomes and/or controllability; this table is the **outcome / interface** half.
 
 ## Dev sanity (pre-freeze)
 
@@ -56,12 +56,7 @@ Not hard-locked when low HP: `opp_air` still wins over defense.
 | --- | ---: | --- | --- |
 | **staged − flat (`tev1:0.8b`)** | **0.0** | **[−16.0, +16.0]** | +6.1 [−3.7, +15.9] |
 
-```bash
-uv run python scripts/paired_holdout.py \
-  --treatment results/runs/us10_staged_tev1_0.8b_1000_1049 \
-  --control results/runs/us9_tev1_0.8b_1000_1049 \
-  --label 'Track B staged − Track A flat (tev1:0.8b)'
-```
+`scripts/review_scores.py` reprints this paired line from the fixtures. See `ACADEMIC_REVIEW.md`. The fixture recompute of the HP interval is [−3.0, +15.1]. The mean is +6.1 either way.
 
 ## Similarities vs differences (hold-out)
 
@@ -159,9 +154,7 @@ Paper: optional footnote / Discussion “left unrun; low expected leverage after
 
 | Path | Role |
 | --- | --- |
-| `results/runs/us10_staged_tev1_0.8b_1000_1049/trial_000/decisions.jsonl` | Seed 1000 Track B decisions |
-| `video/us10_track_b_proxy_seed1000.mp4` | Intended short proxy Track B clip |
-| `video/us12_mame_heuristic_seed1000_wall.mp4` | Existing MAME author clip (US9b) |
+| `experiments/fixtures/us10_staged_tev1_0.8b_1000_1049/decisions.jsonl` | Hold-out Track B decisions |
 
 ## Artifacts
 
@@ -169,9 +162,8 @@ Paper: optional footnote / Discussion “left unrun; low expected leverage after
 | --- | --- |
 | `configs/track_b.toml` | Frozen menus + shared V |
 | `src/agents/staged_skills.py` | `staged_skills` agent |
-| `results/runs/us10_dev_staged_0_14/` | Dev sanity |
-| `results/runs/us10_staged_tev1_0.8b_1000_1049/` | Hold-out Track B |
-| `results/runs/us9_tev1_0.8b_1000_1049/` | Track A flat control |
+| `experiments/fixtures/us10_staged_tev1_0.8b_1000_1049/` | Hold-out Track B log |
+| `experiments/fixtures/us9_tev1_0.8b_1000_1049/` | Track A flat control log |
 | `results/us10_paired.json` | Paired Δ JSON |
 | `results/us10_behaviour_compare.json` | Flat vs staged job-compliance / mix stats |
 | `results/us10_controllability_st_mk.md` | TB-C1–C4 soft Prefer + MID-no-had anecdote |

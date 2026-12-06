@@ -7,7 +7,7 @@
 **Throttle:** off (uncapped). Re-record highlight seeds later with `--throttle` if needed for video.  
 **Run commit:** `bc82a21`
 
-Raw dumps (gitignored): `results/runs/us9b_mame_*_1000_1019/`.
+This branch keeps the table and `results/us9b_mame_paired.json`. The raw MAME logs stay on `main`. These fights are not in the proxy replay set.
 
 ## Per-agent (MAME)
 
@@ -24,14 +24,7 @@ MatchConfig hashes (MAME `MatchConfig`, includes `env_id`): heuristic `2f776fa0e
 | --- | ---: | --- | --- | --- |
 | tev1:0.8b − heuristic | +5.0 | [−10.0, +20.0] | +9.6 [−14.3, +33.4] | Not RQ1; CI crosses 0 |
 
-Reproduce:
-
-```bash
-uv run python scripts/paired_holdout.py \
-  --treatment results/runs/us9b_mame_tev1_0.8b_1000_1019 \
-  --control results/runs/us9b_mame_heuristic_1000_1019 \
-  --label 'mame tev1:0.8b − heuristic'
-```
+The saved paired numbers are `results/us9b_mame_paired.json`.
 
 ## Notes
 
@@ -44,21 +37,6 @@ uv run python scripts/paired_holdout.py \
 
 | Path | Role |
 | --- | --- |
-| `results/runs/us9b_mame_heuristic_1000_1019/` | heuristic trials + summary |
-| `results/runs/us9b_mame_tev1_0.8b_1000_1019/` | System One trials + summary |
 | `results/us9b_mame_paired.json` | paired Δ JSON |
 
-## Video paths (gitignored under `video/`)
-
-| Path | Role |
-| --- | --- |
-| `video/smoke_20261202T031118Z.mp4` | Docker `record-smoke` validation (~3.4 MB) |
-| `video/us12_mame_heuristic_seed1000_wall.mp4` | US12 demo clip — throttled heuristic seed 1000, `--p2 wall` |
-
-Re-record another seed if needed:
-
-```bash
-SFIII_RECORD_OUT=video/us12_mame_tev1_0.8b_seedXXXX_wall.mp4 \
-  scripts/docker_sfiii.sh --gpu record -- \
-  -n 1 --agent system_one --model tev1:0.8b --seed XXXX --p2 wall --throttle
-```
+A new Street Fighter recording is the optional section of `ACADEMIC_REVIEW.md`. It writes `video/system_one.mp4` and does not reprint this N=20 table.

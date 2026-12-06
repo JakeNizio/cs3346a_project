@@ -7,6 +7,8 @@ sfiii3n.zip
 # Local / large assets
 video/*
 !video/.gitkeep
+!video/mame_s1_seed1013_replay.mp4
+!video/mame_s1_seed1014_replay.mp4
 Context/
 .venv/
 __pycache__/
@@ -18,9 +20,6 @@ __pycache__/
 coverage.xml
 dist/
 build/
-# Allow the IEEE submission PDF under report/build/ (global build/ would ignore it)
-!report/build/
-!report/build/paper.pdf
 
 # Experiment dumps (commit summaries under results/ only when intentional)
 results/runs/
@@ -33,11 +32,7 @@ results/runs/
 .env.*
 !.env.example
 
-# Report LaTeX build noise (PDF whitelisted above)
-report/build/*
-!report/build/paper.pdf
-
-# Temporary agent-draft LaTeX tooling (not for git; US11b rewrites from scratch)
+# Temporary agent-draft LaTeX tooling (not for git). The submission PDF is report/final_report.pdf.
 report/ieee/
 report/generators/
 report/references/refs.bib

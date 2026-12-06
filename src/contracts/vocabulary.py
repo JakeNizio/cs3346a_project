@@ -56,5 +56,5 @@ def legal_skills(
     return tuple(skills)
 
 
-# Alias matching plan / ARCHITECTURE naming.
+# Alias used by older call sites.
 V_legal = legal_skills

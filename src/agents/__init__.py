@@ -1,4 +1,4 @@
-"""Scored / graded agents only. Craft atomic/macro live in PRIOR_LEARNINGS, not runtime."""
+"""Graded agents: heuristic, flat System One, and hierarchical menus."""
 
 from agents.heuristic import heuristic
 from agents.staged_skills import StagedSkillsAgent

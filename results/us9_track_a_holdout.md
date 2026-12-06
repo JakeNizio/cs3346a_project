@@ -6,7 +6,7 @@
 **Env:** proxy · `configs/track_a.toml`  
 **Run commit (meta):** `5d667be` (post-freeze tooling; soft text / hash unchanged)
 
-Raw dumps (gitignored): `results/runs/us9_*_1000_1049/`.
+Logged fights on this branch: `experiments/fixtures/us9_*_1000_1049/`. Replay them with `ACADEMIC_REVIEW.md`.
 
 ## Per-agent (proxy)
 
@@ -29,14 +29,7 @@ All four runs: `config_hash=99f9572bd2c5` (matches freeze).
 
 Primary threshold is **+10pp on `tev1:0.8b` only** — **PASS**.
 
-Reproduce paired numbers:
-
-```bash
-uv run python scripts/paired_holdout.py \
-  --treatment results/runs/us9_tev1_0.8b_1000_1049 \
-  --control results/runs/us9_heuristic_1000_1049 \
-  --label 'tev1:0.8b − heuristic'
-```
+`scripts/review_scores.py` reprints these paired lines from the fixtures. See `ACADEMIC_REVIEW.md`.
 
 ## Size ladder notes (descriptive)
 
@@ -54,12 +47,10 @@ Same frozen H43 criteria/instructions for all System One rungs.
 
 | Path | Role |
 | --- | --- |
-| `results/runs/us9_heuristic_1000_1049/` | heuristic trials + summary |
-| `results/runs/us9_tev1_0.8b_1000_1049/` | primary System One |
-| `results/runs/us9_tev1_1000_1049/` | size ladder mid |
-| `results/runs/us9_nimble_1000_1049/` | size ladder large |
+| `experiments/fixtures/us9_heuristic_1000_1049/` | heuristic log |
+| `experiments/fixtures/us9_tev1_0.8b_1000_1049/` | primary System One log |
+| `experiments/fixtures/us9_tev1_1000_1049/` | size ladder mid log |
+| `experiments/fixtures/us9_nimble_1000_1049/` | size ladder large log |
 | `results/us9_paired.json` | paired Δ JSON |
-| `scripts/paired_holdout.py` | paired bootstrap CLI |
 | `results/us9b_mame_mirror.md` | US9b MAME mirror table |
 | `results/us9b_mame_paired.json` | MAME paired Δ JSON |
-| `video/us12_mame_heuristic_seed1000_wall.mp4` | US12 MAME clip (gitignored) |

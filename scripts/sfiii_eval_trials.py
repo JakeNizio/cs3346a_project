@@ -4,8 +4,7 @@
 Hit/block success is inferred from HP (and stun) deltas over each intent
 commit window — there is no hitbox RAM yet.
 
-Lean graded agents only: heuristic | system_one.
-(Craft macro/atomic removed from runtime — see docs/PRIOR_LEARNINGS.md.)
+Lean graded agents only: heuristic and system_one.
 
 Examples:
   uv run python scripts/sfiii_eval_trials.py -n 5 --agent system_one --seed 0

@@ -1,0 +1,3142 @@
+{
+  "meta": {
+    "stamp": "20261127T001837Z",
+    "track": "A",
+    "env": "proxy",
+    "agent": "system_one",
+    "model": "tev1",
+    "n_stages": 50,
+    "seeds": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007,
+      1008,
+      1009,
+      1010,
+      1011,
+      1012,
+      1013,
+      1014,
+      1015,
+      1016,
+      1017,
+      1018,
+      1019,
+      1020,
+      1021,
+      1022,
+      1023,
+      1024,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029,
+      1030,
+      1031,
+      1032,
+      1033,
+      1034,
+      1035,
+      1036,
+      1037,
+      1038,
+      1039,
+      1040,
+      1041,
+      1042,
+      1043,
+      1044,
+      1045,
+      1046,
+      1047,
+      1048,
+      1049
+    ],
+    "config": "configs/track_a.toml",
+    "config_hash": "99f9572bd2c5",
+    "git_commit": "5d667bee75003a3fe0a17f54c0f5a9f3b914a57a",
+    "range_threshold_id": "proxy:throw=55,near=80,far=140",
+    "intent_hold_k": 6,
+    "skills": [
+      "walk_in",
+      "retreat",
+      "block",
+      "st_mp",
+      "st_mk",
+      "cr_lk",
+      "jump_in_jmk",
+      "hadouken",
+      "shoryu",
+      "tick_throw"
+    ],
+    "out_dir": "results/runs/us9_tev1_1000_1049",
+    "fixture_source": "pack_eval_run"
+  },
+  "summary": {
+    "n_trials": 50,
+    "n_stages": 50,
+    "wins": 18,
+    "losses": 32,
+    "incomplete": 0,
+    "win_rate": 0.36,
+    "win_rate_wilson_95": {
+      "point": 0.36,
+      "low": 0.24138562967182875,
+      "high": 0.49859237989698046
+    },
+    "mean_round_margin": -3.103333333333333,
+    "std_round_margin": 23.33877220382125,
+    "mean_final_health_margin": -2.92,
+    "std_final_health_margin": 25.347253604801498,
+    "hp_margin_95": {
+      "mean": -2.92,
+      "low": -9.945900244096837,
+      "high": 4.105900244096838,
+      "std": 25.347253604801498,
+      "n": 50
+    },
+    "mean_final_own_health": 8.14,
+    "mean_final_opp_health": 11.06,
+    "mean_damage_dealt": null,
+    "mean_damage_taken": null,
+    "mean_net_damage": null,
+    "hit_success_total": 0,
+    "hit_fail_total": 0,
+    "hit_attempts_total": 0,
+    "hit_rate": null,
+    "hit_by_intent": {},
+    "block_success_total": 0,
+    "block_fail_total": 0,
+    "block_attempts_total": 0,
+    "block_rate": null,
+    "punished_whiffs_total": 0,
+    "mean_override_rate": null,
+    "std_override_rate": null,
+    "mean_decision_latency_ms": 139.26436538461536,
+    "latency_median_iqr_ms": {
+      "median": 136.60399999999998,
+      "q1": 136.18650000000002,
+      "q3": 136.99949999999998,
+      "iqr": 0.8129999999999598,
+      "n": 624
+    },
+    "mean_confidence": null,
+    "intent_counts": {
+      "st_mk": 186,
+      "shoryu": 141,
+      "walk_in": 56,
+      "cr_lk": 121,
+      "st_mp": 118,
+      "tick_throw": 2
+    },
+    "intent_counts_total": {
+      "st_mk": 186,
+      "shoryu": 141,
+      "walk_in": 56,
+      "cr_lk": 121,
+      "st_mp": 118,
+      "tick_throw": 2
+    },
+    "category_counts": {},
+    "category_counts_total": {},
+    "intent_counts_by_range_total": {},
+    "stance_counts_total": {},
+    "override_counts_total": {},
+    "specials": {
+      "total": 141,
+      "by_skill": {
+        "hadouken": 0,
+        "shoryu": 141
+      },
+      "attempts_total": 141,
+      "successes_total": 0
+    },
+    "special_macro_counts_total": {
+      "shoryu": 141
+    },
+    "attack_macro_counts_total": {},
+    "opp_characters": {
+      "?": 50
+    },
+    "by_opp": {
+      "?": {
+        "n": 50,
+        "wins": 18,
+        "losses": 32,
+        "trials": [
+          {
+            "trial": 0,
+            "stage_result": "win",
+            "net_damage": 0.0,
+            "final_health_margin": 8
+          },
+          {
+            "trial": 1,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -40
+          },
+          {
+            "trial": 2,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -10
+          },
+          {
+            "trial": 3,
+            "stage_result": "win",
+            "net_damage": 0.0,
+            "final_health_margin": 7
+          },
+          {
+            "trial": 4,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -6
+          },
+          {
+            "trial": 5,
+            "stage_result": "win",
+            "net_damage": 0.0,
+            "final_health_margin": 8
+          },
+          {
+            "trial": 6,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -26
+          },
+          {
+            "trial": 7,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -28
+          },
+          {
+            "trial": 8,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -38
+          },
+          {
+            "trial": 9,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -28
+          },
+          {
+            "trial": 10,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -16
+          },
+          {
+            "trial": 11,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -16
+          },
+          {
+            "trial": 12,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": 0
+          },
+          {
+            "trial": 13,
+            "stage_result": "win",
+            "net_damage": 0.0,
+            "final_health_margin": 8
+          },
+          {
+            "trial": 14,
+            "stage_result": "win",
+            "net_damage": 0.0,
+            "final_health_margin": 20
+          },
+          {
+            "trial": 15,
+            "stage_result": "win",
+            "net_damage": 0.0,
+            "final_health_margin": 20
+          },
+          {
+            "trial": 16,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -4
+          },
+          {
+            "trial": 17,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -6
+          },
+          {
+            "trial": 18,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -34
+          },
+          {
+            "trial": 19,
+            "stage_result": "win",
+            "net_damage": 0.0,
+            "final_health_margin": 10
+          },
+          {
+            "trial": 20,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -4
+          },
+          {
+            "trial": 21,
+            "stage_result": "win",
+            "net_damage": 0.0,
+            "final_health_margin": 61
+          },
+          {
+            "trial": 22,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": 0
+          },
+          {
+            "trial": 23,
+            "stage_result": "win",
+            "net_damage": 0.0,
+            "final_health_margin": 10
+          },
+          {
+            "trial": 24,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -6
+          },
+          {
+            "trial": 25,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": 0
+          },
+          {
+            "trial": 26,
+            "stage_result": "win",
+            "net_damage": 0.0,
+            "final_health_margin": 30
+          },
+          {
+            "trial": 27,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -30
+          },
+          {
+            "trial": 28,
+            "stage_result": "win",
+            "net_damage": 0.0,
+            "final_health_margin": 16
+          },
+          {
+            "trial": 29,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -25
+          },
+          {
+            "trial": 30,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -38
+          },
+          {
+            "trial": 31,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -4
+          },
+          {
+            "trial": 32,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": 0
+          },
+          {
+            "trial": 33,
+            "stage_result": "win",
+            "net_damage": 0.0,
+            "final_health_margin": 34
+          },
+          {
+            "trial": 34,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -4
+          },
+          {
+            "trial": 35,
+            "stage_result": "win",
+            "net_damage": 0.0,
+            "final_health_margin": 61
+          },
+          {
+            "trial": 36,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": 0
+          },
+          {
+            "trial": 37,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -50
+          },
+          {
+            "trial": 38,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -6
+          },
+          {
+            "trial": 39,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": 0
+          },
+          {
+            "trial": 40,
+            "stage_result": "win",
+            "net_damage": 0.0,
+            "final_health_margin": 34
+          },
+          {
+            "trial": 41,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -40
+          },
+          {
+            "trial": 42,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -43
+          },
+          {
+            "trial": 43,
+            "stage_result": "win",
+            "net_damage": 0.0,
+            "final_health_margin": 22
+          },
+          {
+            "trial": 44,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -16
+          },
+          {
+            "trial": 45,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -10
+          },
+          {
+            "trial": 46,
+            "stage_result": "loss",
+            "net_damage": 0.0,
+            "final_health_margin": -25
+          },
+          {
+            "trial": 47,
+            "stage_result": "win",
+            "net_damage": 0.0,
+            "final_health_margin": 7
+          },
+          {
+            "trial": 48,
+            "stage_result": "win",
+            "net_damage": 0.0,
+            "final_health_margin": 6
+          },
+          {
+            "trial": 49,
+            "stage_result": "win",
+            "net_damage": 0.0,
+            "final_health_margin": 45
+          }
+        ],
+        "mean_net_damage": 0.0
+      }
+    }
+  },
+  "trials": [
+    {
+      "trial": 0,
+      "seed": 1000,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "win",
+      "own_wins": 2,
+      "opp_wins": 0,
+      "round_winners": [
+        "own",
+        "own"
+      ],
+      "round_margins": [
+        32,
+        8
+      ],
+      "mean_round_margin": 20.0,
+      "final_own_health": 8,
+      "final_opp_health": 0,
+      "final_health_margin": 8,
+      "steps": 37,
+      "decisions": 7,
+      "elapsed_s": 2.838,
+      "intent_counts": {
+        "st_mk": 3,
+        "shoryu": 4
+      },
+      "special_macro_counts": {
+        "shoryu": 4
+      },
+      "special_attempts": 4,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        2101.801,
+        119.434,
+        118.944,
+        123.282,
+        123.2,
+        125.064,
+        124.906
+      ],
+      "mean_decision_latency_ms": 405.23318957067596,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_000/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 1,
+      "seed": 1001,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -43,
+        -40
+      ],
+      "mean_round_margin": -41.5,
+      "final_own_health": 0,
+      "final_opp_health": 40,
+      "final_health_margin": -40,
+      "steps": 81,
+      "decisions": 14,
+      "elapsed_s": 1.788,
+      "intent_counts": {
+        "walk_in": 2,
+        "cr_lk": 9,
+        "st_mp": 3
+      },
+      "special_macro_counts": {},
+      "special_attempts": 0,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        125.207,
+        125.856,
+        126.346,
+        127.957,
+        125.567,
+        127.736,
+        127.937,
+        127.71,
+        128.018,
+        129.024,
+        128.698,
+        128.673,
+        127.974,
+        128.369
+      ],
+      "mean_decision_latency_ms": 127.50509750003403,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_001/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 2,
+      "seed": 1002,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -28,
+        -10
+      ],
+      "mean_round_margin": -19.0,
+      "final_own_health": 0,
+      "final_opp_health": 10,
+      "final_health_margin": -10,
+      "steps": 149,
+      "decisions": 26,
+      "elapsed_s": 3.442,
+      "intent_counts": {
+        "walk_in": 4,
+        "cr_lk": 10,
+        "st_mp": 10,
+        "st_mk": 2
+      },
+      "special_macro_counts": {},
+      "special_attempts": 0,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        127.431,
+        128.75,
+        128.671,
+        128.73,
+        129.386,
+        129.749,
+        128.523,
+        130.502,
+        129.971,
+        132.382,
+        132.298,
+        131.597,
+        133.235,
+        134.786,
+        133.876,
+        134.495,
+        133.888,
+        134.403,
+        133.075,
+        134.01,
+        134.749,
+        134.642,
+        134.101,
+        134.29,
+        135.071,
+        133.992
+      ],
+      "mean_decision_latency_ms": 132.17696638471702,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_002/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 3,
+      "seed": 1003,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "win",
+      "own_wins": 2,
+      "opp_wins": 0,
+      "round_winners": [
+        "own",
+        "own"
+      ],
+      "round_margins": [
+        8,
+        7
+      ],
+      "mean_round_margin": 7.5,
+      "final_own_health": 7,
+      "final_opp_health": 0,
+      "final_health_margin": 7,
+      "steps": 34,
+      "decisions": 6,
+      "elapsed_s": 0.806,
+      "intent_counts": {
+        "st_mk": 2,
+        "shoryu": 4
+      },
+      "special_macro_counts": {
+        "shoryu": 4
+      },
+      "special_attempts": 4,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        134.426,
+        134.336,
+        134.52,
+        133.747,
+        133.94,
+        133.403
+      ],
+      "mean_decision_latency_ms": 134.06193999981042,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_003/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 4,
+      "seed": 1004,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 1,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "own",
+        "opp"
+      ],
+      "round_margins": [
+        -10,
+        14,
+        -6
+      ],
+      "mean_round_margin": -0.6666666666666666,
+      "final_own_health": 0,
+      "final_opp_health": 6,
+      "final_health_margin": -6,
+      "steps": 66,
+      "decisions": 12,
+      "elapsed_s": 1.632,
+      "intent_counts": {
+        "st_mk": 5,
+        "shoryu": 7
+      },
+      "special_macro_counts": {
+        "shoryu": 7
+      },
+      "special_attempts": 7,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        134.17,
+        133.76,
+        134.457,
+        135.364,
+        136.467,
+        136.068,
+        136.334,
+        136.837,
+        136.938,
+        136.097,
+        136.107,
+        136.406
+      ],
+      "mean_decision_latency_ms": 135.75030450010672,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_004/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 5,
+      "seed": 1005,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "win",
+      "own_wins": 2,
+      "opp_wins": 0,
+      "round_winners": [
+        "own",
+        "own"
+      ],
+      "round_margins": [
+        32,
+        8
+      ],
+      "mean_round_margin": 20.0,
+      "final_own_health": 8,
+      "final_opp_health": 0,
+      "final_health_margin": 8,
+      "steps": 50,
+      "decisions": 9,
+      "elapsed_s": 1.23,
+      "intent_counts": {
+        "st_mk": 8,
+        "shoryu": 1
+      },
+      "special_macro_counts": {
+        "shoryu": 1
+      },
+      "special_attempts": 1,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        136.63,
+        136.79,
+        135.584,
+        136.345,
+        136.055,
+        138.398,
+        136.022,
+        135.676,
+        136.065
+      ],
+      "mean_decision_latency_ms": 136.3960951118012,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_005/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 6,
+      "seed": 1006,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -26,
+        -26
+      ],
+      "mean_round_margin": -26.0,
+      "final_own_health": 0,
+      "final_opp_health": 26,
+      "final_health_margin": -26,
+      "steps": 90,
+      "decisions": 16,
+      "elapsed_s": 2.185,
+      "intent_counts": {
+        "walk_in": 2,
+        "st_mp": 10,
+        "st_mk": 4
+      },
+      "special_macro_counts": {},
+      "special_attempts": 0,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        135.988,
+        136.606,
+        137.1,
+        135.875,
+        136.005,
+        136.997,
+        136.659,
+        135.986,
+        135.555,
+        136.23,
+        136.728,
+        136.062,
+        135.959,
+        135.793,
+        136.761,
+        136.765
+      ],
+      "mean_decision_latency_ms": 136.3168439374931,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_006/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 7,
+      "seed": 1007,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -50,
+        -28
+      ],
+      "mean_round_margin": -39.0,
+      "final_own_health": 0,
+      "final_opp_health": 28,
+      "final_health_margin": -28,
+      "steps": 64,
+      "decisions": 11,
+      "elapsed_s": 1.505,
+      "intent_counts": {
+        "walk_in": 2,
+        "cr_lk": 5,
+        "st_mp": 3,
+        "shoryu": 1
+      },
+      "special_macro_counts": {
+        "shoryu": 1
+      },
+      "special_attempts": 1,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        136.807,
+        137.22,
+        136.746,
+        135.21,
+        137.555,
+        136.196,
+        136.495,
+        135.811,
+        136.952,
+        137.137,
+        136.239
+      ],
+      "mean_decision_latency_ms": 136.57894354599358,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_007/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 8,
+      "seed": 1008,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -4,
+        -38
+      ],
+      "mean_round_margin": -21.0,
+      "final_own_health": 0,
+      "final_opp_health": 38,
+      "final_health_margin": -38,
+      "steps": 59,
+      "decisions": 11,
+      "elapsed_s": 1.504,
+      "intent_counts": {
+        "walk_in": 2,
+        "shoryu": 3,
+        "cr_lk": 4,
+        "st_mp": 2
+      },
+      "special_macro_counts": {
+        "shoryu": 3
+      },
+      "special_attempts": 3,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        136.93,
+        136.532,
+        137.013,
+        136.043,
+        136.115,
+        136.53,
+        136.729,
+        136.269,
+        136.561,
+        136.144,
+        136.812
+      ],
+      "mean_decision_latency_ms": 136.51631763621646,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_008/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 9,
+      "seed": 1009,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -16,
+        -28
+      ],
+      "mean_round_margin": -22.0,
+      "final_own_health": 0,
+      "final_opp_health": 28,
+      "final_health_margin": -28,
+      "steps": 143,
+      "decisions": 25,
+      "elapsed_s": 3.425,
+      "intent_counts": {
+        "walk_in": 4,
+        "st_mp": 12,
+        "st_mk": 4,
+        "cr_lk": 5
+      },
+      "special_macro_counts": {},
+      "special_attempts": 0,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        137.539,
+        136.903,
+        137.156,
+        135.757,
+        136.178,
+        137.442,
+        136.138,
+        136.211,
+        136.823,
+        136.871,
+        136.676,
+        137.077,
+        137.501,
+        136.228,
+        136.332,
+        136.975,
+        136.27,
+        137.523,
+        136.999,
+        136.601,
+        136.849,
+        136.529,
+        136.819,
+        137.632,
+        136.209
+      ],
+      "mean_decision_latency_ms": 136.76955699978862,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_009/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 10,
+      "seed": 1010,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -16,
+        -16
+      ],
+      "mean_round_margin": -16.0,
+      "final_own_health": 0,
+      "final_opp_health": 16,
+      "final_health_margin": -16,
+      "steps": 69,
+      "decisions": 12,
+      "elapsed_s": 1.639,
+      "intent_counts": {
+        "walk_in": 2,
+        "shoryu": 2,
+        "cr_lk": 4,
+        "st_mp": 3,
+        "st_mk": 1
+      },
+      "special_macro_counts": {
+        "shoryu": 2
+      },
+      "special_attempts": 2,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        136.136,
+        136.015,
+        136.078,
+        136.201,
+        136.332,
+        135.887,
+        137.389,
+        136.022,
+        136.959,
+        137.083,
+        135.855,
+        136.099
+      ],
+      "mean_decision_latency_ms": 136.33797166676231,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_010/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 11,
+      "seed": 1011,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -24,
+        -16
+      ],
+      "mean_round_margin": -20.0,
+      "final_own_health": 0,
+      "final_opp_health": 16,
+      "final_health_margin": -16,
+      "steps": 76,
+      "decisions": 14,
+      "elapsed_s": 1.917,
+      "intent_counts": {
+        "walk_in": 2,
+        "st_mk": 4,
+        "st_mp": 5,
+        "shoryu": 3
+      },
+      "special_macro_counts": {
+        "shoryu": 3
+      },
+      "special_attempts": 3,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        136.751,
+        137.606,
+        136.784,
+        137.449,
+        136.11,
+        136.83,
+        137.138,
+        136.246,
+        136.845,
+        136.562,
+        136.435,
+        136.646,
+        136.167,
+        135.955
+      ],
+      "mean_decision_latency_ms": 136.68039635792542,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_011/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 12,
+      "seed": 1012,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        0,
+        0
+      ],
+      "mean_round_margin": 0.0,
+      "final_own_health": 0,
+      "final_opp_health": 0,
+      "final_health_margin": 0,
+      "steps": 64,
+      "decisions": 12,
+      "elapsed_s": 1.64,
+      "intent_counts": {
+        "st_mk": 6,
+        "shoryu": 6
+      },
+      "special_macro_counts": {
+        "shoryu": 6
+      },
+      "special_attempts": 6,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        136.406,
+        136.847,
+        136.064,
+        137.495,
+        136.73,
+        135.945,
+        136.767,
+        137.065,
+        136.111,
+        136.155,
+        135.766,
+        135.98
+      ],
+      "mean_decision_latency_ms": 136.44422108336585,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_012/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 13,
+      "seed": 1013,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "win",
+      "own_wins": 2,
+      "opp_wins": 0,
+      "round_winners": [
+        "own",
+        "own"
+      ],
+      "round_margins": [
+        8,
+        8
+      ],
+      "mean_round_margin": 8.0,
+      "final_own_health": 8,
+      "final_opp_health": 0,
+      "final_health_margin": 8,
+      "steps": 54,
+      "decisions": 10,
+      "elapsed_s": 1.367,
+      "intent_counts": {
+        "st_mk": 10
+      },
+      "special_macro_counts": {},
+      "special_attempts": 0,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        136.412,
+        137.826,
+        136.341,
+        135.613,
+        136.998,
+        136.816,
+        136.98,
+        135.575,
+        135.778,
+        136.068
+      ],
+      "mean_decision_latency_ms": 136.44062399980612,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_013/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 14,
+      "seed": 1014,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "win",
+      "own_wins": 2,
+      "opp_wins": 0,
+      "round_winners": [
+        "own",
+        "own"
+      ],
+      "round_margins": [
+        20,
+        20
+      ],
+      "mean_round_margin": 20.0,
+      "final_own_health": 20,
+      "final_opp_health": 0,
+      "final_health_margin": 20,
+      "steps": 59,
+      "decisions": 10,
+      "elapsed_s": 1.37,
+      "intent_counts": {
+        "st_mk": 4,
+        "shoryu": 4,
+        "cr_lk": 2
+      },
+      "special_macro_counts": {
+        "shoryu": 4
+      },
+      "special_attempts": 4,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        137.143,
+        137.456,
+        137.042,
+        136.258,
+        136.709,
+        136.491,
+        136.553,
+        137.202,
+        136.583,
+        136.463
+      ],
+      "mean_decision_latency_ms": 136.79012239990698,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_014/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 15,
+      "seed": 1015,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "win",
+      "own_wins": 2,
+      "opp_wins": 0,
+      "round_winners": [
+        "own",
+        "own"
+      ],
+      "round_margins": [
+        16,
+        20
+      ],
+      "mean_round_margin": 18.0,
+      "final_own_health": 20,
+      "final_opp_health": 0,
+      "final_health_margin": 20,
+      "steps": 60,
+      "decisions": 11,
+      "elapsed_s": 1.501,
+      "intent_counts": {
+        "st_mk": 7,
+        "shoryu": 3,
+        "cr_lk": 1
+      },
+      "special_macro_counts": {
+        "shoryu": 3
+      },
+      "special_attempts": 3,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        136.848,
+        135.886,
+        136.738,
+        135.784,
+        136.388,
+        135.954,
+        136.202,
+        136.187,
+        136.262,
+        136.088,
+        136.563
+      ],
+      "mean_decision_latency_ms": 136.26340090922895,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_015/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 16,
+      "seed": 1016,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -28,
+        -4
+      ],
+      "mean_round_margin": -16.0,
+      "final_own_health": 0,
+      "final_opp_health": 4,
+      "final_health_margin": -4,
+      "steps": 149,
+      "decisions": 26,
+      "elapsed_s": 3.563,
+      "intent_counts": {
+        "walk_in": 4,
+        "cr_lk": 9,
+        "st_mp": 10,
+        "st_mk": 2,
+        "tick_throw": 1
+      },
+      "special_macro_counts": {},
+      "special_attempts": 0,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        136.782,
+        136.98,
+        136.677,
+        136.236,
+        137.371,
+        136.002,
+        136.735,
+        137.382,
+        136.207,
+        137.046,
+        136.596,
+        136.991,
+        135.916,
+        139.495,
+        136.712,
+        137.065,
+        137.142,
+        135.705,
+        136.693,
+        137.321,
+        136.188,
+        137.525,
+        136.741,
+        136.67,
+        136.576,
+        136.88
+      ],
+      "mean_decision_latency_ms": 136.83211057664616,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_016/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 17,
+      "seed": 1017,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 1,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "own",
+        "opp"
+      ],
+      "round_margins": [
+        -10,
+        14,
+        -6
+      ],
+      "mean_round_margin": -0.6666666666666666,
+      "final_own_health": 0,
+      "final_opp_health": 6,
+      "final_health_margin": -6,
+      "steps": 66,
+      "decisions": 12,
+      "elapsed_s": 1.644,
+      "intent_counts": {
+        "st_mk": 5,
+        "shoryu": 7
+      },
+      "special_macro_counts": {
+        "shoryu": 7
+      },
+      "special_attempts": 7,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        136.513,
+        137.15,
+        136.338,
+        136.425,
+        136.182,
+        136.741,
+        136.686,
+        137.471,
+        137.208,
+        137.334,
+        136.863,
+        136.386
+      ],
+      "mean_decision_latency_ms": 136.77478241637195,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_017/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 18,
+      "seed": 1018,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -28,
+        -34
+      ],
+      "mean_round_margin": -31.0,
+      "final_own_health": 0,
+      "final_opp_health": 34,
+      "final_health_margin": -34,
+      "steps": 109,
+      "decisions": 19,
+      "elapsed_s": 2.6,
+      "intent_counts": {
+        "walk_in": 2,
+        "st_mp": 2,
+        "cr_lk": 4,
+        "tick_throw": 1,
+        "st_mk": 8,
+        "shoryu": 2
+      },
+      "special_macro_counts": {
+        "shoryu": 2
+      },
+      "special_attempts": 2,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        136.185,
+        136.374,
+        136.981,
+        137.562,
+        136.033,
+        136.081,
+        136.804,
+        136.864,
+        136.709,
+        137.354,
+        136.339,
+        136.29,
+        136.435,
+        137.166,
+        137.064,
+        136.66,
+        136.336,
+        136.734,
+        136.287
+      ],
+      "mean_decision_latency_ms": 136.64520594734074,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_018/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 19,
+      "seed": 1019,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "win",
+      "own_wins": 2,
+      "opp_wins": 0,
+      "round_winners": [
+        "own",
+        "own"
+      ],
+      "round_margins": [
+        10,
+        10
+      ],
+      "mean_round_margin": 10.0,
+      "final_own_health": 10,
+      "final_opp_health": 0,
+      "final_health_margin": 10,
+      "steps": 54,
+      "decisions": 10,
+      "elapsed_s": 1.367,
+      "intent_counts": {
+        "st_mk": 10
+      },
+      "special_macro_counts": {},
+      "special_attempts": 0,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        137.213,
+        137.15,
+        135.617,
+        135.97,
+        136.624,
+        136.833,
+        137.302,
+        136.308,
+        135.291,
+        136.66
+      ],
+      "mean_decision_latency_ms": 136.49687050019566,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_019/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 20,
+      "seed": 1020,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -40,
+        -4
+      ],
+      "mean_round_margin": -22.0,
+      "final_own_health": 0,
+      "final_opp_health": 4,
+      "final_health_margin": -4,
+      "steps": 61,
+      "decisions": 11,
+      "elapsed_s": 1.509,
+      "intent_counts": {
+        "walk_in": 2,
+        "cr_lk": 5,
+        "st_mp": 1,
+        "shoryu": 3
+      },
+      "special_macro_counts": {
+        "shoryu": 3
+      },
+      "special_attempts": 3,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        136.932,
+        136.983,
+        136.938,
+        137.926,
+        137.467,
+        136.366,
+        136.596,
+        136.662,
+        137.206,
+        137.449,
+        136.848
+      ],
+      "mean_decision_latency_ms": 137.03390945440995,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_020/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 21,
+      "seed": 1021,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "win",
+      "own_wins": 2,
+      "opp_wins": 0,
+      "round_winners": [
+        "own",
+        "own"
+      ],
+      "round_margins": [
+        14,
+        61
+      ],
+      "mean_round_margin": 37.5,
+      "final_own_health": 61,
+      "final_opp_health": 0,
+      "final_health_margin": 61,
+      "steps": 60,
+      "decisions": 10,
+      "elapsed_s": 1.37,
+      "intent_counts": {
+        "st_mk": 4,
+        "shoryu": 4,
+        "cr_lk": 2
+      },
+      "special_macro_counts": {
+        "shoryu": 4
+      },
+      "special_attempts": 4,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        136.686,
+        138.468,
+        136.43,
+        136.446,
+        136.671,
+        137.336,
+        136.488,
+        136.392,
+        136.387,
+        136.92
+      ],
+      "mean_decision_latency_ms": 136.8223934998241,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_021/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 22,
+      "seed": 1022,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        0,
+        0
+      ],
+      "mean_round_margin": 0.0,
+      "final_own_health": 0,
+      "final_opp_health": 0,
+      "final_health_margin": 0,
+      "steps": 56,
+      "decisions": 10,
+      "elapsed_s": 1.368,
+      "intent_counts": {
+        "st_mk": 5,
+        "shoryu": 5
+      },
+      "special_macro_counts": {
+        "shoryu": 5
+      },
+      "special_attempts": 5,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        136.592,
+        136.994,
+        136.155,
+        136.886,
+        137.15,
+        137.448,
+        135.172,
+        135.917,
+        136.923,
+        136.957
+      ],
+      "mean_decision_latency_ms": 136.61939929988876,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_022/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 23,
+      "seed": 1023,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "win",
+      "own_wins": 2,
+      "opp_wins": 0,
+      "round_winners": [
+        "own",
+        "own"
+      ],
+      "round_margins": [
+        10,
+        10
+      ],
+      "mean_round_margin": 10.0,
+      "final_own_health": 10,
+      "final_opp_health": 0,
+      "final_health_margin": 10,
+      "steps": 54,
+      "decisions": 10,
+      "elapsed_s": 1.368,
+      "intent_counts": {
+        "st_mk": 10
+      },
+      "special_macro_counts": {},
+      "special_attempts": 0,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        136.546,
+        136.683,
+        136.756,
+        136.16,
+        137.008,
+        136.495,
+        137.066,
+        136.141,
+        136.878,
+        136.382
+      ],
+      "mean_decision_latency_ms": 136.61155319932732,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_023/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 24,
+      "seed": 1024,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 1,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "own",
+        "opp"
+      ],
+      "round_margins": [
+        -10,
+        14,
+        -6
+      ],
+      "mean_round_margin": -0.6666666666666666,
+      "final_own_health": 0,
+      "final_opp_health": 6,
+      "final_health_margin": -6,
+      "steps": 66,
+      "decisions": 12,
+      "elapsed_s": 1.64,
+      "intent_counts": {
+        "st_mk": 5,
+        "shoryu": 7
+      },
+      "special_macro_counts": {
+        "shoryu": 7
+      },
+      "special_attempts": 7,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        136.322,
+        136.34,
+        136.871,
+        136.163,
+        136.828,
+        136.026,
+        136.672,
+        136.459,
+        137.464,
+        136.195,
+        136.124,
+        136.589
+      ],
+      "mean_decision_latency_ms": 136.50424816629916,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_024/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 25,
+      "seed": 1025,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        0,
+        0
+      ],
+      "mean_round_margin": 0.0,
+      "final_own_health": 0,
+      "final_opp_health": 0,
+      "final_health_margin": 0,
+      "steps": 64,
+      "decisions": 12,
+      "elapsed_s": 1.642,
+      "intent_counts": {
+        "st_mk": 6,
+        "shoryu": 6
+      },
+      "special_macro_counts": {
+        "shoryu": 6
+      },
+      "special_attempts": 6,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        137.048,
+        137.743,
+        135.971,
+        137.004,
+        136.637,
+        136.353,
+        136.557,
+        136.587,
+        136.282,
+        136.438,
+        136.321,
+        136.172
+      ],
+      "mean_decision_latency_ms": 136.59266641631498,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_025/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 26,
+      "seed": 1026,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "win",
+      "own_wins": 2,
+      "opp_wins": 0,
+      "round_winners": [
+        "own",
+        "own"
+      ],
+      "round_margins": [
+        2,
+        30
+      ],
+      "mean_round_margin": 16.0,
+      "final_own_health": 30,
+      "final_opp_health": 0,
+      "final_health_margin": 30,
+      "steps": 49,
+      "decisions": 9,
+      "elapsed_s": 1.231,
+      "intent_counts": {
+        "walk_in": 2,
+        "st_mk": 3,
+        "shoryu": 4
+      },
+      "special_macro_counts": {
+        "shoryu": 4
+      },
+      "special_attempts": 4,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        137.041,
+        136.461,
+        136.196,
+        135.95,
+        136.485,
+        136.451,
+        136.89,
+        136.898,
+        136.451
+      ],
+      "mean_decision_latency_ms": 136.53582811053235,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_026/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 27,
+      "seed": 1027,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 1,
+      "opp_wins": 2,
+      "round_winners": [
+        "own",
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        8,
+        -16,
+        -30
+      ],
+      "mean_round_margin": -12.666666666666666,
+      "final_own_health": 0,
+      "final_opp_health": 30,
+      "final_health_margin": -30,
+      "steps": 114,
+      "decisions": 20,
+      "elapsed_s": 2.743,
+      "intent_counts": {
+        "walk_in": 3,
+        "st_mk": 7,
+        "shoryu": 2,
+        "cr_lk": 6,
+        "st_mp": 2
+      },
+      "special_macro_counts": {
+        "shoryu": 2
+      },
+      "special_attempts": 2,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        136.747,
+        137.303,
+        137.222,
+        136.934,
+        137.318,
+        137.732,
+        136.925,
+        136.919,
+        136.923,
+        136.772,
+        136.997,
+        136.784,
+        136.454,
+        137.758,
+        136.927,
+        137.372,
+        135.996,
+        136.496,
+        137.037,
+        136.713
+      ],
+      "mean_decision_latency_ms": 136.96645754953352,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_027/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 28,
+      "seed": 1028,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "win",
+      "own_wins": 2,
+      "opp_wins": 1,
+      "round_winners": [
+        "own",
+        "opp",
+        "own"
+      ],
+      "round_margins": [
+        35,
+        -4,
+        16
+      ],
+      "mean_round_margin": 15.666666666666666,
+      "final_own_health": 16,
+      "final_opp_health": 0,
+      "final_health_margin": 16,
+      "steps": 108,
+      "decisions": 19,
+      "elapsed_s": 2.601,
+      "intent_counts": {
+        "walk_in": 3,
+        "st_mk": 2,
+        "shoryu": 4,
+        "cr_lk": 1,
+        "st_mp": 9
+      },
+      "special_macro_counts": {
+        "shoryu": 4
+      },
+      "special_attempts": 4,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        136.968,
+        137.105,
+        136.464,
+        136.946,
+        136.54,
+        136.894,
+        137.375,
+        136.898,
+        135.415,
+        136.658,
+        137.227,
+        137.438,
+        136.564,
+        136.378,
+        136.203,
+        136.015,
+        136.48,
+        136.576,
+        136.914
+      ],
+      "mean_decision_latency_ms": 136.6872647377022,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_028/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 29,
+      "seed": 1029,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -25,
+        -25
+      ],
+      "mean_round_margin": -25.0,
+      "final_own_health": 0,
+      "final_opp_health": 25,
+      "final_health_margin": -25,
+      "steps": 90,
+      "decisions": 16,
+      "elapsed_s": 2.195,
+      "intent_counts": {
+        "walk_in": 2,
+        "cr_lk": 10,
+        "st_mp": 4
+      },
+      "special_macro_counts": {},
+      "special_attempts": 0,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        136.719,
+        137.038,
+        137.567,
+        136.865,
+        136.488,
+        136.59,
+        137.11,
+        137.601,
+        137.298,
+        137.187,
+        137.248,
+        135.692,
+        136.772,
+        137.074,
+        136.936,
+        137.692
+      ],
+      "mean_decision_latency_ms": 136.99214831217432,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_029/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 30,
+      "seed": 1030,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -4,
+        -38
+      ],
+      "mean_round_margin": -21.0,
+      "final_own_health": 0,
+      "final_opp_health": 38,
+      "final_health_margin": -38,
+      "steps": 59,
+      "decisions": 11,
+      "elapsed_s": 1.509,
+      "intent_counts": {
+        "walk_in": 2,
+        "shoryu": 3,
+        "cr_lk": 4,
+        "st_mp": 2
+      },
+      "special_macro_counts": {
+        "shoryu": 3
+      },
+      "special_attempts": 3,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        137.098,
+        136.708,
+        136.697,
+        136.31,
+        136.328,
+        137.618,
+        137.065,
+        137.599,
+        137.248,
+        136.446,
+        137.178
+      ],
+      "mean_decision_latency_ms": 136.9359658181731,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_030/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 31,
+      "seed": 1031,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -36,
+        -4
+      ],
+      "mean_round_margin": -20.0,
+      "final_own_health": 0,
+      "final_opp_health": 4,
+      "final_health_margin": -4,
+      "steps": 86,
+      "decisions": 15,
+      "elapsed_s": 2.054,
+      "intent_counts": {
+        "walk_in": 2,
+        "st_mp": 8,
+        "shoryu": 2,
+        "st_mk": 3
+      },
+      "special_macro_counts": {
+        "shoryu": 2
+      },
+      "special_attempts": 2,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        136.606,
+        137.016,
+        137.308,
+        136.252,
+        135.959,
+        136.955,
+        136.698,
+        136.75,
+        137.07,
+        136.939,
+        137.135,
+        136.932,
+        136.323,
+        136.039,
+        136.385
+      ],
+      "mean_decision_latency_ms": 136.69113906701872,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_031/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 32,
+      "seed": 1032,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        0,
+        0
+      ],
+      "mean_round_margin": 0.0,
+      "final_own_health": 0,
+      "final_opp_health": 0,
+      "final_health_margin": 0,
+      "steps": 56,
+      "decisions": 10,
+      "elapsed_s": 1.366,
+      "intent_counts": {
+        "st_mk": 5,
+        "shoryu": 5
+      },
+      "special_macro_counts": {
+        "shoryu": 5
+      },
+      "special_attempts": 5,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        136.4,
+        136.909,
+        136.531,
+        135.976,
+        136.665,
+        136.791,
+        135.561,
+        136.523,
+        136.602,
+        136.026
+      ],
+      "mean_decision_latency_ms": 136.3984174997313,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_032/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 33,
+      "seed": 1033,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "win",
+      "own_wins": 2,
+      "opp_wins": 0,
+      "round_winners": [
+        "own",
+        "own"
+      ],
+      "round_margins": [
+        28,
+        34
+      ],
+      "mean_round_margin": 31.0,
+      "final_own_health": 34,
+      "final_opp_health": 0,
+      "final_health_margin": 34,
+      "steps": 43,
+      "decisions": 8,
+      "elapsed_s": 1.095,
+      "intent_counts": {
+        "st_mk": 5,
+        "shoryu": 3
+      },
+      "special_macro_counts": {
+        "shoryu": 3
+      },
+      "special_attempts": 3,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        137.077,
+        136.771,
+        136.219,
+        136.592,
+        136.849,
+        136.902,
+        135.438,
+        137.41
+      ],
+      "mean_decision_latency_ms": 136.65731725041041,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_033/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 34,
+      "seed": 1034,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -40,
+        -4
+      ],
+      "mean_round_margin": -22.0,
+      "final_own_health": 0,
+      "final_opp_health": 4,
+      "final_health_margin": -4,
+      "steps": 61,
+      "decisions": 11,
+      "elapsed_s": 1.506,
+      "intent_counts": {
+        "walk_in": 2,
+        "cr_lk": 5,
+        "st_mp": 1,
+        "shoryu": 3
+      },
+      "special_macro_counts": {
+        "shoryu": 3
+      },
+      "special_attempts": 3,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        137.201,
+        136.701,
+        137.001,
+        136.476,
+        137.117,
+        136.053,
+        136.386,
+        136.601,
+        136.421,
+        136.632,
+        137.038
+      ],
+      "mean_decision_latency_ms": 136.6933834549193,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_034/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 35,
+      "seed": 1035,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "win",
+      "own_wins": 2,
+      "opp_wins": 0,
+      "round_winners": [
+        "own",
+        "own"
+      ],
+      "round_margins": [
+        61,
+        61
+      ],
+      "mean_round_margin": 61.0,
+      "final_own_health": 61,
+      "final_opp_health": 0,
+      "final_health_margin": 61,
+      "steps": 48,
+      "decisions": 8,
+      "elapsed_s": 1.096,
+      "intent_counts": {
+        "st_mk": 2,
+        "shoryu": 4,
+        "cr_lk": 2
+      },
+      "special_macro_counts": {
+        "shoryu": 4
+      },
+      "special_attempts": 4,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        137.416,
+        137.105,
+        136.564,
+        137.271,
+        136.332,
+        135.913,
+        136.433,
+        137.342
+      ],
+      "mean_decision_latency_ms": 136.79698762507542,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_035/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 36,
+      "seed": 1036,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        0,
+        0
+      ],
+      "mean_round_margin": 0.0,
+      "final_own_health": 0,
+      "final_opp_health": 0,
+      "final_health_margin": 0,
+      "steps": 56,
+      "decisions": 10,
+      "elapsed_s": 1.369,
+      "intent_counts": {
+        "st_mk": 5,
+        "shoryu": 5
+      },
+      "special_macro_counts": {
+        "shoryu": 5
+      },
+      "special_attempts": 5,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        137.099,
+        136.763,
+        136.96,
+        137.232,
+        136.302,
+        136.227,
+        136.191,
+        136.446,
+        136.868,
+        136.498
+      ],
+      "mean_decision_latency_ms": 136.6587491993414,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_036/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 37,
+      "seed": 1037,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -30,
+        -50
+      ],
+      "mean_round_margin": -40.0,
+      "final_own_health": 0,
+      "final_opp_health": 50,
+      "final_health_margin": -50,
+      "steps": 72,
+      "decisions": 13,
+      "elapsed_s": 1.782,
+      "intent_counts": {
+        "walk_in": 2,
+        "st_mp": 6,
+        "cr_lk": 5
+      },
+      "special_macro_counts": {},
+      "special_attempts": 0,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        137.495,
+        137.24,
+        136.615,
+        138.115,
+        135.981,
+        137.12,
+        136.084,
+        136.245,
+        137.018,
+        137.106,
+        137.016,
+        136.418,
+        136.533
+      ],
+      "mean_decision_latency_ms": 136.8450956151019,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_037/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 38,
+      "seed": 1038,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 1,
+      "opp_wins": 2,
+      "round_winners": [
+        "own",
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        0,
+        -6,
+        -6
+      ],
+      "mean_round_margin": -4.0,
+      "final_own_health": 0,
+      "final_opp_health": 6,
+      "final_health_margin": -6,
+      "steps": 83,
+      "decisions": 15,
+      "elapsed_s": 2.053,
+      "intent_counts": {
+        "st_mk": 8,
+        "shoryu": 7
+      },
+      "special_macro_counts": {
+        "shoryu": 7
+      },
+      "special_attempts": 7,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        136.323,
+        137.398,
+        136.691,
+        136.085,
+        136.666,
+        136.66,
+        137.024,
+        135.995,
+        136.908,
+        135.876,
+        136.982,
+        137.327,
+        136.258,
+        136.352,
+        137.098
+      ],
+      "mean_decision_latency_ms": 136.64286846639394,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_038/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 39,
+      "seed": 1039,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 1,
+      "opp_wins": 2,
+      "round_winners": [
+        "own",
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        22,
+        0,
+        0
+      ],
+      "mean_round_margin": 7.333333333333333,
+      "final_own_health": 0,
+      "final_opp_health": 0,
+      "final_health_margin": 0,
+      "steps": 73,
+      "decisions": 13,
+      "elapsed_s": 1.781,
+      "intent_counts": {
+        "st_mk": 6,
+        "shoryu": 7
+      },
+      "special_macro_counts": {
+        "shoryu": 7
+      },
+      "special_attempts": 7,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        137.107,
+        136.735,
+        136.563,
+        137.056,
+        137.495,
+        136.904,
+        136.785,
+        136.931,
+        137.467,
+        136.223,
+        136.315,
+        136.715,
+        136.413
+      ],
+      "mean_decision_latency_ms": 136.8237916923625,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_039/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 40,
+      "seed": 1040,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "win",
+      "own_wins": 2,
+      "opp_wins": 0,
+      "round_winners": [
+        "own",
+        "own"
+      ],
+      "round_margins": [
+        28,
+        34
+      ],
+      "mean_round_margin": 31.0,
+      "final_own_health": 34,
+      "final_opp_health": 0,
+      "final_health_margin": 34,
+      "steps": 43,
+      "decisions": 8,
+      "elapsed_s": 1.097,
+      "intent_counts": {
+        "st_mk": 5,
+        "shoryu": 3
+      },
+      "special_macro_counts": {
+        "shoryu": 3
+      },
+      "special_attempts": 3,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        136.49,
+        137.309,
+        136.959,
+        137.249,
+        136.457,
+        137.211,
+        135.966,
+        137.541
+      ],
+      "mean_decision_latency_ms": 136.8978691252778,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_040/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 41,
+      "seed": 1041,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -34,
+        -40
+      ],
+      "mean_round_margin": -37.0,
+      "final_own_health": 0,
+      "final_opp_health": 40,
+      "final_health_margin": -40,
+      "steps": 91,
+      "decisions": 16,
+      "elapsed_s": 2.192,
+      "intent_counts": {
+        "walk_in": 2,
+        "cr_lk": 9,
+        "st_mp": 4,
+        "st_mk": 1
+      },
+      "special_macro_counts": {},
+      "special_attempts": 0,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        137.55,
+        137.742,
+        136.979,
+        137.466,
+        136.359,
+        136.191,
+        137.051,
+        135.451,
+        136.326,
+        136.86,
+        136.392,
+        137.359,
+        136.621,
+        137.15,
+        136.249,
+        136.651
+      ],
+      "mean_decision_latency_ms": 136.77483462470263,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_041/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 42,
+      "seed": 1042,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -4,
+        -43
+      ],
+      "mean_round_margin": -23.5,
+      "final_own_health": 0,
+      "final_opp_health": 43,
+      "final_health_margin": -43,
+      "steps": 58,
+      "decisions": 11,
+      "elapsed_s": 1.508,
+      "intent_counts": {
+        "walk_in": 2,
+        "shoryu": 3,
+        "cr_lk": 4,
+        "st_mp": 2
+      },
+      "special_macro_counts": {
+        "shoryu": 3
+      },
+      "special_attempts": 3,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        137.032,
+        136.121,
+        137.172,
+        136.399,
+        137.282,
+        137.521,
+        136.854,
+        137.418,
+        135.984,
+        136.383,
+        137.104
+      ],
+      "mean_decision_latency_ms": 136.84267245414296,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_042/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 43,
+      "seed": 1043,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "win",
+      "own_wins": 2,
+      "opp_wins": 0,
+      "round_winners": [
+        "own",
+        "own"
+      ],
+      "round_margins": [
+        12,
+        22
+      ],
+      "mean_round_margin": 17.0,
+      "final_own_health": 22,
+      "final_opp_health": 0,
+      "final_health_margin": 22,
+      "steps": 60,
+      "decisions": 11,
+      "elapsed_s": 1.506,
+      "intent_counts": {
+        "st_mk": 6,
+        "shoryu": 3,
+        "st_mp": 1,
+        "cr_lk": 1
+      },
+      "special_macro_counts": {
+        "shoryu": 3
+      },
+      "special_attempts": 3,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        136.839,
+        137.593,
+        136.189,
+        136.439,
+        136.808,
+        135.963,
+        137.017,
+        137.626,
+        136.877,
+        136.271,
+        136.539
+      ],
+      "mean_decision_latency_ms": 136.74183227273963,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_043/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 44,
+      "seed": 1044,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -40,
+        -16
+      ],
+      "mean_round_margin": -28.0,
+      "final_own_health": 0,
+      "final_opp_health": 16,
+      "final_health_margin": -16,
+      "steps": 93,
+      "decisions": 16,
+      "elapsed_s": 2.193,
+      "intent_counts": {
+        "walk_in": 2,
+        "cr_lk": 9,
+        "st_mp": 4,
+        "st_mk": 1
+      },
+      "special_macro_counts": {},
+      "special_attempts": 0,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        137.176,
+        137.193,
+        136.765,
+        136.945,
+        137.309,
+        136.449,
+        136.819,
+        136.925,
+        136.522,
+        136.576,
+        137.409,
+        136.202,
+        137.22,
+        138.074,
+        136.213,
+        135.964
+      ],
+      "mean_decision_latency_ms": 136.86015243797556,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_044/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 45,
+      "seed": 1045,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -16,
+        -10
+      ],
+      "mean_round_margin": -13.0,
+      "final_own_health": 0,
+      "final_opp_health": 10,
+      "final_health_margin": -10,
+      "steps": 63,
+      "decisions": 11,
+      "elapsed_s": 1.503,
+      "intent_counts": {
+        "walk_in": 2,
+        "st_mp": 7,
+        "shoryu": 2
+      },
+      "special_macro_counts": {
+        "shoryu": 2
+      },
+      "special_attempts": 2,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        136.709,
+        137.307,
+        136.525,
+        135.915,
+        135.716,
+        135.768,
+        136.82,
+        137.07,
+        136.53,
+        135.724,
+        136.431
+      ],
+      "mean_decision_latency_ms": 136.41042918144112,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_045/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 46,
+      "seed": 1046,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "loss",
+      "own_wins": 0,
+      "opp_wins": 2,
+      "round_winners": [
+        "opp",
+        "opp"
+      ],
+      "round_margins": [
+        -30,
+        -25
+      ],
+      "mean_round_margin": -27.5,
+      "final_own_health": 0,
+      "final_opp_health": 25,
+      "final_health_margin": -25,
+      "steps": 77,
+      "decisions": 14,
+      "elapsed_s": 1.919,
+      "intent_counts": {
+        "walk_in": 2,
+        "st_mp": 7,
+        "cr_lk": 5
+      },
+      "special_macro_counts": {},
+      "special_attempts": 0,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        136.688,
+        136.289,
+        136.504,
+        135.626,
+        136.987,
+        137.505,
+        137.064,
+        136.672,
+        137.602,
+        136.56,
+        137.13,
+        137.196,
+        136.932,
+        137.894
+      ],
+      "mean_decision_latency_ms": 136.9034455705592,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_046/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 47,
+      "seed": 1047,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "win",
+      "own_wins": 2,
+      "opp_wins": 0,
+      "round_winners": [
+        "own",
+        "own"
+      ],
+      "round_margins": [
+        8,
+        7
+      ],
+      "mean_round_margin": 7.5,
+      "final_own_health": 7,
+      "final_opp_health": 0,
+      "final_health_margin": 7,
+      "steps": 34,
+      "decisions": 6,
+      "elapsed_s": 0.823,
+      "intent_counts": {
+        "st_mk": 2,
+        "shoryu": 4
+      },
+      "special_macro_counts": {
+        "shoryu": 4
+      },
+      "special_attempts": 4,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        136.33,
+        137.077,
+        136.313,
+        137.503,
+        136.932,
+        137.214
+      ],
+      "mean_decision_latency_ms": 136.89475749924895,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_047/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 48,
+      "seed": 1048,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "win",
+      "own_wins": 2,
+      "opp_wins": 0,
+      "round_winners": [
+        "own",
+        "own"
+      ],
+      "round_margins": [
+        9,
+        6
+      ],
+      "mean_round_margin": 7.5,
+      "final_own_health": 6,
+      "final_opp_health": 0,
+      "final_health_margin": 6,
+      "steps": 40,
+      "decisions": 7,
+      "elapsed_s": 0.958,
+      "intent_counts": {
+        "st_mk": 4,
+        "shoryu": 3
+      },
+      "special_macro_counts": {
+        "shoryu": 3
+      },
+      "special_attempts": 3,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        136.935,
+        137.771,
+        136.31,
+        136.065,
+        136.515,
+        136.701,
+        136.508
+      ],
+      "mean_decision_latency_ms": 136.6862912862936,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_048/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "trial": 49,
+      "seed": 1049,
+      "agent": "system_one",
+      "model": "tev1",
+      "env": "proxy",
+      "stage_result": "win",
+      "own_wins": 2,
+      "opp_wins": 0,
+      "round_winners": [
+        "own",
+        "own"
+      ],
+      "round_margins": [
+        53,
+        45
+      ],
+      "mean_round_margin": 49.0,
+      "final_own_health": 45,
+      "final_opp_health": 0,
+      "final_health_margin": 45,
+      "steps": 46,
+      "decisions": 8,
+      "elapsed_s": 1.095,
+      "intent_counts": {
+        "st_mk": 6,
+        "shoryu": 2
+      },
+      "special_macro_counts": {
+        "shoryu": 2
+      },
+      "special_attempts": 2,
+      "special_successes": null,
+      "decision_latencies_ms": [
+        135.734,
+        137.346,
+        136.161,
+        137.416,
+        136.505,
+        136.749,
+        136.402,
+        136.676
+      ],
+      "mean_decision_latency_ms": 136.6236046260383,
+      "decision_log": "results/runs/us9_tev1_1000_1049/trial_049/decisions.jsonl",
+      "terminated": true,
+      "truncated": false
+    }
+  ]
+}

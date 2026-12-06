@@ -28,11 +28,12 @@ COPY configs ./configs
 
 RUN pip install --no-cache-dir -U pip \
     && pip install --no-cache-dir ".[mame]" \
-    && chmod +x scripts/check_rom.sh scripts/with_xvfb_record.sh scripts/docker_sfiii.sh
+    && chmod +x scripts/check_rom.sh scripts/with_xvfb_record.sh
 
 ENV SFIII_ROMS=/roms
 ENV PYTHONUNBUFFERED=1
+ENV PYTHONPATH=/app/src
 ENV OLLAMA_HOST=http://ollama:11434
 
 ENTRYPOINT ["scripts/check_rom.sh"]
-CMD ["python", "scripts/sfiii_smoke.py"]
+CMD ["python", "scripts/sfiii_eval_trials.py", "--help"]
