@@ -4,6 +4,14 @@ Grade this branch. `main` is the research notebook. Three steps are enough to re
 
 The scored fights are proxy matches on seeds 1000–1049. System One is stochastic, so a fresh model run is not how you check the table. The check is a replay of the skills that were actually played.
 
+## Prerequisites
+
+- **Docker** with Compose. Docker Desktop works on Windows and macOS. It must be running before you start.
+- **Disk space and internet.** The first run builds the proxy image and downloads the `tev1:0.8b` model. Both take a while.
+- **Ollama is not needed on your machine.** It runs inside a container.
+- **GPU path only:** an NVIDIA GPU with drivers and Docker GPU support set up. Skip this if you use the CPU path.
+- **Optional, Street Fighter III only:** a legal `sfiii3n.zip` in the `roms/` folder. Do not commit it.
+
 ## 1. Read the paper
 
 The submission paper is `report/final_report.pdf`.
